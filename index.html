@@ -1,28 +1,77 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f7f4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FitLog">
-<title>FitLog｜個人健身管理 V5</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f7f4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FitLog">
+<title>FitLog｜個人健身管理 V6</title>
 <style>
-:root{--bg:#0b1220;--panel:#121e30;--panel2:#17263b;--line:#293b54;--text:#eef4ff;--muted:#91a4bf;--accent:#9be3d1;--accent2:#7cc9ef;--gold:#f2c879;--danger:#e58c91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1b3651 0,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}header{padding:24px 18px 22px;background:linear-gradient(135deg,rgba(24,53,75,.96),rgba(15,26,43,.94));border-bottom:1px solid #294158}.head{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a5e5d4,#65a9ca);display:grid;place-items:center;color:#102536;font-size:22px;font-weight:900;box-shadow:0 7px 24px #66b8b455}h1{font-size:22px;margin:0;letter-spacing:.2px}header p{color:#a8bfd1;margin:6px 0 0;font-size:13px}.date-pill{font-size:12px;color:#c9d8e9;border:1px solid #476078;border-radius:30px;padding:8px 10px;white-space:nowrap}main{max-width:760px;margin:auto;padding:18px 16px}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--accent);font-weight:800;margin-bottom:7px}.section{margin:0 0 23px}.section-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}.section-title h2{font-size:17px;margin:0}.section-title small{font-size:11px;color:var(--muted)}.hero{border:1px solid #34516a;border-radius:22px;padding:18px;background:linear-gradient(120deg,#19364a,#17243a 72%);position:relative;overflow:hidden;margin-bottom:16px}.hero:after{content:'FIT';position:absolute;right:9px;bottom:-23px;font-size:82px;font-weight:900;color:#ffffff08;letter-spacing:-5px}.hero h2{margin:0;font-size:20px}.hero p{color:#b0c4d7;font-size:13px;margin:7px 0 0;max-width:80%;line-height:1.55}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}.stat{background:#0d1a2a9c;border:1px solid #385069;border-radius:14px;padding:12px 10px}.stat span{font-size:11px;color:#9fb4c8}.stat b{display:block;font-size:21px;margin-top:5px}.stat em{font-size:11px;color:var(--accent);font-style:normal;margin-left:3px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo-card{width:100%;text-align:left;color:var(--text);font-family:inherit;position:relative;min-height:135px;padding:15px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#18283d,#111d2e);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.18s}.photo-card:active{transform:scale(.98)}.photo-card .top{display:flex;align-items:center;justify-content:space-between}.emoji{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#ffffff0c}.plus{color:var(--accent);font-size:20px}.photo-card strong{font-size:14px;margin-top:13px}.photo-card small{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}.photo-card input{display:none}.panel{background:linear-gradient(145deg,#15243a,#111c2d);border:1px solid var(--line);border-radius:19px;padding:16px}.field{margin:12px 0}.field label{display:block;color:#a9bad0;font-size:12px;margin-bottom:7px}input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=month],textarea,select{width:100%;background:#0b1626;border:1px solid #34465f;color:var(--text);padding:12px;border-radius:11px;font-size:14px;outline:none}input:focus,textarea:focus,select:focus{border-color:#75bdb0}textarea{min-height:70px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:750;font-size:13px;cursor:pointer;background:linear-gradient(100deg,#9be3d1,#78c5db);color:#102638}.btn.secondary{background:#263951;color:#d9e7f6;border:1px solid #3b506a}.btn.danger{background:#4a252d;color:#ffd8da;border:1px solid #75404a}.btn.full{width:100%;margin-top:7px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar select{width:auto;min-width:120px;padding:9px}.entry{padding:13px 0;border-bottom:1px solid #2a3a50}.entry:last-child{border:0;padding-bottom:0}.entry-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tag{display:inline-block;font-size:10px;padding:4px 8px;border-radius:20px;background:#233b4a;color:#a8e4d5;margin-right:6px}.entry time{font-size:10px;color:var(--muted);white-space:nowrap}.entry img{max-width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin-top:10px}.entry p{font-size:13px;line-height:1.55;margin:8px 0 0;white-space:pre-wrap}.entry-actions{display:flex;justify-content:flex-end;margin-top:9px}.entry-actions button{font-size:11px;padding:7px 10px}.empty{text-align:center;color:var(--muted);font-size:13px;padding:25px 8px}.notice{padding:12px 13px;border-radius:13px;background:#172d3a;border:1px solid #315568;color:#b8d8e0;font-size:11px;line-height:1.6;margin-top:12px}.hidden{display:none!important}nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#0e1929ed;backdrop-filter:blur(16px);border-top:1px solid #293b52;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}nav .navin{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr)}nav button{border:0;background:none;color:#91a4bf;font-size:10px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}nav button b{font-size:18px;font-weight:500}nav button.active{color:var(--accent)}.subhead{font-size:12px;color:var(--muted);margin:0 0 12px}
-@media(min-width:600px){main{padding:24px 22px}.photo-card{min-height:150px}.hero{padding:22px}.stat{padding:14px}}
-
-/* FitLog V4 light theme */
-:root{--bg:#f4f7f4;--panel:#ffffff;--panel2:#eef4ef;--line:#dce5dc;--text:#26332b;--muted:#718076;--accent:#438b68;--accent2:#6aa98a;--gold:#b7832f;--danger:#b94c55}
-body{background:var(--bg);color:var(--text)}header{background:linear-gradient(135deg,#ffffff,#edf5ee);border-bottom:1px solid #dce7dd}.logo{color:#fff;background:linear-gradient(145deg,#79b894,#478c68);box-shadow:0 7px 24px #66b88a33}header p{color:#64776a}.date-pill{color:#496653;border-color:#c9d9cc}.eyebrow{color:#438b68}.hero{background:linear-gradient(120deg,#e5f2e8,#f7faf7);border-color:#d6e5d8;color:#26332b}.hero p{color:#627568}.stats{color:#26332b}.stat{background:#ffffff;border-color:#dce7dd}.stat span{color:#718076}.stat em{color:#438b68}.photo-card{color:#26332b;background:linear-gradient(145deg,#fff,#f3f8f3);border-color:#dce5dc}.emoji{background:#edf5ee}.plus{color:#438b68}.panel{background:#fff;border-color:#dce5dc}input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=month],textarea,select{background:#fbfdfb;border-color:#d5e0d6;color:#26332b}input:focus,textarea:focus,select:focus{border-color:#75b68b}.field label{color:#5e7163}.btn{background:linear-gradient(100deg,#78b992,#4d966d);color:#fff}.btn.secondary{background:#edf4ee;color:#3e654a;border-color:#d1dfd3}.btn.danger{background:#fff0f0;color:#a33d46;border-color:#edc9cc}.entry{border-color:#e3ebe4}.tag{background:#e8f3ea;color:#3f8055}.notice{background:#f0f7f1;border-color:#d4e6d7;color:#496c52}nav{background:#ffffffed;border-color:#dce5dc}nav button{color:#78877c}nav button.active{color:#438b68}.empty{color:#718076}
-.panel h3{color:#26332b}
-.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{background:#f4f8f4;border:1px solid #e0e9e1;border-radius:12px;padding:10px}.metric small{display:block;color:#718076;font-size:11px}.metric b{display:block;font-size:17px;margin-top:4px}.delta{font-size:11px;color:#438b68}.warn{color:#a66b20}.subpanel{background:#f7faf7;border:1px solid #e1eae2;border-radius:13px;padding:12px;margin-top:10px}.subpanel h4{margin:0 0 8px;font-size:13px}.segment-table{width:100%;border-collapse:collapse;font-size:12px}.segment-table td,.segment-table th{padding:7px 4px;border-bottom:1px solid #e4ece5;text-align:right}.segment-table td:first-child,.segment-table th:first-child{text-align:left}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field-grid .field{margin:7px 0}.field-grid input{padding:10px}.ai-box{background:#f2f7f2;border:1px dashed #b9d1bd;border-radius:13px;padding:12px;margin:12px 0}.ai-box textarea{min-height:110px}.help{font-size:11px;color:#718076;line-height:1.55}
-@media(max-width:390px){.field-grid{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr 1fr}}
-.workout-row,.workout-inputs{display:grid;gap:6px;align-items:baseline}.workout-row{grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr) repeat(3,minmax(0,.64fr));margin-top:9px;background:#f4f8f4;border:1px solid #e0e9e1;border-radius:12px;padding:9px 7px}.workout-row b{display:block;font-size:13px;overflow-wrap:anywhere;line-height:1.35}.workout-row small{display:block;color:#5e7163;font-size:10px;margin-bottom:4px}.workout-inputs{grid-template-columns:repeat(3,minmax(0,1fr))}.workout-inputs input{min-width:0;padding:10px 6px}.field input,.field select,.field textarea{font-size:16px}.entry-actions{gap:6px}.entry-actions button{min-height:36px}.segment-scroll{overflow-x:auto}.segment-table{min-width:300px}.daily-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:9px}.daily-head label{font-weight:700;font-size:14px}.daily-head input{width:auto;max-width:100%;padding:8px;font-size:16px}.btn:focus-visible,nav button:focus-visible{outline:2px solid #28613e;outline-offset:2px}
+:root{
+  color-scheme:light; --bg:#f3f7f3;--panel:#fff;--soft:#eaf3ec;--input:#fff;--line:#cad9cd;--text:#172921;--muted:#4a6253;--accent:#216247;--on:#fff;--danger:#942d3f;--danger-bg:#ffeef0;--chart:#27704e;--bars:#c9e3d1;
+  --frame:760px;--pad:clamp(14px,4vw,24px);--safe-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171d1b;--panel:#222a26;--soft:#2a3931;--input:#1a241e;--line:#465a4e;--text:#ecf7ef;--muted:#b6cdbd;--accent:#8de2aa;--on:#12261a;--danger:#ffb5c2;--danger-bg:#452630;--chart:#8de2aa;--bars:#335d45}
+:root[data-theme=warm]{--bg:#fbf3e5;--panel:#fffaf1;--soft:#f1e4ce;--input:#fffcf6;--line:#e0cfb5;--text:#392a20;--muted:#6d5141;--accent:#86492d;--on:#fff;--danger:#982d36;--danger-bg:#ffedea;--chart:#86492d;--bars:#e6c8aa}
+:root[data-theme=muscle]{color-scheme:dark;--bg:#121113;--panel:#201b20;--soft:#382329;--input:#171417;--line:#5d3b44;--text:#fff4f5;--muted:#e2bdc3;--accent:#ff8a9b;--on:#2c1117;--danger:#ffc0c8;--danger-bg:#48252e;--chart:#ff8a9b;--bars:#743745}
+:root[data-theme=tech]{color-scheme:dark;--bg:#101b31;--panel:#182842;--soft:#203a5b;--input:#12223a;--line:#405d80;--text:#f1f7ff;--muted:#bad0ed;--accent:#82cdff;--on:#10243c;--danger:#ffbdcc;--danger-bg:#442d45;--chart:#82cdff;--bars:#2d5e87}
+:root[data-theme=minimal]{--bg:#f4f4f4;--panel:#fff;--soft:#ebebeb;--input:#fff;--line:#c9c9c9;--text:#1e1e1e;--muted:#555;--accent:#262626;--on:#fff;--danger:#862b36;--danger-bg:#fceef0;--chart:#333;--bars:#c8c8c8}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-width:0;background:var(--bg);color:var(--text)}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+header,nav{background:var(--panel)}
+header{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.head,main,nav .navin{width:100%;max-width:var(--frame);margin-inline:auto;padding-inline:calc(var(--pad) + var(--safe-x));min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:13px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand>div:last-child{min-width:0}.brand h1{display:flex;align-items:center;gap:6px;white-space:nowrap;margin:0;font-size:clamp(19px,5vw,24px);line-height:1.15}
+.brand h1 span{white-space:nowrap;font-size:11px;border-radius:7px;padding:2px 5px;color:var(--accent);background:var(--soft)}
+.brand p{color:var(--muted);font-size:11px;margin:4px 0 0;line-height:1.35}
+.logo{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--accent);color:var(--on);font-size:21px;font-weight:850}
+.date-pill{color:var(--muted);font-size:11px;flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:6px 7px}
+main{padding-block:16px 8px}.view{min-width:0}.hidden{display:none!important}
+.hero,.panel,.subpanel,.metric,.notice,.ai-box,.photo-card,.workout-row{min-width:0;max-width:100%;border:1px solid var(--line);border-radius:15px}
+.hero{padding:16px;margin:0 0 17px;background:var(--soft)}.eyebrow{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.07em}
+.hero h2{margin:2px 0;font-size:20px}.hero p{margin:5px 0;color:var(--muted);font-size:13px}
+.stats,.workout-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats{margin-top:12px}.stat{background:var(--panel);padding:8px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.stat span,.stat em{font-size:10px;color:var(--muted)}.stat b{display:block;font-size:17px}.stat em{font-style:normal;margin-left:3px}
+.section{margin:0 0 19px}.section-title,.daily-head,.entry-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 9px;margin-bottom:8px}
+.section-title h2{font-size:17px;margin:0}.section-title small,.muted,.help{color:var(--muted);font-size:13px;line-height:1.5}
+.daily-head label{font-size:15px;font-weight:750}.daily-head input{flex:0 1 158px}
+.grid,.report-grid,.action-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.photo-card{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;min-height:86px;padding:11px;text-align:left;color:var(--text);background:var(--panel);font:inherit;cursor:pointer}
+.photo-card small{font-size:12px;color:var(--muted)}.photo-card strong{font-size:15px}.top{display:flex;align-items:center;justify-content:space-between;width:100%}.emoji{display:grid;place-items:center;width:29px;height:29px;background:var(--soft);border-radius:8px}.plus{color:var(--accent)}
+.panel{background:var(--panel);padding:clamp(11px,3.5vw,17px)}.panel h3{font-size:15px;margin:0 0 5px}
+.field{min-width:0;margin:10px 0}.field label{display:block;color:var(--text);font-size:13px;margin-bottom:4px}
+input:not([type=radio]),textarea,select{display:block;box-sizing:border-box;width:100%;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%;font:inherit;font-size:16px;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:9px;padding:8px;min-height:42px}
+input[hidden]{display:none!important}
+input[type=date],input[type=datetime-local],input[type=month]{display:block;min-width:0;max-width:100%;min-inline-size:0;width:100%;-webkit-appearance:none;appearance:none;text-align:start}
+input[type=date]::-webkit-date-and-time-value,input[type=datetime-local]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{min-width:0;text-align:start;margin:0}
+input::-webkit-datetime-edit{min-width:0}input[type=file]{padding:6px;font-size:14px;overflow:hidden}input::file-selector-button{max-width:100%;margin-inline-end:6px}
+textarea{min-height:80px;resize:vertical}.ai-box textarea{min-height:74px}.preview{display:block;width:auto;max-width:100%;max-height:220px;object-fit:contain;border-radius:9px;margin-top:8px}
+.btn{display:inline-grid;align-items:center;justify-items:center;max-width:100%;min-width:0;min-height:43px;padding:8px 10px;text-align:center;text-decoration:none;color:var(--on);background:var(--accent);border:1px solid transparent;border-radius:9px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.btn.secondary{background:var(--soft);color:var(--text);border-color:var(--line)}.btn.danger{background:var(--danger-bg);color:var(--danger);border-color:var(--line)}.btn.full{width:100%;margin-top:7px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.workout-inputs input{padding-inline:6px}.workout-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.7fr) minmax(0,.65fr) minmax(0,.38fr) minmax(0,.42fr);align-items:start;gap:5px;padding:8px 6px;margin-top:6px;background:var(--soft)}
+.workout-row small,.metric small,.chart-label{display:block;color:var(--muted);font-size:11px;line-height:1.35}.workout-row b{display:block;font-size:13px;line-height:1.3;word-break:normal}.status{margin:7px 0;color:var(--accent);font-size:13px;font-weight:650}.status:empty{display:none}.status.error{color:var(--danger)}
+.entry{padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0;padding-bottom:0}.entry time{font-size:11px;color:var(--muted);white-space:nowrap}
+.entry p{margin:7px 0;font-size:13px;white-space:pre-wrap}.entry img{max-width:100%;max-height:150px;border-radius:9px;margin-top:5px}.entry-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}.entry-actions .btn{min-height:40px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);border-radius:20px;padding:2px 7px;margin-right:4px;font-size:11px}
+.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:13px 4px}
+.ai-box,.subpanel,.notice,.metric{background:var(--soft);padding:10px;margin-top:8px}.notice{font-size:13px}.ai-box .help{margin:3px 0 9px}.subpanel h4{margin:0 0 5px;font-size:14px}.metric b{display:block;margin-top:3px;font-size:15px}.delta{color:var(--accent);font-size:12px}.readout:empty{display:none}
+.trend-group{margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.chart-line{margin:7px 0;display:grid;gap:2px}.chart-track{height:7px;background:var(--bars);border-radius:6px}.chart-fill{width:var(--bar-width);height:100%;background:var(--chart);border-radius:6px}
+nav{position:fixed;z-index:5;inset:auto 0 0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .navin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:4px}
+nav button{min-width:0;border:0;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:11px;min-height:48px;border-radius:8px}
+nav button b{display:block;font-size:18px;line-height:1.25}nav button.active{background:var(--soft);color:var(--accent);font-weight:750}
+@media(max-width:340px){.brand p{font-size:10px}.date-pill{font-size:10px;padding-inline:5px}.action-pair{grid-template-columns:1fr}.workout-row{gap:3px}.workout-row small{font-size:10px}}
 </style></head>
 <body>
-<header><div class="head"><div class="brand"><div class="logo">F</div><div><h1>FitLog <span style="font-size:12px;color:#438b68;font-weight:600">PERSONAL FITNESS · V5</span></h1><p>把每一次訓練，累積成看得見的進步</p></div></div><div class="date-pill" id="today"></div></div></header>
+<header><div class="head"><div class="brand"><div class="logo">F</div><div><h1>FitLog <span>V6</span></h1><p>把每一次訓練，累積成看得見的進步</p></div></div><div class="date-pill" id="today"></div></div></header>
 <main>
 <section id="home" class="view">
-<div class="hero"><div class="eyebrow">YOUR FITNESS DASHBOARD</div><h2>今天也向目標前進。</h2><p>以飲食、訓練與 InBody 數據追蹤增肌與力量進步。</p><div class="stats"><div class="stat"><span>本週訓練</span><b id="weekCount">0<em>次</em></b></div><div class="stat"><span>累積紀錄</span><b id="totalCount">0<em>筆</em></b></div><div class="stat"><span>本月紀錄</span><b id="monthCount">0<em>筆</em></b></div></div></div>
-<div class="section"><div class="section-title"><h2>快速紀錄</h2><small>拍照或文字皆可</small></div><div class="grid">
-<button type="button" class="photo-card" data-new="meal"><div class="top"><span class="emoji">🥗</span><span class="plus">＋</span></div><strong>飲食紀錄</strong><small>拍照或直接輸入餐點與營養</small></button>
-<button type="button" class="photo-card" data-new="inbody"><div class="top"><span class="emoji">📊</span><span class="plus">＋</span></div><strong>InBody 數據</strong><small>上傳報告或手動輸入身體數據</small></button>
+<div class="hero"><div class="eyebrow">YOUR FITNESS DASHBOARD</div><h2>今天也向目標前進。</h2><p>以飲食、訓練與 InBody 數據追蹤增肌與力量進步。</p><div class="stats"><div class="stat"><span>本週訓練紀錄</span><b id="weekCount">0<em>筆</em></b></div><div class="stat"><span>累積紀錄</span><b id="totalCount">0<em>筆</em></b></div><div class="stat"><span>本月紀錄</span><b id="monthCount">0<em>筆</em></b></div></div></div>
+<div class="section"><div class="section-title"><h2>快速紀錄</h2><small>選擇紀錄類型</small></div><div class="grid">
+<button type="button" class="photo-card" data-new="meal"><div class="top"><span class="emoji">🥗</span><span class="plus">＋</span></div><strong>飲食紀錄</strong><small>拍照或輸入餐點，匯入估算結果</small></button>
+<button type="button" class="photo-card" data-new="inbody"><div class="top"><span class="emoji">📊</span><span class="plus">＋</span></div><strong>InBody 數據</strong><small>保存報告照片，匯入辨識數據</small></button>
 <button type="button" class="photo-card" data-new="workout"><div class="top"><span class="emoji">🏋️</span><span class="plus">＋</span></div><strong>訓練紀錄</strong><small>記錄動作、重量、組數與次數</small></button>
 
 </div></div>
@@ -30,50 +79,87 @@ body{background:var(--bg);color:var(--text)}header{background:linear-gradient(13
 <div class="section"><div class="section-title"><h2>最近活動</h2><small>最新 3 筆紀錄</small></div><div class="panel" id="recent"><div class="empty">還沒有紀錄，從上方拍一張開始吧。</div></div></div>
 <div class="section"><div class="section-title"><h2>最新 InBody 綜合報告</h2><small>整合身體、飲食與訓練</small></div><div class="panel" id="latestReport"><div class="empty">完成第一次 InBody 紀錄後，這裡會產生綜合分析。</div></div></div>
 </section>
-<section id="record" class="view hidden"><div class="section-title"><h2>新增紀錄</h2><small>照片搭配文字補充</small></div><div class="panel">
-<div class="field"><label>紀錄類型</label><select id="kind"><option value="meal">飲食</option><option value="inbody">InBody</option><option value="workout">訓練</option></select></div>
-<div class="field"><label>日期與時間</label><input type="datetime-local" id="date"></div><div class="field"><label>簡短描述</label><input type="text" id="desc" placeholder="例如：胸部訓練、雞胸肉便當"></div>
-<div id="photoField" class="field"><label for="recordImage">照片（選填）</label><input type="file" id="recordImage" accept="image/*" style="padding:9px"><div class="muted" style="margin-top:6px">可以只輸入文字、不附照片；也可以只上傳照片。兩者一起使用也可以。</div><img id="imagePreview" class="hidden" style="max-width:100%;max-height:180px;border-radius:12px;margin-top:10px" alt="照片預覽"></div>
-<div id="generalNumbers"><div class="two"><div class="field"><label>重量／體重（kg）</label><input type="number" step="0.1" id="weight" placeholder="選填"></div><div class="field"><label>蛋白質（g）</label><input type="number" step="1" id="protein" placeholder="選填"></div></div>
-<div class="two"><div class="field"><label>熱量（kcal）</label><input type="number" step="1" id="calories" placeholder="選填"></div><div class="field"><label>碳水（g）</label><input type="number" step="1" id="carbs" placeholder="選填"></div></div>
-<div class="field"><label>脂肪（g）</label><input type="number" step="1" id="fat" placeholder="選填"></div></div><div class="field"><label>備註（組數、次數、感受、份量等）</label><textarea id="note" placeholder="補充細節……"></textarea></div>
-<div id="mealExtra" class="subpanel"><h4>飲食營養補充</h4><div class="field-grid"><div class="field"><label>膳食纖維（g）</label><input type="number" step="0.1" id="fiber"></div><div class="field"><label>糖（g）</label><input type="number" step="0.1" id="sugar"></div><div class="field"><label>鈉（mg）</label><input type="number" step="1" id="sodium"></div><div class="field"><label>估算誤差／範圍</label><input type="text" id="estimateRange" placeholder="例：±15–25%"></div></div><div class="field"><label>AI 可信度</label><select id="confidence"><option value="">尚未分析</option><option>高</option><option>中</option><option>低</option></select></div><div class="ai-box"><b>零額外費用 AI 飲食分析</b><p class="help">按下複製指令後，把指令及餐點照片（如有）交給 ChatGPT 分析，再將回傳的 JSON 貼回下方匯入。網站不會自動連線 ChatGPT。</p><button class="btn secondary full" type="button" id="mealPrompt">複製飲食分析指令</button><textarea id="mealJson" placeholder="貼上 ChatGPT 回傳的 JSON"></textarea><button class="btn secondary full" type="button" id="mealImport">匯入 AI 營養結果</button></div></div>
-<div id="inbodyExtra" class="subpanel hidden"><h4>InBody 報告數據（依照片辨識後填入）</h4><p class="help">請將 InBody 報告照片另外傳給 ChatGPT，要求擷取下列欄位並回傳 JSON，再貼回匯入。無法辨識的數值留空，不可猜測。</p><div class="field-grid"><div class="field"><label>身高（cm）</label><input id="ibHeight" type="number" step="0.1"></div><div class="field"><label>體重（kg）</label><input id="ibWeight" type="number" step="0.1"></div><div class="field"><label>骨骼肌量（kg）</label><input id="ibSmm" type="number" step="0.1"></div><div class="field"><label>體脂肪量（kg）</label><input id="ibFatMass" type="number" step="0.1"></div><div class="field"><label>體脂率（%）</label><input id="ibPbf" type="number" step="0.1"></div><div class="field"><label>BMI</label><input id="ibBmi" type="number" step="0.1"></div><div class="field"><label>基礎代謝率（kcal）</label><input id="ibBmr" type="number" step="1"></div><div class="field"><label>內臟脂肪等級</label><input id="ibVisceral" type="number" step="1"></div><div class="field"><label>InBody 分數</label><input id="ibScore" type="number" step="1"></div></div><h4 style="margin-top:12px">分部位肌肉量（kg）</h4><div class="field-grid"><div class="field"><label>左手</label><input id="leanLA" type="number" step="0.01"></div><div class="field"><label>右手</label><input id="leanRA" type="number" step="0.01"></div><div class="field"><label>軀幹</label><input id="leanTrunk" type="number" step="0.01"></div><div class="field"><label>左腿</label><input id="leanLL" type="number" step="0.01"></div><div class="field"><label>右腿</label><input id="leanRL" type="number" step="0.01"></div></div><h4 style="margin-top:12px">分部位脂肪量（kg）</h4><div class="field-grid"><div class="field"><label>左手</label><input id="fatLA" type="number" step="0.01"></div><div class="field"><label>右手</label><input id="fatRA" type="number" step="0.01"></div><div class="field"><label>軀幹</label><input id="fatTrunk" type="number" step="0.01"></div><div class="field"><label>左腿</label><input id="fatLL" type="number" step="0.01"></div><div class="field"><label>右腿</label><input id="fatRL" type="number" step="0.01"></div></div><h4 style="margin-top:12px">分部位肌肉標準百分比（%）</h4><div class="field-grid"><div class="field"><label>左手</label><input id="leanPctLA" type="number" step="0.1"></div><div class="field"><label>右手</label><input id="leanPctRA" type="number" step="0.1"></div><div class="field"><label>軀幹</label><input id="leanPctTrunk" type="number" step="0.1"></div><div class="field"><label>左腿</label><input id="leanPctLL" type="number" step="0.1"></div><div class="field"><label>右腿</label><input id="leanPctRL" type="number" step="0.1"></div></div><h4 style="margin-top:12px">分部位脂肪標準百分比（%）</h4><div class="field-grid"><div class="field"><label>左手</label><input id="fatPctLA" type="number" step="0.1"></div><div class="field"><label>右手</label><input id="fatPctRA" type="number" step="0.1"></div><div class="field"><label>軀幹</label><input id="fatPctTrunk" type="number" step="0.1"></div><div class="field"><label>左腿</label><input id="fatPctLL" type="number" step="0.1"></div><div class="field"><label>右腿</label><input id="fatPctRL" type="number" step="0.1"></div></div><div class="field"><label>InBody 報告其他指標／辨識備註</label><textarea id="ibOther" placeholder="可補充各部位標準百分比、腰臀比、總水分等報告欄位"></textarea></div><div class="ai-box"><b>InBody 照片辨識匯入</b><p class="help">選擇上方 InBody 照片保存後，另外上傳至 ChatGPT；將辨識 JSON 貼回。這是跨 App 半自動流程，不會假稱網站能直接讀取 ChatGPT 對話。</p><button class="btn secondary full" type="button" id="ibPrompt">複製 InBody 擷取指令</button><textarea id="ibJson" placeholder="貼上 ChatGPT 回傳的 InBody JSON"></textarea><button class="btn secondary full" type="button" id="ibImport">匯入 InBody 數據</button></div></div>
-<div id="workoutExtra" class="subpanel hidden">
-<h4>訓練細節</h4>
-<div class="field"><label for="muscleGroup">訓練部位</label><select id="muscleGroup"><option value="">選擇部位</option><option>胸</option><option>肩</option><option>背</option><option>二頭</option><option>三頭</option><option>腿</option><option>核心</option><option>全身</option><option>其他</option></select></div>
-<div class="field"><label for="exerciseSelect">訓練動作</label><select id="exerciseSelect" disabled><option value="">請先選擇部位</option></select></div>
-<div id="newExerciseField" class="field hidden"><label for="exerciseName">新動作名稱</label><input id="exerciseName" type="text" maxlength="80" placeholder="例如：槓鈴臥推"><p class="help">完成動作後，下次可直接從同一部位的下拉選單選取。</p></div>
-<div class="workout-inputs">
-<div class="field"><label for="exerciseWeight">重量（kg）</label><input id="exerciseWeight" type="number" min="0" step="any" inputmode="decimal" placeholder="50"></div>
-<div class="field"><label for="exerciseSets">組數</label><input id="exerciseSets" type="number" min="1" step="1" inputmode="numeric" placeholder="3"></div>
-<div class="field"><label for="exerciseReps">次數／組</label><input id="exerciseReps" type="number" min="1" step="1" inputmode="numeric" placeholder="10"></div>
-</div>
-<p class="help">徒手可填 0 kg；如果同一動作的重量或次數不同，可分開記錄。</p>
-<div id="legacyWorkout" class="field hidden"><label for="exerciseDetails">舊版訓練明細（保留）</label><textarea id="exerciseDetails"></textarea><p class="help">可只修改舊版文字，或填寫上方欄位把這筆轉為新版格式。原文字會保留。</p></div>
-</div>
-<button class="btn full" id="saveText">保存紀錄</button><p id="saveHint" class="muted">至少填寫一項文字、數據或照片。</p></div></section>
-<section id="history" class="view hidden"><div class="section-title"><h2>全部紀錄</h2><small id="historyTotal">0 筆</small></div><div class="toolbar" style="margin-bottom:12px"><select id="filter"><option value="all">全部類型</option><option value="meal">飲食</option><option value="inbody">InBody</option><option value="workout">訓練</option></select><select id="monthFilter"><option value="all">所有月份</option></select></div><div class="panel" id="entries"><div class="empty">尚無紀錄。</div></div></section>
-<section id="settings" class="view hidden"><div class="section-title"><h2>資料管理</h2><small>備份與每月匯出</small></div><div class="panel"><h3 style="margin:0 0 6px;font-size:15px">每月 Excel 報表</h3><p class="muted">選擇月份，將該月紀錄匯出成 Excel 活頁簿或 CSV 檔，包含日期、類型、描述、營養素、InBody 全身與分部位數據、訓練細節及備註。</p><div class="field"><label>匯出月份</label><input type="month" id="exportMonth"></div><button class="btn full" id="exportMonthBtn">匯出 Excel（.xlsx）</button><button class="btn secondary full" id="exportCsvBtn">匯出 CSV</button><div class="notice">照片不會放進表格，仍保存在紀錄及完整備份中。</div></div>
-<div class="panel" style="margin-top:13px"><h3 style="margin:0 0 6px;font-size:15px">完整備份</h3><p class="muted">匯出所有紀錄（包含照片），更換裝置或清除瀏覽器資料前請先備份。</p><button class="btn secondary full" id="export">匯出完整備份 JSON</button><button class="btn secondary full" id="importBtn">匯入備份 JSON</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="muted" style="margin-top:14px">資料目前保存在這台裝置的瀏覽器，不會自動同步到其他裝置。資料保存在這台裝置。AI 分析採免費半自動方式：照片需另外傳給 ChatGPT，分析結果再貼回 FitLog 匯入；網站不會直接連線目前的 ChatGPT 對話。</p></section>
+<section id="new" class="view hidden" aria-labelledby="newHeading">
+  <div class="section-title"><h2 id="newHeading">新增紀錄</h2><small>選擇要記錄的類型</small></div>
+  <div class="grid">
+    <button type="button" class="photo-card" data-new="workout"><span class="emoji" aria-hidden="true">🏋️</span><strong>訓練紀錄</strong></button>
+    <button type="button" class="photo-card" data-new="meal"><span class="emoji" aria-hidden="true">🥗</span><strong>飲食紀錄</strong></button>
+    <button type="button" class="photo-card" data-new="inbody"><span class="emoji" aria-hidden="true">📊</span><strong>InBody 紀錄</strong></button>
+  </div>
+</section>
+<section id="workout" class="view hidden" aria-labelledby="workoutHeading">
+  <div class="section-title"><h2 id="workoutHeading">訓練紀錄</h2></div>
+  <form id="workoutForm" class="panel">
+    <div class="field"><label for="workoutDate">日期與時間</label><input type="datetime-local" id="workoutDate" required></div>
+    <div class="field"><label for="muscleGroup">訓練部位</label><select id="muscleGroup" required><option value="">選擇部位</option><option>胸</option><option>肩</option><option>背</option><option>二頭</option><option>三頭</option><option>腿</option><option>核心</option><option>全身</option><option>其他</option></select></div>
+    <div class="field"><label for="exerciseSelect">訓練動作</label><select id="exerciseSelect" required disabled><option value="">請先選擇部位</option></select></div>
+    <div id="newExerciseField" class="field hidden"><label for="exerciseName">新動作名稱</label><input id="exerciseName" type="text" maxlength="80" placeholder="例如：槓鈴臥推"><p class="help">第一次輸入，完成後可從同一部位的清單選取。</p></div>
+    <div class="workout-inputs">
+      <div class="field"><label for="exerciseWeight">重量（kg）</label><input type="number" id="exerciseWeight" min="0" step="any" inputmode="decimal" required></div>
+      <div class="field"><label for="exerciseSets">組數</label><input type="number" id="exerciseSets" min="1" step="1" inputmode="numeric" required></div>
+      <div class="field"><label for="exerciseReps">次數</label><input type="number" id="exerciseReps" min="1" step="1" inputmode="numeric" required></div>
+    </div>
+    <button id="finishWorkout" class="btn full">完成動作</button>
+    <p id="workoutStatus" class="status" role="status"></p>
+    <div id="completedWorkout" aria-live="polite"></div>
+  </form>
+</section>
+<section id="meal" class="view hidden" aria-labelledby="mealHeading">
+  <div class="section-title"><h2 id="mealHeading">飲食紀錄</h2></div>
+  <form id="mealForm" class="panel">
+    <div class="field"><label for="mealDate">日期</label><input type="date" id="mealDate" required></div>
+    <div class="field"><label for="mealSlot">餐次</label><select id="mealSlot" required><option value="">選擇餐次</option><option>早餐</option><option>午餐</option><option>晚餐</option><option>其他</option></select></div>
+    <div class="field"><label for="mealText">吃了什麼？</label><textarea id="mealText" maxlength="2000" placeholder="例如：一份雞腿便當，飯吃半碗"></textarea></div>
+    <div class="field"><label for="mealPhoto">餐點照片（選填）</label><input type="file" id="mealPhoto" accept="image/*"><img id="mealPreview" class="preview hidden" alt="餐點照片預覽"></div>
+    <div class="ai-box">
+      <h3>用 ChatGPT 估算營養</h3>
+      <p class="help">FitLog 沒有直接連接 AI。複製指令後，到 ChatGPT 貼上指令並自行附上餐點照片，再將回傳的 JSON 貼回這裡。照片不會由網站自動傳出。</p>
+      <div class="action-pair"><button type="button" class="btn secondary" id="mealPrompt">複製分析指令</button><a class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT</a></div>
+      <div class="field"><label for="mealJson">貼上 ChatGPT 結果（JSON）</label><textarea id="mealJson" spellcheck="false" autocapitalize="none"></textarea></div>
+      <button type="button" class="btn secondary full" id="mealImport">讀取分析結果</button>
+      <div id="mealResult" class="readout" aria-live="polite"></div>
+    </div>
+    <button id="saveMeal" class="btn full">儲存飲食紀錄</button><p id="mealStatus" class="status" role="status"></p>
+  </form>
+</section>
+<section id="inbody" class="view hidden" aria-labelledby="ibHeading">
+  <div class="section-title"><h2 id="ibHeading">InBody 紀錄</h2></div>
+  <form id="inbodyForm" class="panel">
+    <div class="field"><label for="ibDate">測量日期</label><input type="date" id="ibDate" required></div>
+    <div class="field"><label for="ibPhoto">InBody 報告照片</label><input type="file" id="ibPhoto" accept="image/*"><img id="ibPreview" class="preview hidden" alt="InBody 報告照片預覽"></div>
+    <div class="ai-box">
+      <h3>用 ChatGPT 辨識報告</h3>
+      <p class="help">FitLog 不會自行辨識照片。請複製指令，在 ChatGPT 附上原始報告照片，再貼回辨識結果。看不清楚的數字應留空，不會自動補值。</p>
+      <div class="action-pair"><button type="button" class="btn secondary" id="ibPrompt">複製辨識指令</button><a class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT</a></div>
+      <div class="field"><label for="ibJson">貼上 ChatGPT 結果（JSON）</label><textarea id="ibJson" spellcheck="false" autocapitalize="none"></textarea></div>
+      <button type="button" class="btn secondary full" id="ibImport">讀取辨識結果</button>
+      <div id="ibResult" class="readout" aria-live="polite"></div>
+    </div>
+    <button id="saveInbody" class="btn full">儲存 InBody 紀錄</button><p id="inbodyStatus" class="status" role="status"></p>
+  </form>
+</section>
+<section id="history" class="view hidden"><div class="section-title"><h2>全部紀錄</h2><small id="historyTotal">0 筆</small></div><div class="toolbar" style="margin-bottom:12px"><select id="filter" aria-label="篩選紀錄類型"><option value="all">全部類型</option><option value="meal">飲食</option><option value="inbody">InBody</option><option value="workout">訓練</option></select><select id="monthFilter" aria-label="篩選紀錄月份"><option value="all">所有月份</option></select></div><div class="panel" id="entries"><div class="empty">尚無紀錄。</div></div></section>
+<section id="settings" class="view hidden"><div class="section-title"><h2>資料管理</h2><small>主題、備份與匯出</small></div><div class="panel" style="margin-bottom:13px"><h3>外觀與主題</h3><div class="field"><label for="themeChoice">全站主題</label><select id="themeChoice"><option value="light">淺色 · 清爽綠白</option><option value="dark">深色 · 深灰墨綠</option><option value="warm">溫暖 · 奶油暖棕</option><option value="muscle">肌肉 · 硬派黑紅</option><option value="tech">科技 · 深藍電光藍</option><option value="minimal">極簡 · 黑白灰</option></select></div><p class="help">即時套用，保存在這台裝置，不會變更歷史紀錄。</p><p id="themeStatus" class="status" role="status"></p></div><div class="panel"><h3 style="margin:0 0 6px;font-size:15px">每月 Excel 報表</h3><p class="muted">選擇月份，將該月紀錄匯出成 Excel 活頁簿或 CSV 檔，包含日期、類型、描述、營養素、InBody 全身與分部位數據、訓練細節及備註。</p><div class="field"><label>匯出月份</label><input type="month" id="exportMonth" aria-label="選擇匯出月份"></div><button class="btn full" id="exportMonthBtn">匯出 Excel（.xlsx）</button><button class="btn secondary full" id="exportCsvBtn">匯出 CSV</button><div class="notice">照片不會放進表格，仍保存在紀錄及完整備份中。</div></div>
+<div class="panel" style="margin-top:13px"><h3 style="margin:0 0 6px;font-size:15px">完整備份</h3><p class="muted">匯出所有紀錄（包含照片），更換裝置或清除瀏覽器資料前請先備份。</p><button class="btn secondary full" id="export">匯出完整備份 JSON</button><button class="btn secondary full" id="importBtn">匯入備份 JSON</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="muted" style="margin-top:14px">紀錄存在這台裝置的瀏覽器，不會自動同步。FitLog 沒有串接 AI 或新增付費服務；照片或文字由你自行交給 ChatGPT，回傳結果再貼回。</p></section>
 </main>
-<nav><div class="navin"><button class="active" data-view="home"><b>⌂</b>總覽</button><button data-view="record"><b>＋</b>新增</button><button data-view="history"><b>▤</b>紀錄</button><button data-view="settings"><b>⚙</b>設定</button></div></nav>
+<nav><div class="navin"><button class="active" data-view="home"><b>⌂</b>總覽</button><button data-view="new"><b>＋</b>新增</button><button data-view="history"><b>▤</b>紀錄</button><button data-view="settings"><b>⚙</b>設定</button></div></nav>
 <script>
 const KEY='fitlog_v1_records';let records=[];try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved)) records=saved}catch(e){}
 const labels={meal:'飲食',inbody:'InBody',workout:'訓練'};
-const mealKeys=['fiber','sugar','sodium','estimateRange','confidence'];const ibKeys=['ibHeight','ibWeight','ibSmm','ibFatMass','ibPbf','ibBmi','ibBmr','ibVisceral','ibScore','leanLA','leanRA','leanTrunk','leanLL','leanRL','fatLA','fatRA','fatTrunk','fatLL','fatRL','leanPctLA','leanPctRA','leanPctTrunk','leanPctLL','leanPctRL','fatPctLA','fatPctRA','fatPctTrunk','fatPctLL','fatPctRL','ibOther'];const workoutKeys=['muscleGroup','exerciseDetails'];const $=id=>document.getElementById(id);const today=new Date();$('today').textContent=today.toLocaleDateString('zh-TW',{month:'numeric',day:'numeric',weekday:'short'});$('date').value=localDateTime(today);$('exportMonth').value=localDate(today).slice(0,7);$('nutritionDate').value=localDate(today);
+const ibKeys=['ibHeight','ibWeight','ibSmm','ibFatMass','ibPbf','ibBmi','ibBmr','ibVisceral','ibScore','leanLA','leanRA','leanTrunk','leanLL','leanRL','fatLA','fatRA','fatTrunk','fatLL','fatRL','leanPctLA','leanPctRA','leanPctTrunk','leanPctLL','leanPctRL','fatPctLA','fatPctRA','fatPctTrunk','fatPctLL','fatPctRL','ibOther'];const $=id=>document.getElementById(id);const today=new Date();$('today').textContent=today.toLocaleDateString('zh-TW',{month:'numeric',day:'numeric',weekday:'short'});$('exportMonth').value=localDate(today).slice(0,7);$('nutritionDate').value=localDate(today);
 function localDate(d){let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
 function localDateTime(d){let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,16)}
-function save(next){try{localStorage.setItem(KEY,JSON.stringify(next));records=next;return true}catch(e){console.error('FitLog storage error:',e);alert('瀏覽器無法保存這次變更。現有紀錄未更動，請先匯出完整備份，或縮小照片後再試。');return false}}
+function save(next){try{localStorage.setItem(KEY,JSON.stringify(next));records=next;return true}catch(e){console.error('FitLog storage error:',e);alert('瀏覽器無法保存這次變更。現有紀錄未更動，請先匯出完整備份，或換用較小的照片後再試。');return false}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function dateOf(r){return r.date?new Date(r.date):new Date()}
+function dateOf(r){const d=r.date?new Date(r.date):new Date();return Number.isFinite(d.getTime())?d:new Date();}
+function recordLabel(kind){return Object.prototype.hasOwnProperty.call(labels,kind)?labels[kind]:'舊版紀錄';}
 const NEW_EXERCISE='__new__';
 function workoutForm(){const raw=$('exerciseName').value.trim().replace(/\s+/g,' '),sel=$('exerciseSelect');
  return {name:sel.value===NEW_EXERCISE?raw:(sel.selectedOptions[0]?.dataset.exercise||''),weight:$('exerciseWeight').value,sets:$('exerciseSets').value,reps:$('exerciseReps').value};}
 function validWorkout(w){return typeof w?.name==='string'&&w.name.trim()&&w.name.length<=80&&w.weight!==''&&w.weight!=null&&Number.isFinite(Number(w.weight))&&Number(w.weight)>=0&&w.sets!==''&&w.reps!==''&&Number.isSafeInteger(Number(w.sets))&&Number(w.sets)>0&&Number.isSafeInteger(Number(w.reps))&&Number(w.reps)>0;}
 function exerciseNameField(){$('newExerciseField').classList.toggle('hidden',$('exerciseSelect').value!==NEW_EXERCISE)}
 function refreshExerciseMenu(group,preferred=''){
- const select=$('exerciseSelect'), names=new Set(records.filter(r=>r.kind==='workout'&&r.extra?.muscleGroup===group).map(r=>r.extra?.workout?.name).filter(x=>typeof x==='string'&&x.trim()));
+ const select=$('exerciseSelect'), names=new Set([...catalog.filter(x=>x.group===group).map(x=>x.name),...records.filter(r=>r.kind==='workout'&&r.extra?.muscleGroup===group).map(r=>r.extra?.workout?.name)].filter(x=>typeof x==='string'&&x.trim()));
  if(preferred) names.add(preferred);
  select.replaceChildren(new Option(group?'選擇動作':'請先選擇部位',''));select.disabled=!group;
  if(group){[...names].sort((a,b)=>a.localeCompare(b,'zh-TW')).forEach((name,i)=>{const opt=new Option(name,'exercise-'+i);opt.dataset.exercise=name;select.add(opt);if(name===preferred)select.value=opt.value;});select.add(new Option('＋ 新增自訂動作',NEW_EXERCISE));}
@@ -81,80 +167,217 @@ function refreshExerciseMenu(group,preferred=''){
 }
 function exerciseSummary(w){return validWorkout(w)?w.name+'｜'+w.weight+' kg｜'+w.sets+' 組 × '+w.reps+' 次':''}
 function workoutRow(r){const e=r.extra||{},w=e.workout;if(!validWorkout(w))return e.exerciseDetails?`<p class="muted">舊版訓練明細：${esc(e.exerciseDetails)}</p>`:'';
- const columns=[['部位',e.muscleGroup||'未分類'],['訓練動作',w.name],['重量',w.weight+' kg'],['組數',w.sets],['次數／組',w.reps]];
+ const columns=[['動作',w.name],['部位',e.muscleGroup||'未分類'],['重量',w.weight+' kg'],['組數',w.sets],['次數',w.reps]];
  return '<div class="workout-row">'+columns.map(([label,value])=>'<div><small>'+label+'</small><b>'+esc(value)+'</b></div>').join('')+'</div>'+(e.exerciseDetails?'<p class="muted">舊版明細：'+esc(e.exerciseDetails)+'</p>':'');
 }
 function safeImage(v){return typeof v==='string'&&/^data:image\/(?:png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(v)?v:'';}
-function card(r){return `<div class="entry"><div class="entry-head"><div><span class="tag">${labels[r.kind]||'紀錄'}</span><strong>${esc(r.desc||'未命名紀錄')}</strong></div><time>${dateOf(r).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</time></div>${safeImage(r.image)?`<img src="${safeImage(r.image)}" loading="lazy" alt="紀錄照片">`:''}<p class="muted">${[r.weight?`重量／體重 ${esc(r.weight)} kg`:'',r.protein?`蛋白質 ${esc(r.protein)} g`:'',r.calories?`${esc(r.calories)} kcal`:'',r.carbs?`碳水 ${esc(r.carbs)} g`:'',r.fat?`脂肪 ${esc(r.fat)} g`:''].filter(Boolean).join('　')}</p>${r.extra?.muscleGroup&&!validWorkout(r.extra?.workout)?`<p class="muted">肌群：${esc(r.extra.muscleGroup)}</p>`:''}${r.kind==='workout'?workoutRow(r):''}${r.extra?.ibSmm?`<p class="muted">骨骼肌量 ${esc(r.extra.ibSmm)} kg｜體脂肪量 ${esc(r.extra.ibFatMass||'—')} kg｜體脂率 ${esc(r.extra.ibPbf||'—')}%</p>`:''}${r.extra?.fiber?`<p class="muted">纖維 ${esc(r.extra.fiber)} g</p>`:''}${r.note?`<p>${esc(r.note)}</p>`:''}<div class="entry-actions"><button class="btn secondary" data-edit="${esc(r.id)}">編輯</button><button class="btn danger" data-remove="${esc(r.id)}">刪除</button></div></div>`}
-function render(){const now=new Date(),start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);const wk=records.filter(r=>r.kind==='workout'&&dateOf(r)>=start).length;const ym=localDate(now).slice(0,7);$('weekCount').innerHTML=`${wk}<em>次</em>`;$('totalCount').innerHTML=`${records.length}<em>筆</em>`;$('monthCount').innerHTML=`${records.filter(r=>localDate(dateOf(r)).startsWith(ym)).length}<em>筆</em>`;
+function card(r){return `<div class="entry"><div class="entry-head"><div><span class="tag">${recordLabel(r.kind)}${r.kind==='meal'&&r.extra?.mealSlot?' · '+esc(r.extra.mealSlot):''}</span><strong>${esc(r.desc||'未命名紀錄')}</strong></div><time>${dateOf(r).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</time></div>${safeImage(r.image)?`<img src="${safeImage(r.image)}" loading="lazy" alt="紀錄照片">`:''}<p class="muted">${[r.weight?`重量／體重 ${esc(r.weight)} kg`:'',r.protein?`蛋白質 ${esc(r.protein)} g`:'',r.calories?`${esc(r.calories)} kcal`:'',r.carbs?`碳水 ${esc(r.carbs)} g`:'',r.fat?`脂肪 ${esc(r.fat)} g`:''].filter(Boolean).join('　')}</p>${r.extra?.muscleGroup&&!validWorkout(r.extra?.workout)?`<p class="muted">肌群：${esc(r.extra.muscleGroup)}</p>`:''}${r.kind==='workout'?workoutRow(r):''}${r.extra?.ibSmm?`<p class="muted">骨骼肌量 ${esc(r.extra.ibSmm)} kg｜體脂肪量 ${esc(r.extra.ibFatMass||'—')} kg｜體脂率 ${esc(r.extra.ibPbf||'—')}%</p>`:''}${r.extra?.fiber!==undefined&&n(r.extra.fiber)!==null?`<p class="muted">纖維 ${esc(r.extra.fiber)} g</p>`:''}${r.kind==='meal'?mealHistoryDetails(r):''}${r.note?`<p>${esc(r.note)}</p>`:''}<div class="entry-actions"><button class="btn secondary" data-edit="${esc(r.id)}">編輯</button><button class="btn danger" data-remove="${esc(r.id)}">刪除</button></div></div>`}
+function render(){const now=new Date(),start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);const wk=records.filter(r=>r.kind==='workout'&&dateOf(r)>=start).length;const ym=localDate(now).slice(0,7);$('weekCount').innerHTML=`${wk}<em>筆</em>`;$('totalCount').innerHTML=`${records.length}<em>筆</em>`;$('monthCount').innerHTML=`${records.filter(r=>localDate(dateOf(r)).startsWith(ym)).length}<em>筆</em>`;
 const sorted=records.slice().sort((a,b)=>dateOf(b)-dateOf(a));$('recent').innerHTML=sorted.length?sorted.slice(0,3).map(card).join(''):'<div class="empty">還沒有紀錄，從上方拍一張開始吧。</div>';$('historyTotal').textContent=records.length+' 筆';const months=[...new Set(records.map(r=>localDate(dateOf(r)).slice(0,7)))].sort().reverse();const mf=$('monthFilter'),old=mf.value;mf.innerHTML='<option value="all">所有月份</option>'+months.map(m=>`<option value="${m}">${m}</option>`).join('');mf.value=months.includes(old)?old:'all';renderHistory();renderDailyNutrition();}
 function renderHistory(){let arr=records.slice().sort((a,b)=>dateOf(b)-dateOf(a));if($('filter').value!=='all')arr=arr.filter(r=>r.kind===$('filter').value);if($('monthFilter').value!=='all')arr=arr.filter(r=>localDate(dateOf(r)).startsWith($('monthFilter').value));$('entries').innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">沒有符合條件的紀錄。</div>'}
 window.removeRecord=id=>{if(confirm('確定刪除這筆紀錄？')&&save(records.filter(r=>String(r.id)!==id))){render();inbodyReport()}};
 for(const id of ['recent','entries']) $(id).addEventListener('click',e=>{const btn=e.target.closest('button[data-edit],button[data-remove]');if(!btn)return;if(btn.dataset.edit!==undefined)window.editRecord(btn.dataset.edit);else window.removeRecord(btn.dataset.remove);});
-let editingId=null,pendingImage='',imageTask=null,imageGeneration=0;
-function clearForm(){imageGeneration++;imageTask=null;['desc','weight','protein','calories','carbs','fat','note',...mealKeys,...ibKeys,...workoutKeys,'mealJson','ibJson','exerciseName','exerciseWeight','exerciseSets','exerciseReps'].forEach(id=>{if($(id))$(id).value=''});$('legacyWorkout').classList.add('hidden');refreshExerciseMenu('');$('recordImage').value='';$('imagePreview').removeAttribute('src');$('imagePreview').classList.add('hidden');pendingImage='';editingId=null;$('date').value=localDateTime(new Date());setKind();}
-function addRecord(kind,workout){const dateValue=$('date').value,date=dateValue?new Date(dateValue):new Date();
- if(!Number.isFinite(date.getTime())){alert('請輸入有效的日期與時間。');return false;}
- const old=records.find(r=>String(r.id)===editingId);
- const rec={...old,id:old?.id??(Date.now().toString()+Math.random().toString(16).slice(2,6)),kind,desc:$('desc').value.trim()||(workout?.name??''),date:date.toISOString(),image:pendingImage,weight:$('weight').value,protein:$('protein').value,calories:$('calories').value,carbs:$('carbs').value,fat:$('fat').value,note:$('note').value.trim(),extra:{...old?.extra}};
- const keys=kind==='meal'?mealKeys:kind==='inbody'?ibKeys:workoutKeys;
- keys.forEach(k=>rec.extra[k]=$(k).value);
- if(workout)rec.extra.workout=workout;
- const next=old?records.map(r=>String(r.id)===editingId?rec:r):[...records,rec];
- if(!save(next))return false;
- render();clearForm();inbodyReport();return true;
-}
 function compressImage(file){return new Promise((resolve,reject)=>{const rd=new FileReader();rd.onerror=reject;rd.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,1500/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};img.src=rd.result};rd.readAsDataURL(file)})}
-function setKind(){const k=$('kind').value;
- $('mealExtra').classList.toggle('hidden',k!=='meal');$('inbodyExtra').classList.toggle('hidden',k!=='inbody');$('workoutExtra').classList.toggle('hidden',k!=='workout');
- $('generalNumbers').classList.toggle('hidden',k==='workout');$('photoField').classList.toggle('hidden',k==='workout');$('kind').disabled=editingId!==null;
- $('saveText').textContent=editingId!==null?'儲存修改':k==='workout'?'完成動作':'保存紀錄';
- $('saveHint').textContent=k==='workout'?'完成後會在紀錄中顯示一列。':'至少填寫一項文字、數據或照片。';
+const FORM_KINDS=['workout','meal','inbody'];
+const fixId=r=>String(r.id);
+const drafts=Object.fromEntries(FORM_KINDS.map(k=>[k,{id:null,image:'',task:null,generation:0,result:null}]));
+const DATE_ID={workout:'workoutDate',meal:'mealDate',inbody:'ibDate'};
+const BTN_ID={workout:'finishWorkout',meal:'saveMeal',inbody:'saveInbody'};
+const PHOTO_PREFIX={meal:'meal',inbody:'ib'};
+const BASE_BUTTON={workout:'完成動作',meal:'儲存飲食紀錄',inbody:'儲存 InBody 紀錄'};
+const TRACKED_MEAL_FIELDS=[['calories','總熱量','kcal'],['protein','蛋白質','g'],['carbs','碳水','g'],['fat','脂肪','g'],['fiber','膳食纖維','g'],['sugar','糖','g'],['sodium','鈉','mg']];
+const FULL_IB=[['ibWeight','體重','kg'],['ibSmm','全身骨骼肌量','kg'],['ibFatMass','全身體脂肪量','kg'],['ibPbf','全身體脂率','%'],['ibHeight','身高','cm'],['ibBmi','BMI',''],['ibBmr','基礎代謝率','kcal'],['ibVisceral','內臟脂肪等級',''],['ibScore','InBody 分數','']];
+const SEG_IB=[['左手','LA'],['右手','RA'],['軀幹','Trunk'],['左腿','LL'],['右腿','RL']];
+const SLOT_VALUES=['早餐','午餐','晚餐','其他'];
+const THEME_CHOICES=['light','dark','warm','muscle','tech','minimal'];
+const THEME_KEY='fitlog_v6_theme',EXERCISE_KEY='fitlog_v6_exercise_catalog';
+let catalog=[];
+try {const a=JSON.parse(localStorage.getItem(EXERCISE_KEY)||'[]');if(Array.isArray(a))catalog=a.filter(x=>typeof x?.group==='string'&&typeof x?.name==='string'&&x.name.length<=80);} catch {}
+function rememberExercise(group,name){
+ if(catalog.some(x=>x.group===group&&x.name===name))return;
+ catalog=[...catalog,{group,name}];try{localStorage.setItem(EXERCISE_KEY,JSON.stringify(catalog));}catch{}
 }
-$('kind').addEventListener('change',setKind);
+function applyTheme(theme,persist=false){
+ const chosen=THEME_CHOICES.includes(theme)?theme:'light';
+ document.documentElement.dataset.theme=chosen;
+ document.querySelector('meta[name="theme-color"]').setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+ $('themeChoice').value=chosen;
+ if(persist){try{localStorage.setItem(THEME_KEY,chosen);$('themeStatus').textContent='已套用並保存。';}catch{$('themeStatus').textContent='已套用；這次未能保存偏好。';}}
+}
+let rememberedTheme='light'; try { rememberedTheme=localStorage.getItem(THEME_KEY)||'light'; }catch{}
+applyTheme(rememberedTheme);
+$('themeChoice').addEventListener('change',e=>applyTheme(e.target.value,true));
+
+function status(k,txt,error=false){
+ const el=$(k+'Status');el.textContent=txt;el.classList.toggle('error',error);
+}
+function reportPhoto(k,img){
+ const el=$(PHOTO_PREFIX[k]+'Preview'),src=safeImage(img);
+ if(src){el.src=src;el.classList.remove('hidden');}
+ else{el.removeAttribute('src');el.classList.add('hidden');}
+}
+function mealHistoryDetails(r){
+ const e=r.extra||{}, items=Array.isArray(e.items)?e.items.filter(x=>x&&typeof x==='object').map(x=>[txt(x.food,100),txt(x.portion,100)].filter(Boolean).join('：')).filter(Boolean).join('；'):'';
+ const rows=[['食物明細',items],['估計份量',e.portion],['估算誤差',e.estimateRange],['可信度',e.confidence],['辨識補充',e.aiNote],['來源',e.analysisSource]];
+ if(!['calories','protein','carbs','fat'].some(k=>n(r[k])!==null))rows.push(['狀態','未有營養數據']);
+ return rows.filter(([,value])=>typeof value==='string'&&value.trim()).map(([label,value])=>'<p class="help">'+label+'：'+esc(value)+'</p>').join('');
+}
+function renderImported(k){
+ if(k==='workout')return;
+ const draft=drafts[k], prefix=PHOTO_PREFIX[k], e=$(prefix+'Result'), r=draft.result;
+ if(!r){
+  e.innerHTML=draft.id!==null?'<p class="help">沒有新匯入結果；儲存時會保留這筆既有數據。</p>':'<p class="help">尚未匯入辨識結果。可先保存未分析紀錄，日後在「紀錄」補上。</p>';
+  return;
+ }
+ const fields=k==='meal'?TRACKED_MEAL_FIELDS:[...FULL_IB,...SEG_IB.flatMap(([label,key])=>[['lean'+key,label+'肌肉量','kg'],['fat'+key,label+'脂肪量','kg'],['leanPct'+key,label+'肌肉標準','%'],['fatPct'+key,label+'脂肪標準','%']])];
+ const core=k==='meal'?4:4;
+ const stats=fields.filter(([id],i)=>i<core||n(r[id])!==null);
+ const extra=k==='meal'
+  ? [['辨識餐點',r.desc],['估計份量',r.portion],['食物明細',r.items?.map(a=>[a.food,a.portion].filter(Boolean).join('：')).join('；')],['估算誤差',r.estimateRange],['可信度',r.confidence],['估算補充',r.note]]
+  : [['辨識補充',r.ibOther]];
+ e.innerHTML='<div class="report-grid">'+stats.map(([id,label,unit])=>'<div class="metric"><small>'+label+'</small><b>'+esc(n(r[id])??'未提供')+(n(r[id])!==null&&unit?' '+unit:'')+'</b></div>').join('')+'</div>'+extra.filter(([,v])=>v).map(([label,v])=>'<p class="help">'+label+'：'+esc(v)+'</p>').join('')+'<p class="help">以上為貼回的結果；FitLog 未自行執行或驗證辨識。缺漏不計為 0。</p>';
+}
+function clearForm(k){
+ const form=$(k+'Form'), draft=drafts[k];form.reset();
+ Object.assign(draft,{id:null,image:'',task:null,generation:draft.generation+1,result:null});
+ $(DATE_ID[k]).value=k==='workout'?localDateTime(new Date()):localDate(new Date());
+ $(BTN_ID[k]).textContent=BASE_BUTTON[k];status(k,'');
+ if(k==='workout'){refreshExerciseMenu('');$('completedWorkout').replaceChildren();}
+ else{reportPhoto(k,'');renderImported(k);}
+}
+function begin(k){
+ if(drafts[k].id!==null)clearForm(k);
+ showView(k);
+}
+function recordDate(k,old){
+ const raw=$(DATE_ID[k]).value;
+ if(!raw)return null;
+ if(k!=='workout'&&old&&raw===localDate(dateOf(old)))return old.date??null;
+ if(k==='workout'&&old&&old.date&&raw===localDateTime(dateOf(old)))return old.date;
+ const d=new Date(k==='workout'?raw:raw+'T12:00:00');
+ return Number.isFinite(d.getTime())?d.toISOString():null;
+}
+function newId(){return Date.now().toString()+Math.random().toString(36).slice(2,10);}
+function persistRecord(k,rec){
+ const editing=drafts[k].id;
+ const next=editing!==null?records.map(r=>fixId(r)===editing?rec:r):[...records,rec];
+ if(!save(next)){status(k,'未儲存，現有紀錄未更動。',true);return false;}
+ render();inbodyReport();return true;
+}
+function currentEdit(k){return drafts[k].id===null?undefined:records.find(r=>fixId(r)===drafts[k].id);}
+function numericValue(v){
+ if(typeof v==='number')return Number.isFinite(v)&&v>=0?v:null;
+ if(typeof v!=='string'||!/^\d+(?:\.\d+)?$/.test(v.trim()))return null;
+ const a=Number(v.trim());return Number.isFinite(a)?a:null;
+}
+const found=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const txt=(v,limit=1200)=>typeof v==='string'?v.trim().slice(0,limit):'';
+function parseAnalysis(k,t){
+ const clean=t.trim().replace(/^\s*```(?:json)?\s*/i,'').replace(/\s*```\s*$/,'');
+ const raw=JSON.parse(clean);
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('object required');
+ const value={};
+ const nums=k==='meal'?TRACKED_MEAL_FIELDS.map(x=>x[0]):ibKeys.filter(x=>x!=='ibOther');
+ for(const key of nums)if(found(raw,key)){const a=numericValue(raw[key]);if(a!==null)value[key]=a;}
+ if(!Object.keys(value).length)throw Error('no recognized measurements');
+ if(k==='meal'){
+  for(const key of ['desc','portion','estimateRange','confidence','note']) if(found(raw,key))value[key]=txt(raw[key]);
+  if(Array.isArray(raw.items))value.items=raw.items.slice(0,30).filter(x=>x&&typeof x==='object').map(x=>({food:txt(x.food,100),portion:txt(x.portion,100)})).filter(x=>x.food||x.portion);
+ }else if(found(raw,'ibOther'))value.ibOther=txt(raw.ibOther);
+ return value;
+}
+function importResult(k){
+ const d=drafts[k], pref=PHOTO_PREFIX[k];
+ try{d.result=parseAnalysis(k,$(pref+'Json').value);renderImported(k);status(k,'已讀取貼回的資料。請核對後儲存。');}
+ catch{d.result=null;renderImported(k);status(k,'找不到有效且可辨識的數值。請貼上 ChatGPT 回傳的完整 JSON，缺漏留空。',true);}
+}
+$('mealImport').onclick=()=>importResult('meal');
+$('ibImport').onclick=()=>importResult('inbody');
+for(const k of ['meal','inbody']){
+ const pref=PHOTO_PREFIX[k], d=drafts[k];
+ $(pref+'Json').addEventListener('input',()=>{if(d.result){d.result=null;renderImported(k);status(k,'貼上的內容已變更，請重新讀取再儲存。');}});
+ $(pref+'Photo').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const gen=++d.generation;
+  d.task=compressImage(f).then(img=>{if(gen!==d.generation)return;d.image=img;reportPhoto(k,img);if(d.result){d.result=null;renderImported(k);}status(k,'照片只保存在此裝置；如需分析，請自行附到 ChatGPT。');})
+   .catch(()=>{if(gen===d.generation)status(k,'照片讀取失敗。請試用 JPEG 或 PNG；未替換先前照片。',true);})
+   .finally(()=>{if(gen===d.generation)d.task=null;});
+ });
+}
+$('mealText').addEventListener('input',()=>{if(drafts.meal.result){drafts.meal.result=null;renderImported('meal');status('meal','餐點內容已變更，請重新分析或讀取貼上的結果。');}});
 $('muscleGroup').addEventListener('change',()=>{refreshExerciseMenu($('muscleGroup').value);$('exerciseName').value='';});
 $('exerciseSelect').addEventListener('change',()=>{exerciseNameField();if($('exerciseSelect').value===NEW_EXERCISE)$('exerciseName').focus();});
-setKind();
-$('recordImage').addEventListener('change',e=>{
- const f=e.target.files[0];if(!f)return;const generation=++imageGeneration;
- imageTask=compressImage(f).then(img=>{if(generation!==imageGeneration)return;pendingImage=img;$('imagePreview').src=img;$('imagePreview').classList.remove('hidden');}).catch(()=>{if(generation===imageGeneration)alert('照片讀取失敗，請再試一次。');}).finally(()=>{if(generation===imageGeneration)imageTask=null;});
+$('workoutForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const old=currentEdit('workout'),group=$('muscleGroup').value, v=workoutForm(),date=recordDate('workout',old);
+ if(!group||!date||!validWorkout(v)){status('workout','請選部位與動作；重量須大於或等於零，組數與次數須為正整數。',true);return;}
+ const w={name:v.name,weight:Number(v.weight),sets:Number(v.sets),reps:Number(v.reps)};
+ const rec={...old,id:old?.id??newId(),kind:'workout',date,desc:old?.desc||w.name,extra:{...old?.extra,muscleGroup:group,workout:w}};
+ if(!persistRecord('workout',rec))return;
+ rememberExercise(group,w.name);
+ drafts.workout.id=null;
+ $('finishWorkout').textContent=BASE_BUTTON.workout;
+ for(const key of ['exerciseName','exerciseWeight','exerciseSets','exerciseReps'])$(key).value='';
+ refreshExerciseMenu(group);
+ $('completedWorkout').innerHTML=workoutRow(rec)+$('completedWorkout').innerHTML;
+ status('workout','已保存。可直接選擇下一個動作。');
+ $('exerciseSelect').focus({preventScroll:true});
 });
-document.querySelectorAll('[data-new]').forEach(btn=>btn.addEventListener('click',()=>{clearForm();$('kind').value=btn.dataset.new;setKind();showView('record');}));
-$('saveText').addEventListener('click',()=>{
- const k=$('kind').value;if(imageTask){alert('照片仍在讀取，請稍後再保存。');return;}
- let workout;
- if(k==='workout'){
-  const v=workoutForm(), legacy=editingId!==null&&!$('legacyWorkout').classList.contains('hidden');
-  if(!legacy||v.name||v.weight||v.sets||v.reps||$('exerciseSelect').value){
-   if(!$('muscleGroup').value){alert('請先選擇訓練部位。');$('muscleGroup').focus();return;}
-   if(!validWorkout(v)){alert('請選擇或輸入動作，填寫不小於 0 的重量，以及大於 0 的整數組數和次數。');return;}
-   workout={name:v.name,weight:Number(v.weight),sets:Number(v.sets),reps:Number(v.reps)};
+for(const k of ['meal','inbody']){
+ $(k+'Form').addEventListener('submit',e=>{
+  e.preventDefault();const d=drafts[k],pref=PHOTO_PREFIX[k],old=currentEdit(k),date=recordDate(k,old);
+  if(d.task){status(k,'照片尚在讀取，請稍後再儲存。',true);return;}
+  if(!date){status(k,'請選擇有效日期。',true);return;}
+  if($(pref+'Json').value.trim()&&!d.result){status(k,'有尚未讀取或無效的 JSON。請先讀取結果，或清除此欄位後保存。',true);return;}
+  const slot=k==='meal'?$('mealSlot').value:'',content=k==='meal'?$('mealText').value.trim():'';
+  if(k==='meal'&&!SLOT_VALUES.includes(slot)){status(k,'請先選擇餐次。',true);return;}
+  if(!d.image&&!d.result&&!content&&!old){status(k,k==='meal'?'請提供餐點文字或照片。':'請先選擇 InBody 報告照片，或貼回辨識結果。',true);return;}
+  const rec={...old,id:old?.id??newId(),kind:k,date,image:d.image||old?.image||'',extra:{...old?.extra}};
+  const result=d.result;
+  if(k==='meal'){
+   rec.desc=content||result?.desc||old?.desc||slot;
+   rec.extra.mealSlot=slot;
+   rec.extra.mealText=content;
+   if(result){
+    for(const key of ['calories','protein','carbs','fat']) if(found(result,key))rec[key]=result[key];
+    for(const key of ['fiber','sugar','sodium','estimateRange','confidence','portion','items'])if(found(result,key))rec.extra[key]=result[key];
+    if(result.note)rec.extra.aiNote=result.note;
+   }
+  }else{
+   rec.desc=old?.desc||'InBody 測量';
+   if(result){
+    for(const key of ibKeys)if(found(result,key))rec.extra[key]=result[key];
+    if(found(result,'ibWeight'))rec.weight=result.ibWeight;
+   }
   }
- }else{
-  const keys=k==='inbody'?ibKeys:mealKeys;
-  if(![$('desc').value.trim(),$('note').value.trim(),pendingImage,...['weight','protein','calories','carbs','fat',...keys].map(id=>$(id).value)].some(Boolean)){alert('請至少輸入一項文字或數據，或選擇照片。');return;}
- }
- if(!addRecord(k,workout))return;
- if(k==='workout'){ $('filter').value='workout';$('monthFilter').value='all';renderHistory();showView('history'); }
- else alert('紀錄已保存');
-});
+  if(result)rec.extra.analysisSource='使用者貼回 ChatGPT 結果';
+  if(!persistRecord(k,rec))return;
+  clearForm(k);status(k,result?'已儲存紀錄及匯入結果。':'已儲存紀錄；未匯入新的辨識數據。');
+ });
+}
 window.editRecord=id=>{
- const r=records.find(x=>String(x.id)===id);if(!r)return;
- clearForm();editingId=id;$('kind').value=r.kind;$('desc').value=r.desc??'';$('date').value=localDateTime(dateOf(r));
- ['weight','protein','calories','carbs','fat','note'].forEach(k=>$(k).value=r[k]??'');
- [...mealKeys,...ibKeys,...workoutKeys].forEach(k=>{if($(k))$(k).value=r.extra?.[k]??'';});
- if(r.kind==='workout'){
-  const group=r.extra?.muscleGroup;
+ const r=records.find(x=>fixId(x)===id);if(!r||!FORM_KINDS.includes(r.kind))return;
+ const k=r.kind;clearForm(k);drafts[k].id=id;
+ $(DATE_ID[k]).value=k==='workout'?localDateTime(dateOf(r)):localDate(dateOf(r));
+ $(BTN_ID[k]).textContent='儲存修改';
+ if(k==='workout'){
+  const group=txt(r.extra?.muscleGroup,80),w=r.extra?.workout;
   if(group&&![...$('muscleGroup').options].some(o=>o.value===group))$('muscleGroup').add(new Option(group,group));
-  $('muscleGroup').value=group||'';
-  const w=r.extra?.workout;refreshExerciseMenu($('muscleGroup').value,validWorkout(w)?w.name:'');
-  if(!validWorkout(w)||r.extra?.exerciseDetails)$('legacyWorkout').classList.remove('hidden');
-  if(validWorkout(w)){ $('exerciseWeight').value=w.weight;$('exerciseSets').value=w.sets;$('exerciseReps').value=w.reps; }
+  $('muscleGroup').value=group;
+  refreshExerciseMenu(group,validWorkout(w)?w.name:'');
+  if(validWorkout(w))for(const [key,v] of [['exerciseWeight',w.weight],['exerciseSets',w.sets],['exerciseReps',w.reps]])$(key).value=v;
+  else status(k,'舊版文字會保留。若要轉成新版一列，請重新選動作並填數值。');
+ }else{
+  drafts[k].image=safeImage(r.image);
+  reportPhoto(k,drafts[k].image);
+  if(k==='meal'){$('mealText').value=r.extra?.mealText??r.desc??'';$('mealSlot').value=r.extra?.mealSlot??'';}
+  renderImported(k);
  }
- pendingImage=safeImage(r.image);if(pendingImage){$('imagePreview').src=pendingImage;$('imagePreview').classList.remove('hidden');}
- setKind();showView('record');
+ showView(k);
 };
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
+for(const k of FORM_KINDS)clearForm(k);
+document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>begin(b.dataset.new));
+
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id||(b.dataset.view==='new'&&['meal','inbody','workout'].includes(id))));window.scrollTo(0,0)}
 $('filter').onchange=renderHistory;$('monthFilter').onchange=renderHistory;
 $('nutritionDate').onchange=renderDailyNutrition;
 function renderDailyNutrition(){
@@ -171,7 +394,7 @@ document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click
 window.addEventListener('error',e=>{console.error('FitLog runtime error:',e.message,e.filename,e.lineno);});
 window.addEventListener('unhandledrejection',e=>{console.error('FitLog async error:',e.reason);});
 function csvCell(v){if(typeof v==='string'&&/^\s*[=+@-]/.test(v)&&!/^\s*-?\d+(?:\.\d+)?\s*$/.test(v))v="'"+v;return '"'+String(v??'').replace(/"/g,'""')+'"'}
-function exportMonthly(format){const m=$('exportMonth').value;if(!m){alert('請先選擇月份');return}const arr=records.filter(r=>localDate(dateOf(r)).startsWith(m)).sort((a,b)=>dateOf(a)-dateOf(b));if(!arr.length){alert('這個月份沒有紀錄可以匯出。');return}const rows=[['日期','時間','類型','描述','重量／體重(kg)','蛋白質(g)','熱量(kcal)','碳水(g)','脂肪(g)','纖維(g)','糖(g)','鈉(mg)','InBody骨骼肌量(kg)','InBody體脂肪量(kg)','體脂率(%)','左手肌肉量','右手肌肉量','軀幹肌肉量','左腿肌肉量','右腿肌肉量','左手脂肪量','右手脂肪量','軀幹脂肪量','左腿脂肪量','右腿脂肪量','左手肌肉標準%','右手肌肉標準%','軀幹肌肉標準%','左腿肌肉標準%','右腿肌肉標準%','左手脂肪標準%','右手脂肪標準%','軀幹脂肪標準%','左腿脂肪標準%','右腿脂肪標準%','訓練肌群','訓練細節','估算誤差','可信度','備註','訓練動作','訓練重量(kg)','組數','次數／組'],...arr.map(r=>{const d=dateOf(r);return[localDate(d),d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}),labels[r.kind]||r.kind,r.desc,r.weight,r.protein,r.calories,r.carbs,r.fat,r.extra?.fiber,r.extra?.sugar,r.extra?.sodium,r.extra?.ibSmm,r.extra?.ibFatMass,r.extra?.ibPbf,r.extra?.leanLA,r.extra?.leanRA,r.extra?.leanTrunk,r.extra?.leanLL,r.extra?.leanRL,r.extra?.fatLA,r.extra?.fatRA,r.extra?.fatTrunk,r.extra?.fatLL,r.extra?.fatRL,r.extra?.leanPctLA,r.extra?.leanPctRA,r.extra?.leanPctTrunk,r.extra?.leanPctLL,r.extra?.leanPctRL,r.extra?.fatPctLA,r.extra?.fatPctRA,r.extra?.fatPctTrunk,r.extra?.fatPctLL,r.extra?.fatPctRL,r.extra?.muscleGroup,[exerciseSummary(r.extra?.workout),r.extra?.exerciseDetails].filter(Boolean).join('；'),r.extra?.estimateRange,r.extra?.confidence,r.note,r.extra?.workout?.name,r.extra?.workout?.weight,r.extra?.workout?.sets,r.extra?.workout?.reps]})];if(format==='xlsx'){downloadFile(makeXlsx(rows),`FitLog_${m}_月報.xlsx`);return}
+function exportMonthly(format){const m=$('exportMonth').value;if(!m){alert('請先選擇月份');return}const arr=records.filter(r=>localDate(dateOf(r)).startsWith(m)).sort((a,b)=>dateOf(a)-dateOf(b));if(!arr.length){alert('這個月份沒有紀錄可以匯出。');return}const rows=[['日期','時間','類型','描述','重量／體重(kg)','蛋白質(g)','熱量(kcal)','碳水(g)','脂肪(g)','纖維(g)','糖(g)','鈉(mg)','InBody骨骼肌量(kg)','InBody體脂肪量(kg)','體脂率(%)','左手肌肉量','右手肌肉量','軀幹肌肉量','左腿肌肉量','右腿肌肉量','左手脂肪量','右手脂肪量','軀幹脂肪量','左腿脂肪量','右腿脂肪量','左手肌肉標準%','右手肌肉標準%','軀幹肌肉標準%','左腿肌肉標準%','右腿肌肉標準%','左手脂肪標準%','右手脂肪標準%','軀幹脂肪標準%','左腿脂肪標準%','右腿脂肪標準%','訓練肌群','訓練細節','估算誤差','可信度','備註','訓練動作','訓練重量(kg)','組數','次數／組','餐次','估計份量','飲食辨識補充','辨識來源'],...arr.map(r=>{const d=dateOf(r);return[localDate(d),d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}),recordLabel(r.kind),r.desc,r.weight,r.protein,r.calories,r.carbs,r.fat,r.extra?.fiber,r.extra?.sugar,r.extra?.sodium,r.extra?.ibSmm,r.extra?.ibFatMass,r.extra?.ibPbf,r.extra?.leanLA,r.extra?.leanRA,r.extra?.leanTrunk,r.extra?.leanLL,r.extra?.leanRL,r.extra?.fatLA,r.extra?.fatRA,r.extra?.fatTrunk,r.extra?.fatLL,r.extra?.fatRL,r.extra?.leanPctLA,r.extra?.leanPctRA,r.extra?.leanPctTrunk,r.extra?.leanPctLL,r.extra?.leanPctRL,r.extra?.fatPctLA,r.extra?.fatPctRA,r.extra?.fatPctTrunk,r.extra?.fatPctLL,r.extra?.fatPctRL,r.extra?.muscleGroup,[exerciseSummary(r.extra?.workout),r.extra?.exerciseDetails].filter(Boolean).join('；'),r.extra?.estimateRange,r.extra?.confidence,r.note,r.extra?.workout?.name,r.extra?.workout?.weight,r.extra?.workout?.sets,r.extra?.workout?.reps,r.extra?.mealSlot,r.extra?.portion,r.extra?.aiNote,r.extra?.analysisSource]})];if(format==='xlsx'){downloadFile(makeXlsx(rows),`FitLog_${m}_月報.xlsx`);return}
 const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
 downloadFile(new Blob([csv],{type:'text/csv;charset=utf-8;'}),`FitLog_${m}_月報.csv`);
 }
@@ -209,34 +432,91 @@ function makeXlsx(rows){
 }
 function downloadFile(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='FitLog_full_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const a=JSON.parse(rd.result);if(!validBackup(a))throw new Error('Invalid backup');if(!confirm(`將匯入 ${a.length} 筆紀錄並取代目前資料，確定嗎？`))return;if(save(a)){clearForm();render();inbodyReport();alert('備份匯入完成')}}catch(err){alert('備份檔格式不正確')}};rd.readAsText(f);e.target.value=''};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='FitLog_full_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const a=JSON.parse(rd.result);if(!validBackup(a))throw new Error('Invalid backup');if(!confirm(`將匯入 ${a.length} 筆紀錄並取代目前資料，確定嗎？`))return;if(save(a)){for(const k of FORM_KINDS)clearForm(k);render();inbodyReport();alert('備份匯入完成')}}catch(err){alert('備份檔格式不正確')}};rd.readAsText(f);e.target.value=''};
 
 function validBackup(a){
  if(!Array.isArray(a))return false;
  const ids=new Set();
  return a.every(r=>{
-  if(!r||typeof r!=='object'||Array.isArray(r)||!['meal','inbody','workout'].includes(r.kind)||!['string','number'].includes(typeof r.id)||!String(r.id).trim()||ids.has(String(r.id)))return false;
+  if(!r||typeof r!=='object'||Array.isArray(r)||typeof r.kind!=='string'||!r.kind.trim()||!['string','number'].includes(typeof r.id)||!String(r.id).trim()||ids.has(String(r.id)))return false;
   if(r.date!=null&&(!r.date||!Number.isFinite(new Date(r.date).getTime())))return false;
   if(r.extra!=null&&(typeof r.extra!=='object'||Array.isArray(r.extra)))return false;
   ids.add(String(r.id));return true;
  });
 }
-function copyPrompt(text){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>alert('指令已複製，請貼到 ChatGPT。')).catch(()=>prompt('請複製以下指令：',text))}else prompt('請複製以下指令：',text)}
-$('mealPrompt').onclick=()=>copyPrompt(`你是營養估算助理。請根據我提供的餐點照片及文字描述，估算整份可食用份量與營養。照片不能確定的油、醬料、隱藏食材要註明假設；不要假裝精準。只回傳合法 JSON，不要加 Markdown。格式：{"desc":"餐點名稱","portion":"估計份量","protein":0,"carbs":0,"fat":0,"calories":0,"fiber":0,"sugar":0,"sodium":0,"estimateRange":"±20–30%","confidence":"中","note":"估算依據與不確定因素"}. 若無法判斷的欄位請用空字串，不要猜。我的文字描述：${$('desc').value}；補充：${$('note').value}`);
-$('mealImport').onclick=()=>{try{const j=JSON.parse($('mealJson').value.trim().replace(/^```(?:json)?|```$/gm,''));$('desc').value=j.desc||$('desc').value;$('protein').value=j.protein??'';$('carbs').value=j.carbs??'';$('fat').value=j.fat??'';$('calories').value=j.calories??'';$('fiber').value=j.fiber??'';$('sugar').value=j.sugar??'';$('sodium').value=j.sodium??'';$('estimateRange').value=j.estimateRange||'';$('confidence').value=j.confidence||'';$('note').value=[ $('note').value,j.portion?`估計份量：${j.portion}`:'',j.note||''].filter(Boolean).join('\n');alert('AI 營養結果已填入，請檢查後按「保存紀錄」。')}catch(e){alert('JSON 格式無法辨識。請將 ChatGPT 回覆的 JSON 原文完整貼上。')}};
-$('ibPrompt').onclick=()=>copyPrompt(`你是 InBody 報告資料擷取助理。請仔細讀取我提供的 InBody 報告照片，只擷取看得清楚的數字；看不清楚或報告沒有的欄位請留空字串，絕對不要猜。請保留測量單位，只回傳合法 JSON，不要加 Markdown。格式：{"desc":"InBody 測量","ibHeight":"","ibWeight":"","ibSmm":"","ibFatMass":"","ibPbf":"","ibBmi":"","ibBmr":"","ibVisceral":"","ibScore":"","leanLA":"","leanRA":"","leanTrunk":"","leanLL":"","leanRL":"","fatLA":"","fatRA":"","fatTrunk":"","fatLL":"","fatRL":"","leanPctLA":"","leanPctRA":"","leanPctTrunk":"","leanPctLL":"","leanPctRL":"","fatPctLA":"","fatPctRA":"","fatPctTrunk":"","fatPctLL":"","fatPctRL":"","ibOther":"腰臀比、總水分等其他可辨識數據；不確定請註明"}. 分部位欄位依序是左手、右手、軀幹、左腿、右腿。`);
-$('ibImport').onclick=()=>{try{const j=JSON.parse($('ibJson').value.trim().replace(/^```(?:json)?|```$/gm,''));if(!j||typeof j!=='object'||Array.isArray(j))throw new Error('Invalid JSON object');ibKeys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(j,k))$(k).value=j[k]??''});if(j.ibWeight)$('weight').value=j.ibWeight;$('desc').value=j.desc||$('desc').value;alert('InBody 數據已填入，請逐項核對報告後保存。')}catch(e){alert('JSON 格式無法辨識。請貼上 ChatGPT 回覆的 JSON 原文。')}};
-function n(v){if(v===undefined||v===null||v==='')return null;const x=Number(v);return Number.isFinite(x)?x:null}function fmt(v,d=2){return v===null?'未提供':(v>0?'+':'')+v.toFixed(d)}
-function inbodyReport(){const all=records.filter(r=>r.kind==='inbody').sort((a,b)=>dateOf(a)-dateOf(b));if(!all.length){$('latestReport').innerHTML='<div class="empty">完成第一次 InBody 紀錄後，這裡會產生綜合分析。</div>';return}const cur=all[all.length-1],prev=all.length>1?all[all.length-2]:null,first=all[0],e=cur.extra||{},pe=prev?.extra||{},fe=first.extra||{};const fields=[['體重','ibWeight','kg'],['骨骼肌量','ibSmm','kg'],['體脂肪量','ibFatMass','kg'],['體脂率','ibPbf','%']];let html=`<p class="muted">測量日期：${dateOf(cur).toLocaleDateString('zh-TW')}｜累積 ${all.length} 次測量</p><div class="report-grid">`;
-for(const [label,key,unit] of fields){const v=n(e[key]),p=n(pe[key]),f=n(fe[key]);html+=`<div class="metric"><small>${label}</small><b>${v===null?'未提供':v+' '+unit}</b><div class="delta">${prev?(v!==null&&p!==null?`較上次 ${fmt(v-p)} ${unit}`:'較上次：資料不足'):'尚無前次資料'}</div><div class="help">${all.length>1?(v!==null&&f!==null?`較首次 ${fmt(v-f)} ${unit}`:'較首次：資料不足'):''}</div></div>`}html+='</div>';const cutoff=new Date(endOfDate(dateOf(cur))-90*86400000);function endOfDate(d){return d.getTime()}const recent=all.filter(r=>dateOf(r)>=cutoff);const base90=recent.length>1?recent[0]:null;html+=`<div class="subpanel"><h4>近 3 個月 InBody 趨勢</h4><p class="help">近 90 天共有 ${recent.length} 次測量。${base90&&base90.id!==cur.id?'以區間內第一次測量與本次比較。':'近 90 天尚無兩次可比較的測量。'}</p>${base90&&base90.id!==cur.id?`<p>骨骼肌量：${n(e.ibSmm)!==null&&n(base90.extra?.ibSmm)!==null?fmt(n(e.ibSmm)-n(base90.extra.ibSmm))+' kg':'資料不足'}；體脂肪量：${n(e.ibFatMass)!==null&&n(base90.extra?.ibFatMass)!==null?fmt(n(e.ibFatMass)-n(base90.extra.ibFatMass))+' kg':'資料不足'}</p>`:''}</div>`;
-const seg=[['左手','leanLA','fatLA','leanPctLA','fatPctLA'],['右手','leanRA','fatRA','leanPctRA','fatPctRA'],['軀幹','leanTrunk','fatTrunk','leanPctTrunk','fatPctTrunk'],['左腿','leanLL','fatLL','leanPctLL','fatPctLL'],['右腿','leanRL','fatRL','leanPctRL','fatPctRL']];html+='<div class="subpanel"><h4>分部位肌肉量與脂肪量</h4><div class="segment-scroll"><table class="segment-table"><tr><th>部位</th><th>肌肉量 kg</th><th>肌肉標準 %</th><th>脂肪量 kg</th><th>脂肪標準 %</th></tr>';for(const [name,lk,fk,lp,fp] of seg)html+=`<tr><td>${name}</td><td>${esc(n(e[lk])??'—')}</td><td>${esc(n(e[lp])??'—')}</td><td>${esc(n(e[fk])??'—')}</td><td>${esc(n(e[fp])??'—')}</td></tr>`;html+='</table></div></div>';
-const start=prev?dateOf(prev):new Date(dateOf(cur).getTime()-90*86400000),end=dateOf(cur);const meals=records.filter(r=>r.kind==='meal'&&dateOf(r)>=start&&dateOf(r)<=end),workouts=records.filter(r=>r.kind==='workout'&&dateOf(r)>=start&&dateOf(r)<=end);const days=Math.max(1,Math.ceil((end-start)/86400000)+1),sum=k=>meals.reduce((a,r)=>a+(n(r[k])||0),0),protein=sum('protein'),cal=sum('calories'),trackedDays=k=>new Set(meals.filter(r=>n(r[k])!==null).map(r=>localDate(dateOf(r)))).size,proteinDays=trackedDays('protein'),calDays=trackedDays('calories');html+=`<div class="subpanel"><h4>測量期間飲食（${meals.length} 筆紀錄／${days} 天）</h4><div class="report-grid"><div class="metric"><small>平均蛋白質／記錄日</small><b>${proteinDays? (protein/proteinDays).toFixed(1)+' g':'資料不足'}</b></div><div class="metric"><small>平均熱量／記錄日</small><b>${calDays?(cal/calDays).toFixed(0)+' kcal':'資料不足'}</b></div></div><p class="help">先加總每天已填的數值，再除以有填寫該欄位的天數；不代表未記錄日的實際攝取。蛋白質目標可在後續設定，暫不自行判定達標。</p></div>`;
-const by=Object.create(null);workouts.forEach(r=>{const g=r.extra?.muscleGroup||'未分類';by[g]=(by[g]||0)+1});html+=`<div class="subpanel"><h4>測量期間訓練（${workouts.length} 筆）</h4><p>${Object.keys(by).length?Object.entries(by).map(([k,v])=>`${esc(k)} ${v} 次`).join('、'):'尚無訓練紀錄'}</p><p class="help">訓練次數以已保存的訓練紀錄計算；未記錄的訓練不會推定為已完成。</p></div>`;
-const missing=[];if(n(e.ibSmm)===null)missing.push('骨骼肌量');if(n(e.ibFatMass)===null)missing.push('體脂肪量');if(!meals.length)missing.push('測量期間飲食紀錄');if(!workouts.length)missing.push('測量期間訓練紀錄');html+=`<div class="notice">資料完整度提醒：${missing.length?'目前缺少：'+missing.join('、')+'。本報告僅分析已提供資料，不補造數值。':'目前核心欄位已有資料；仍請以原始 InBody 報告核對辨識結果。'}<br>InBody 數值可能受水分、進食、運動及測量條件影響；單次差異不等同於純肌肉或脂肪變化。</div>`;html+=`<button class="btn secondary full" type="button" onclick="copyIntegratedReport()">複製綜合分析資料給 ChatGPT</button><p class="help">複製後貼到 ChatGPT，可產生文字版訓練、飲食與 InBody 綜合解讀；這一步仍需手動操作。</p>`;$('latestReport').innerHTML=html;}
-
-
-function withoutPhoto(r){if(!r)return null;const {image,...data}=r;return data;}
-window.copyIntegratedReport=()=>{const all=records.filter(r=>r.kind==='inbody').sort((a,b)=>dateOf(a)-dateOf(b));if(!all.length)return;const cur=all[all.length-1],prev=all.length>1?all[all.length-2]:null;const start=prev?dateOf(prev):new Date(dateOf(cur).getTime()-90*86400000),end=dateOf(cur);const meals=records.filter(r=>r.kind==='meal'&&dateOf(r)>=start&&dateOf(r)<=end).map(r=>({date:r.date,description:r.desc,protein:r.protein,calories:r.calories,carbs:r.carbs,fat:r.fat,fiber:r.extra?.fiber,confidence:r.extra?.confidence}));const workouts=records.filter(r=>r.kind==='workout'&&dateOf(r)>=start&&dateOf(r)<=end).map(r=>({date:r.date,muscleGroup:r.extra?.muscleGroup,details:[exerciseSummary(r.extra?.workout),r.extra?.exerciseDetails].filter(Boolean).join('；'),notes:r.note}));const payload={instruction:'請依據資料產生繁體中文 InBody 綜合報告。比較本次與上次、首次及近90天數據；分析五部位肌肉量、脂肪量與標準百分比；整合測量區間飲食和訓練。明確區分事實、推測、缺漏與測量誤差；不補造資料，不把 InBody 軀幹數據當成胸肌或背肌的直接測量，也不要將短期水分變化斷言為肌肉增減。提供下一階段可執行建議。',currentInBody:withoutPhoto(cur),previousInBody:withoutPhoto(prev),firstInBody:withoutPhoto(all[0]),inBodyHistory:all.map(withoutPhoto),meals,workouts,missingDataNotice:'只分析有紀錄的資料；飲食或訓練未記錄不代表沒有攝取或沒有訓練。'};copyPrompt(JSON.stringify(payload,null,2));};
+function copyPrompt(text){
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>alert('已複製。請到 ChatGPT 貼上。')).catch(()=>prompt('請複製以下內容：',text));
+ else prompt('請複製以下內容：',text);
+}
+$('mealPrompt').onclick=()=>{
+ const shape={desc:'',items:[{food:'',portion:''}],portion:'',protein:null,carbs:null,fat:null,calories:null,fiber:null,sugar:null,sodium:null,estimateRange:'',confidence:'',note:''};
+ const desc=$('mealText').value.trim();
+ copyPrompt('請根據這餐的文字與我另附的照片辨識食物，估算可食用份量與整餐營養。蛋白質、碳水、脂肪、纖維、糖用 g，鈉用 mg，熱量用 kcal。份量、油、醬料或食材若不確定，說明假設及誤差；無法合理估計的數值留 null。沒有足夠資料請先問我，不要編造。只回傳一個合法 JSON，不要附 Markdown。欄位格式：'+JSON.stringify(shape)+'\n餐次：'+$('mealSlot').value+'\n我的文字：'+(desc||'未提供，請依另附照片。'));
+};
+$('ibPrompt').onclick=()=>{
+ const shape=Object.fromEntries(ibKeys.map(key=>[key,key==='ibOther'?'':null]));
+ copyPrompt('請依我另附的 InBody 照片擷取數值，只回傳一個合法 JSON，不加 Markdown。重量、骨骼肌量與脂肪量用 kg，身高 cm，體脂率與分部位標準用 %；不要把百分比當成 kg，也不要推算未顯示的數值。分部位 LA 左手、RA 右手、Trunk 軀幹、LL 左腿、RL 右腿。看不清楚或未列的數字留 null，並於 ibOther 註明。欄位：'+JSON.stringify(shape));
+};
+function n(v){
+ if(v==null||v===''||(typeof v==='string'&&!v.trim())||!['string','number'].includes(typeof v))return null;
+ const x=Number(v);return Number.isFinite(x)?x:null;
+}
+function fmt(v){return (v>0?'+':'')+Number(v.toFixed(2));}
+function noImage(r){if(!r)return null;const {image,...v}=r;return v;}
+function reportContext(){
+ const all=records.filter(r=>r.kind==='inbody').sort((a,b)=>dateOf(a)-dateOf(b));
+ if(!all.length)return null;
+ const cur=all.at(-1),prev=all.length>1?all.at(-2):null,first=all[0],to=localDate(dateOf(cur)),end=new Date(to+'T12:00:00');
+ const cutoff=new Date(end);cutoff.setDate(1);cutoff.setMonth(cutoff.getMonth()-3);const limitDay=new Date(cutoff.getFullYear(),cutoff.getMonth()+1,0).getDate();cutoff.setDate(Math.min(end.getDate(),limitDay));
+ const from90=localDate(cutoff),from=prev?localDate(dateOf(prev)):from90;
+ const inRange=(r,a,b)=>{const d=localDate(dateOf(r));return d>=a&&d<=b;};
+ return {all,cur,prev,first,to,from,from90,recent:all.filter(r=>inRange(r,from90,to)),meals:records.filter(r=>r.kind==='meal'&&inRange(r,from,to)),workouts:records.filter(r=>r.kind==='workout'&&inRange(r,from,to))};
+}
+function newestValue(r,key){const primary=n(r?.extra?.[key]);return primary??(key==='ibWeight'?n(r?.weight):null);}
+function metricHtml(label,value){return '<div class="metric"><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>';}
+function trendSummary(label,key,unit,c){
+ const current=newestValue(c.cur,key),first=newestValue(c.first,key),prev=newestValue(c.prev,key);
+ const oldest=c.recent.find(r=>r!==c.cur&&newestValue(r,key)!==null);
+ const delta=(what,reference)=>'<div class="delta">'+what+'：'+(current===null||reference===null?'資料不足':fmt(current-reference)+' '+unit)+'</div>';
+ return '<div class="metric"><small>'+label+'</small><b>'+(current===null?'未提供':current+' '+unit)+'</b>'+delta('較首次',c.first===c.cur?null:first)+delta('較上次',prev)+delta('近三個月變化',newestValue(oldest,key))+'</div>';
+}
+function trendChart(label,key,unit,c){
+ const pts=c.recent.map(r=>[localDate(dateOf(r)),newestValue(r,key)]).filter(([,v])=>v!==null);
+ if(pts.length<2)return '<p class="help">'+label+'：近三個月不足兩筆，不畫趨勢。</p>';
+ const max=Math.max(...pts.map(([,v])=>v),1);
+ return '<div><b>'+label+'</b>'+pts.map(([date,v])=>'<div class="chart-line"><small class="chart-label">'+date+'：'+v+' '+unit+'</small><div class="chart-track" aria-hidden="true"><div class="chart-fill" style="--bar-width:'+Math.max(0,Math.min(100,100*v/max)).toFixed(2)+'%"></div></div></div>').join('')+'</div>';
+}
+function inbodyReport(){
+ const target=$('latestReport'),c=reportContext();
+ if(!c){target.innerHTML='<div class="empty">尚無 InBody 紀錄。新增資料後會在這裡呈現可比較的數值。</div>';return;}
+ const last=c.cur.extra||{}, measured=FULL_IB.slice(0,4);
+ const present=(id,unit)=>n(last[id])===null?'未提供':n(last[id])+(unit?' '+unit:'');
+ let html='<p class="help">本次：'+c.to+'；'+(c.prev?'上次：'+localDate(dateOf(c.prev))+'；':'無上次紀錄；')+'首次：'+localDate(dateOf(c.first))+'。近三個月自 '+c.from90+' 起。</p>';
+ html+='<div class="report-grid">'+measured.map(([key,label,unit])=>trendSummary(label,key,unit,c)).join('')+'</div>';
+ html+='<div class="subpanel"><h4>近三個月全身趨勢</h4><div class="trend-group">'+trendChart('骨骼肌量','ibSmm','kg',c)+trendChart('體脂肪量','ibFatMass','kg',c)+'</div><p class="help">每項只畫有數值的日期；沒有數據不當成零。</p></div>';
+ html+='<div class="subpanel"><h4>五個部位比較</h4>';
+ for(const [label,suf] of SEG_IB){
+  html+='<div class="subpanel"><h4>'+label+'</h4><div class="report-grid">'+trendSummary('肌肉量','lean'+suf,'kg',c)+trendSummary('脂肪量','fat'+suf,'kg',c)+'</div><p class="help">肌肉標準：'+present('leanPct'+suf,'%')+'；脂肪標準：'+present('fatPct'+suf,'%')+'</p></div>';
+ }
+ html+='</div>';
+ const known=FULL_IB.slice(4).filter(([key])=>n(last[key])!==null);
+ if(known.length||last.ibOther)html+='<div class="subpanel"><h4>其他可用報告數據</h4><div class="report-grid">'+known.map(([key,nm,unit])=>metricHtml(nm,present(key,unit))).join('')+'</div>'+(last.ibOther?'<p class="help">'+esc(last.ibOther)+'</p>':'')+'</div>';
+ const dates=k=>new Set(c.meals.filter(r=>n(r[k])!==null).map(r=>localDate(dateOf(r)))).size;
+ const mealStat=(key,label,unit)=>{const count=dates(key),sum=c.meals.reduce((a,r)=>a+(n(r[key])??0),0);return metricHtml('每日平均'+label,count?Number((sum/count).toFixed(1))+' '+unit+'（'+count+' 天）':'資料不足');};
+ const groups=new Map;
+ for(const r of c.workouts){const group=txt(r.extra?.muscleGroup,80)||'未分類';groups.set(group,(groups.get(group)||0)+1);}
+ const workoutDays=new Set(c.workouts.map(r=>localDate(dateOf(r)))).size;
+ html+='<div class="subpanel"><h4>測量期間飲食與訓練</h4><p class="help">'+c.from+' 至 '+c.to+'（含首尾日期）；飲食 '+c.meals.length+' 筆，訓練 '+c.workouts.length+' 筆、共 '+workoutDays+' 個有紀錄的日期。</p><div class="report-grid">'+TRACKED_MEAL_FIELDS.slice(0,4).map(([key,label,unit])=>mealStat(key,label,unit)).join('')+'</div><p class="help">'+(groups.size?[...groups].map(([k,v])=>esc(k)+' '+v+' 筆').join('、'):'缺少期間訓練紀錄。')+'</p><p class="help">每項平均只除以有該數值的日期；不能用缺少的紀錄推論沒有攝取或訓練，也不能以單次差異判定純肌肉或脂肪變化。</p></div>';
+ const missing=[...measured.filter(([id])=>newestValue(c.cur,id)===null).map(([,label])=>label),...SEG_IB.filter(([,suf])=>n(last['lean'+suf])===null||n(last['fat'+suf])===null).map(([label])=>label+'分部位數據不完整'),...(!c.meals.length?['期間飲食紀錄']:[]),...(!c.workouts.length?['期間訓練紀錄']:[])];
+ if(missing.length)html+='<div class="notice">缺少：'+missing.join('、')+'。只依已提供的資料呈現。</div>';
+ html+='<button class="btn secondary full" id="copyIntegrated" type="button">複製綜合資料給 ChatGPT</button><p class="help">上方摘要由 FitLog 根據資料計算，不是 AI 報告。如要文字解讀，可自行把複製內容貼進 ChatGPT。複製內容不含照片。</p>';
+ target.innerHTML=html;
+ $('copyIntegrated').onclick=()=>copyPrompt(JSON.stringify({
+  instruction:'請用繁體中文綜合比較本次、首次、上次和近三個月。整合全身、五部位、期間飲食及訓練。列出已確認數據與缺漏；不虛構、不把單次變化寫成純脂肪或肌肉變化。',
+  period:{from:c.from,to:c.to,trendFrom:c.from90},
+  current:noImage(c.cur),previous:noImage(c.prev),first:noImage(c.first),recent:c.recent.map(noImage),meals:c.meals.map(noImage),workouts:c.workouts.map(noImage)
+ },null,2));
+}
 
 render();inbodyReport();
 </script></body></html>
