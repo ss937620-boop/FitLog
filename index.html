@@ -66,6 +66,7 @@ nav .navin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bl
 nav button{min-width:0;border:0;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:11px;min-height:48px;border-radius:8px}
 nav button b{display:block;font-size:18px;line-height:1.25}nav button.active{background:var(--soft);color:var(--accent);font-weight:750}
 @media(max-width:340px){.brand p{font-size:10px}.date-pill{font-size:10px;padding-inline:5px}.action-pair{grid-template-columns:1fr}.workout-row{gap:3px}.workout-row small{font-size:10px}}
+.meal-manual{margin:8px 0 12px}.meal-manual summary{cursor:pointer;padding:8px 0;color:var(--accent);font-size:14px;font-weight:650}.meal-manual[open] summary{margin-bottom:4px}
 </style></head>
 <body>
 <header><div class="head"><div class="brand"><div class="logo">F</div><div><h1>FitLog <span>V6</span></h1><p>把每一次訓練，累積成看得見的進步</p></div></div><div class="date-pill" id="today"></div></div></header>
@@ -116,12 +117,15 @@ nav button b{display:block;font-size:18px;line-height:1.25}nav button.active{bac
     <div class="field"><label for="mealPhoto">餐點照片（選填）</label><input type="file" id="mealPhoto" accept="image/*"><img id="mealPreview" class="preview hidden" alt="餐點照片預覽"></div>
     <div class="ai-box">
       <h3>用 ChatGPT 估算營養</h3>
-      <p class="help">先試原生分享。若 ChatGPT 沒有同時顯示照片和指令，請複製指令，在 ChatGPT 按「＋」手動附上照片，再把回傳的 JSON 貼回。</p>
+      <p class="help">分享後，確認 ChatGPT 有照片和指令，再把回傳的 JSON 貼回。</p>
       <button type="button" class="btn full" id="mealShare">用 iPhone 分享照片＋指令</button>
-      <div class="action-pair"><button type="button" class="btn secondary" id="mealPrompt">複製分析指令</button><a id="mealChatLink" class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT</a></div>
-      <button type="button" class="btn secondary full hidden" id="mealDownload">下載照片供手動附加</button>
       <p id="mealShareStatus" class="status" role="status"></p>
-      <textarea id="mealCopyText" class="hidden" readonly aria-label="手動複製的 ChatGPT 指令"></textarea>
+      <details class="meal-manual"><summary>手動附圖</summary>
+        <p class="help">分享沒帶齊，或這餐只有文字時，可複製指令。若要加照片，在 ChatGPT 按「＋」附上。</p>
+        <div class="action-pair"><button type="button" class="btn secondary" id="mealPrompt">複製分析指令</button><a id="mealChatLink" class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT</a></div>
+        <button type="button" class="btn secondary full hidden" id="mealDownload">下載照片供手動附加</button>
+        <textarea id="mealCopyText" class="hidden" readonly aria-label="手動複製的 ChatGPT 指令"></textarea>
+      </details>
       <div class="field"><label for="mealJson">貼上 ChatGPT 結果（JSON）</label><textarea id="mealJson" spellcheck="false" autocapitalize="none"></textarea></div>
       <button type="button" class="btn secondary full" id="mealImport">讀取分析結果</button>
       <div id="mealResult" class="readout" aria-live="polite"></div>
