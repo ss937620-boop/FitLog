@@ -118,6 +118,15 @@ nav button b{display:block;font-size:18px;line-height:1.25}nav button.active{bac
 #history .v10-workout-table .v10-workout-origin td{padding-top:0;padding-bottom:6px}
 #history .v10-workout-table .v10-workout-origin .entry-actions{flex-wrap:wrap}
 #history .v10-workout-table .v10-workout-origin .history-detail-line{font-size:12px}
+#history .v10-history-date-btn{min-height:44px;padding:4px 7px;background:transparent;border:0;color:var(--accent);font:inherit;font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+#history .v10-workout-card .history-top .v10-history-date-btn{margin-inline-start:auto}
+#history .v10-history-actions{display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px}
+#fitlogHistoryDateDialog{width:min(calc(100% - 24px),420px);max-height:calc(100% - 24px);padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--text);overflow:auto;z-index:20}
+#fitlogHistoryDateDialog::backdrop{background:rgba(0,0,0,.48)}
+#fitlogHistoryDateDialog h2{font-size:17px;margin:0 0 5px}
+#fitlogHistoryDateDialog p{overflow-wrap:anywhere}
+#fitlogHistoryDateDialog .v10-date-dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+
 
 /* FitLog V8; reuse the six V7 palettes. */
 #home [aria-labelledby=goalDashboardHeading]{padding:12px;margin-bottom:11px}
@@ -300,7 +309,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 <section id="meal" class="view hidden" aria-labelledby="mealHeading">
   <div class="section-title"><h2 id="mealHeading">飲食紀錄</h2></div>
   <form id="mealForm" class="panel"><button id="v9OpenBreakfast" type="button" class="btn secondary full" style="margin-top:0">快速記早餐</button>
-    <div class="field"><label for="mealDate">日期</label><input type="date" id="mealDate" required></div>
+    <div class="field"><label for="mealDate">實際用餐日期</label><input type="date" id="mealDate" required></div>
     <div class="field"><label for="mealSlot">餐次</label><select id="mealSlot" required><option value="">選擇餐次</option><option>早餐</option><option>午餐</option><option>晚餐</option><option>其他</option></select></div>
     <div class="field"><label for="mealText">吃了什麼？</label><textarea id="mealText" maxlength="2000" placeholder="例如：一份雞腿便當，飯吃半碗"></textarea></div>
     <div class="field"><label for="mealPhoto">餐點照片（選填）</label><input type="file" id="mealPhoto" accept="image/*"><img id="mealPreview" class="preview hidden" alt="餐點照片預覽"></div>
@@ -325,7 +334,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 <section id="inbody" class="view hidden" aria-labelledby="ibHeading">
   <div class="section-title"><h2 id="ibHeading">InBody 紀錄</h2></div>
   <form id="inbodyForm" class="panel">
-    <div class="field"><label for="ibDate">測量日期</label><input type="date" id="ibDate" required></div>
+    <div class="field"><label for="ibDate">實際測量日期</label><input type="date" id="ibDate" required></div>
     <div class="field"><label for="ibPhoto">InBody 報告照片</label><input type="file" id="ibPhoto" accept="image/*"><img id="ibPreview" class="preview hidden" alt="InBody 報告照片預覽"></div>
     <div class="ai-box">
       <h3>用 ChatGPT 辨識報告</h3>
@@ -342,7 +351,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     <button id="saveInbody" class="btn full">儲存 InBody 紀錄</button><p id="inbodyStatus" class="status" role="status"></p><button id="v8AnalyzeMeasurement" type="button" class="btn secondary full hidden">分析這次 InBody</button>
   </form>
 </section>
-<section id="history" class="view hidden"><div class="section-title"><h2>全部紀錄</h2><small id="historyTotal">0 筆</small></div><div class="toolbar" style="margin-bottom:12px"><select id="filter" aria-label="篩選紀錄類型"><option value="all">全部類型</option><option value="meal">飲食</option><option value="inbody">InBody</option><option value="workout">訓練</option></select><select id="monthFilter" aria-label="篩選紀錄月份"><option value="all">所有月份</option></select></div><div class="panel" id="entries"><div class="empty">尚無紀錄。</div></div></section>
+<section id="history" class="view hidden"><div class="section-title"><h2>全部紀錄</h2><small id="historyTotal">0 筆</small></div><div class="toolbar" style="margin-bottom:12px"><select id="filter" aria-label="篩選紀錄類型"><option value="all">全部類型</option><option value="meal">飲食</option><option value="inbody">InBody</option><option value="workout">訓練</option></select><select id="monthFilter" aria-label="篩選紀錄月份"><option value="all">所有月份</option></select></div><p id="v10HistoryDateStatus" class="status" role="status"></p><div class="panel" id="entries"><div class="empty">尚無紀錄。</div></div></section>
 <section id="analysis" class="view hidden" aria-labelledby="v8AnalysisHeading">
 <div class="section-title"><h2 id="v8AnalysisHeading">分析報告</h2></div>
 <div id="v8AnalysisTabs" class="v8-tabs" aria-label="報告類別">
@@ -391,7 +400,50 @@ function localDate(d){let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);re
 function localDateTime(d){let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,16)}
 function save(next){try{localStorage.setItem(KEY,JSON.stringify(next));records=next;return true}catch(e){console.error('FitLog storage error:',e);alert('瀏覽器無法保存這次變更。現有紀錄未更動，請先匯出完整備份，或換用較小的照片後再試。');return false}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function dateOf(r){const d=r.date?new Date(r.date):new Date();return Number.isFinite(d.getTime())?d:new Date();}
+function fitlogToday(){return localDate(new Date());}
+function fitlogDayPattern(day){return typeof day==='string'&&/^\d{4}-\d\d-\d\d$/.test(day);}
+function fitlogValidDay(day){
+ if(!fitlogDayPattern(day))return false;
+ const d=new Date(day+'T12:00:00');
+ return Number.isFinite(d.getTime())&&localDate(d)===day;
+}
+function fitlogStoredDate(raw){
+ if(fitlogDayPattern(raw))return fitlogValidDay(raw)?new Date(raw+'T12:00:00'):null;
+ if((typeof raw!=='string'&&typeof raw!=='number')||String(raw).trim()==='')return null;
+ if(typeof raw==='string'&&/^\d{4}-\d\d-\d\d[T ]/.test(raw)&&!fitlogValidDay(raw.slice(0,10)))return null;
+ const d=new Date(raw);
+ return Number.isFinite(d.getTime())?d:null;
+}
+function fitlogActualDay(r){
+ if(fitlogValidDay(r?.actualDate))return r.actualDate;
+ const d=fitlogStoredDate(r?.date);return d?localDate(d):null;
+}
+function fitlogEventDate(r){
+ const d=fitlogStoredDate(r?.date),day=fitlogActualDay(r);
+ if(!day)return null;
+ if(d&&localDate(d)===day)return d;
+ const local=new Date(day+'T12:00:00');
+ if(d&&!fitlogDayPattern(r.date)){
+  local.setHours(d.getHours(),d.getMinutes(),d.getSeconds(),d.getMilliseconds());
+  if(localDate(local)!==day)return new Date(day+'T12:00:00');
+ }
+ return local;
+}
+function fitlogMoveRecordDate(r,day){
+ if(!r||!fitlogValidDay(day)||day>fitlogToday())return null;
+ if(fitlogActualDay(r)===day)return r;
+ const old=fitlogEventDate(r);
+ if(!old||!fitlogStoredDate(r.date)||fitlogDayPattern(r.date))return {...r,date:day,actualDate:day};
+ const d=new Date(day+'T12:00:00');
+ d.setHours(old.getHours(),old.getMinutes(),old.getSeconds(),old.getMilliseconds());
+ return {...r,date:localDate(d)===day?d.toISOString():day,actualDate:day};
+}
+function fitlogDateMeta(k,old){
+ const day=$(DATE_ID[k]).value.slice(0,10);
+ return !old?{actualDate:day,createdAt:new Date().toISOString()}:day!==fitlogActualDay(old)?{actualDate:day}:{};
+}
+
+function dateOf(r){return fitlogEventDate(r);}
 function recordLabel(kind){return Object.prototype.hasOwnProperty.call(labels,kind)?labels[kind]:'舊版紀錄';}
 const NEW_EXERCISE='__new__';
 function workoutForm(){const raw=$('exerciseName').value.trim().replace(/\s+/g,' '),sel=$('exerciseSelect');
@@ -423,8 +475,8 @@ function historyText(label,value){
  return typeof value==='string'&&value.trim()?'<p class="history-detail-line"><b>'+esc(label)+'：</b>'+esc(value)+'</p>':'';
 }
 function card(r){
- const e=r.extra||{},date=r.date?new Date(r.date):null,hasDate=date!==null&&Number.isFinite(date.getTime());
- const day=hasDate?localDate(date):'日期未提供',time=hasDate?date.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):'';
+ const e=r.extra||{},date=fitlogEventDate(r),hasDate=date!==null;
+ const day=typeof fitlogActualDay==='function'?(fitlogActualDay(r)||'日期未提供'):hasDate?localDate(date):'日期未提供',time=hasDate&&day!=='日期未提供'&&!(typeof r.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(r.date))?date.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):'';
  const slot=typeof e.mealSlot==='string'&&e.mealSlot.trim()?e.mealSlot:'餐次未提供';
  const isMeal=r.kind==='meal',isWorkout=r.kind==='workout',isInBody=r.kind==='inbody';
  const w=e.workout||{},inBodyWeight=n(e.ibWeight)===null?r.weight:e.ibWeight,workoutWeight=n(w.weight)===null?r.weight:w.weight;
@@ -458,24 +510,82 @@ function card(r){
  detail+=historyText('備註',r.note);
  const image=safeImage(r.image);
  if(image)detail+='<img class="history-photo" src="'+image+'" loading="lazy" decoding="async" alt="紀錄照片">';
- const id=esc(r.id),dateBadge=hasDate?'<time datetime="'+esc(day)+'">'+esc(day)+'</time>':'<span>'+esc(day)+'</span>';
- return '<article class="entry history-entry"><div class="history-top">'+dateBadge+'<span class="tag">'+esc(isMeal?slot:recordLabel(r.kind))+'</span></div><h3>'+esc(title)+'</h3>'+historyFacts(core)+'<details class="history-disclosure"><summary>詳細紀錄</summary><div class="history-detail">'+detail+'<div class="entry-actions"><button type="button" class="btn secondary" data-edit="'+id+'">編輯</button><button type="button" class="btn danger" data-remove="'+id+'">刪除</button></div></div></details></article>';
+ const id=esc(r.id),dateBadge=day!=='日期未提供'?'<time datetime="'+esc(day)+'">'+esc(day)+'</time>':'<span>'+esc(day)+'</span>';
+ return '<article class="entry history-entry"><div class="history-top">'+dateBadge+'<span class="tag">'+esc(isMeal?slot:recordLabel(r.kind))+'</span></div><h3>'+esc(title)+'</h3>'+historyFacts(core)+'<details class="history-disclosure"><summary>詳細紀錄</summary><div class="history-detail">'+detail+'<div class="entry-actions v10-history-actions">'+v10DateButton(r)+'<button type="button" class="btn secondary" data-edit="'+id+'">編輯</button><button type="button" class="btn danger" data-remove="'+id+'">刪除</button></div></div></details></article>';
 }
-function v10HistoryDate(r){
- const raw=r.date;
- if(typeof raw!=='number'&&(typeof raw!=='string'||!raw.trim()))return null;
- // A legacy date-only workout denotes a calendar day, not midnight UTC.
- if(typeof raw==='string'&&/^\d{4}-\d\d-\d\d$/.test(raw)){
-  const check=new Date(raw);
-  if(!Number.isFinite(+check)||check.toISOString().slice(0,10)!==raw)return null;
-  if(r.kind==='workout'){
-   const d=new Date(raw+'T12:00:00');
-   return Number.isFinite(+d)&&localDate(d)===raw?d:null;
-  }
-  return check;
+
+const v10DateLabels={meal:'飲食紀錄',inbody:'InBody 紀錄',workout:'訓練動作'};
+function v10DateButton(r){
+ if(!Object.prototype.hasOwnProperty.call(v10DateLabels,r.kind))return '';
+ return '<button type="button" class="v10-history-date-btn" data-date-id="'+esc(r.id)+'">修改日期</button>';
+}
+function v10DateBatchButton(day){
+ return day?'<button type="button" class="v10-history-date-btn" data-date-batch="'+esc(day)+'">整天改期</button>':'';
+}
+function v10OpenDateEditor(trigger){
+ if(typeof fitlogActualDay!=='function'||typeof fitlogMoveRecordDate!=='function'||typeof fitlogValidDay!=='function'||typeof fitlogToday!=='function'){alert('日期編輯尚未載入。');return;}
+ const day=trigger.dataset.dateBatch;
+ const batch=day!==undefined;
+ const ids=batch?[...trigger.closest('.v10-workout-card').querySelectorAll('[data-date-id]')].map(b=>b.dataset.dateId):[trigger.dataset.dateId];
+ if(!ids.length||new Set(ids).size!==ids.length){alert('無法辨識選取的紀錄，未變更日期。');return;}
+ const chosen=records.filter(r=>ids.includes(String(r.id)));
+ if(chosen.length!==ids.length||chosen.some(r=>!Object.prototype.hasOwnProperty.call(v10DateLabels,r.kind)||(batch&&(r.kind!=='workout'||fitlogActualDay(r)!==day)))){alert('選取的紀錄已變更，請重新選擇。');return;}
+ const startingDay=batch?day:fitlogActualDay(chosen[0]);
+ let initialStorage;
+ try{
+  initialStorage=localStorage.getItem(KEY);
+  const persisted=initialStorage===null?[]:JSON.parse(initialStorage);
+  if(!Array.isArray(persisted)||JSON.stringify(persisted)!==JSON.stringify(records)){alert('本機資料已有更新，請重新開啟網頁再改期，以免覆寫其他變更。');return;}
+ }catch(e){alert('無法讀取目前的儲存狀態，未變更日期。');return;}
+ let dialog=document.getElementById('fitlogHistoryDateDialog');
+ if(!dialog){
+  dialog=document.createElement('dialog');dialog.id='fitlogHistoryDateDialog';dialog.setAttribute('aria-labelledby','fitlogHistoryDateTitle');
+  dialog.innerHTML='<form><h2 id="fitlogHistoryDateTitle">修改日期</h2><p class="muted" data-date-description></p>'
+   +'<div class="field"><label for="fitlogHistoryDateValue">新日期</label><input id="fitlogHistoryDateValue" type="date" required></div>'
+   +'<p class="status error" role="alert" data-date-error></p><div class="v10-date-dialog-actions"><button type="button" class="btn secondary" data-date-cancel>取消</button><button type="submit" class="btn">確認修改日期</button></div></form>';
+  document.body.append(dialog);
  }
- const d=new Date(raw);return Number.isFinite(+d)?d:null;
+ if(typeof dialog.showModal!=='function'||dialog.open){if(!dialog.open)alert('這個瀏覽器不支援日期編輯視窗。');return;}
+ const field=dialog.querySelector('#fitlogHistoryDateValue'),fail=dialog.querySelector('[data-date-error]');
+ const label=batch?chosen.length+' 筆訓練動作':v10DateLabels[chosen[0].kind];
+ const source=startingDay||'未設定';
+ const details=batch?'整天改期會將這個卡片的所有動作一起移動。':'';
+ dialog.querySelector('#fitlogHistoryDateTitle').textContent=batch?'修改整天訓練日期':'修改單筆日期';
+ dialog.querySelector('[data-date-description]').textContent=label+'｜原日期：'+source+'。'+details+'其他欄位會保留。';
+ field.max=fitlogToday();
+ field.value=startingDay||'';
+ fail.textContent='';
+ dialog.querySelector('[data-date-cancel]').onclick=()=>dialog.close();
+ dialog.onclose=()=>{if(trigger.isConnected)trigger.focus();};
+ dialog.querySelector('form').onsubmit=e=>{
+  e.preventDefault();
+  const target=field.value;
+  if(!fitlogValidDay(target)||target>fitlogToday()){fail.textContent='請選擇今天或更早的有效日期。';return;}
+  if(target===startingDay){fail.textContent='新日期與原日期相同，未更動。';return;}
+  let stored;
+  try{stored=localStorage.getItem(KEY);}catch(e){fail.textContent='無法確認目前的儲存狀態，未變更日期。';return;}
+  if(stored!==initialStorage||chosen.some(r=>!records.includes(r))){fail.textContent='資料在開啟視窗後已變更，請關閉並重新選擇。';return;}
+  const updates=new Map();
+  for(const r of chosen){
+   const next=fitlogMoveRecordDate(r,target);
+   if(!next||fitlogActualDay(next)!==target){fail.textContent='無法保留這筆紀錄的時間，未變更日期。';return;}
+   updates.set(String(r.id),next);
+  }
+  if(!confirm('確定將'+label+'從 '+source+' 移至 '+target+'？其他資料會保留。'))return;
+  try{if(localStorage.getItem(KEY)!==initialStorage){fail.textContent='資料在確認時已變更，請關閉並重新選擇。';return;}}
+  catch(e){fail.textContent='無法確認目前的儲存狀態，未變更日期。';return;}
+  if(!save(records.map(r=>updates.get(String(r.id))||r))){fail.textContent='儲存失敗，沒有更改日期。';return;}
+  dialog.close();
+  render();inbodyReport();
+  const live=$('v10HistoryDateStatus');
+  if(live)live.textContent='已將'+label+'移至 '+target+'。'+($('monthFilter').value!=='all'&&!target.startsWith($('monthFilter').value)?'目前月份篩選可能隱藏該紀錄。':'');
+  const nextFocus=[...$('entries').querySelectorAll('[data-date-id],[data-date-batch]')].find(b=>batch?b.dataset.dateBatch===target:b.dataset.dateId===ids[0]);
+  if(nextFocus)nextFocus.focus();else $('monthFilter').focus();
+ };
+ dialog.showModal();field.focus();
 }
+
+function v10HistoryDate(r){return fitlogEventDate(r);}
 function v10HistoryWorkout(day,items){
  const text=x=>typeof x==='string'&&x.trim()?x.trim():'';
  const label=r=>text(r.extra?.muscleGroup)||'未分類';
@@ -497,11 +607,11 @@ function v10HistoryWorkout(day,items){
    +historyText('原始描述',r.desc!==w.name?r.desc:'')+historyText('舊版訓練明細',e.exerciseDetails)
    +historyText('備註',r.note)
    +(src?'<img class="history-photo" src="'+src+'" loading="lazy" decoding="async" alt="紀錄照片">':'');
-  const controls='<div class="entry-actions"><button type="button" class="btn secondary" data-edit="'+id+'">編輯</button><button type="button" class="btn danger" data-remove="'+id+'">刪除</button></div>';
+  const controls='<div class="entry-actions v10-history-actions">'+v10DateButton(r)+'<button type="button" class="btn secondary" data-edit="'+id+'">編輯</button><button type="button" class="btn danger" data-remove="'+id+'">刪除</button></div>';
   return '<tbody><tr class="v10-workout-values"><td>'+esc(group)+'</td><td>'+(name?esc(name):unknown)+'</td><td>'+renderedNumber(weight,x=>x>=0)+'</td><td>'+renderedNumber(w.sets,x=>Number.isSafeInteger(x)&&x>0)+'</td><td>'+renderedNumber(w.reps,x=>Number.isSafeInteger(x)&&x>0)+'</td></tr>'
    +'<tr class="v10-workout-origin"><td colspan="5">'+detail+controls+'</td></tr></tbody>';
  }).join('');
- return '<article class="entry history-entry v10-workout-card"><div class="history-top">'+dayLabel+'</div><p class="v10-workout-muscles">'+esc(muscles.join('、'))+'</p>'
+ return '<article class="entry history-entry v10-workout-card"><div class="history-top">'+dayLabel+v10DateBatchButton(day)+'</div><p class="v10-workout-muscles">'+esc(muscles.join('、'))+'</p>'
   +'<details class="history-disclosure"><summary>詳細紀錄</summary><div class="history-detail"><table class="v10-workout-table" aria-label="訓練動作列表">'
   +'<colgroup><col style="width:17%"><col style="width:32%"><col style="width:21%"><col style="width:15%"><col style="width:15%"></colgroup>'
   +'<thead><tr><th scope="col">部位</th><th scope="col">動作</th><th scope="col">重量<br>(kg)</th><th scope="col">組數</th><th scope="col">次數</th></tr></thead>'
@@ -509,14 +619,14 @@ function v10HistoryWorkout(day,items){
 }
 function render(){
  $('historyTotal').textContent=records.length+' 筆';
- const months=[...new Set(records.map(v10HistoryDate).filter(Boolean).map(d=>localDate(d).slice(0,7)))].sort().reverse();
+ const months=[...new Set(records.map(r=>typeof fitlogActualDay==='function'?fitlogActualDay(r):(v10HistoryDate(r)?localDate(v10HistoryDate(r)):null)).filter(Boolean).map(d=>d.slice(0,7)))].sort().reverse();
  const mf=$('monthFilter'),old=mf.value;
  mf.innerHTML='<option value="all">所有月份</option>'+months.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
  mf.value=months.includes(old)?old:'all';renderHistory();renderDailyNutrition();
 }
 function renderHistory(){
  const type=$('filter').value,month=$('monthFilter').value;
- const visible=records.map((r,i)=>{const d=v10HistoryDate(r);return {r,d,day:d?localDate(d):null,i};})
+ const visible=records.map((r,i)=>{const d=v10HistoryDate(r);return {r,d,day:typeof fitlogActualDay==='function'?fitlogActualDay(r):d?localDate(d):null,i};})
   .filter(({r,day})=>(type==='all'||r.kind===type)&&(month==='all'||!!day&&day.slice(0,7)===month))
   .sort((a,b)=>(b.d?.getTime()??-Infinity)-(a.d?.getTime()??-Infinity)||b.i-a.i);
  const cards=[], groups=new Map();
@@ -531,7 +641,7 @@ function renderHistory(){
  $('entries').innerHTML=cards.length?cards.map(x=>x.raw?card(x.raw):v10HistoryWorkout(x.day,x.items)).join(''):'<div class="empty">沒有符合條件的紀錄。</div>';
 }
 window.removeRecord=id=>{if(confirm('確定刪除這筆紀錄？')&&save(records.filter(r=>String(r.id)!==id))){render();inbodyReport()}};
-$('entries').addEventListener('click',e=>{const btn=e.target.closest('button[data-edit],button[data-remove]');if(!btn)return;if(btn.dataset.edit!==undefined)window.editRecord(btn.dataset.edit);else window.removeRecord(btn.dataset.remove);});
+$('entries').addEventListener('click',e=>{const btn=e.target.closest('button[data-edit],button[data-remove],button[data-date-id],button[data-date-batch]');if(!btn)return;if(btn.hasAttribute('data-date-id')||btn.hasAttribute('data-date-batch')){v10OpenDateEditor(btn);return;}if(btn.dataset.edit!==undefined)window.editRecord(btn.dataset.edit);else window.removeRecord(btn.dataset.remove);});
 function compressImage(file){return new Promise((resolve,reject)=>{const rd=new FileReader();rd.onerror=reject;rd.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{try{const scale=Math.min(1,1500/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78));}catch(error){reject(error);}};img.src=rd.result};rd.readAsDataURL(file)})}
 const FORM_KINDS=['workout','meal','inbody'];
 const fixId=r=>String(r.id);
@@ -594,7 +704,8 @@ function renderImported(k){
 function clearForm(k,initial=false){
  const form=$(k+'Form'), draft=drafts[k];form.reset();
  Object.assign(draft,{id:null,image:'',task:null,generation:draft.generation+1,result:null,original:null,shareFile:null,shareAttempt:null,recovered:false});
- $(DATE_ID[k]).value=k==='workout'?localDateTime(new Date()):localDate(new Date());
+ $(DATE_ID[k]).value=k==='workout'?localDateTime(new Date()):fitlogToday();
+ draft.dateExplicit=false;if(k!=='workout')$(DATE_ID[k]).max=fitlogToday();
  $(BTN_ID[k]).textContent=BASE_BUTTON[k];status(k,'');if(k==='inbody')$('v8AnalyzeMeasurement').classList.add('hidden');
  if(k==='workout'){refreshExerciseMenu('');$('completedWorkout').replaceChildren();}
  else{reportPhoto(k,'');renderImported(k);updatePhotoActions(k);shareStatus(k,'');const c=$(PHOTO_PREFIX[k]+'CopyText');c.value='';c.classList.add('hidden');if(!initial)forgetPhotoDraft(k);}
@@ -603,20 +714,26 @@ function clearForm(k,initial=false){
 function begin(k){
  window.V9Breakfast?.onBegin(k);
  if(drafts[k].id!==null&&!drafts[k].recovered)clearForm(k);
- drafts[k].recovered=false;
+ const draft=drafts[k];
+ if(k!=='workout'){const field=$(DATE_ID[k]);field.max=fitlogToday();if(draft.id===null&&!draft.recovered&&!draft.dateExplicit&&!draft.image&&!draft.original&&!draft.result&&!(k==='meal'&&$('mealText').value.trim()))field.value=fitlogToday();}
+ draft.recovered=false;
  showView(k);
 }
 function recordDate(k,old){
- const raw=$(DATE_ID[k]).value;
- if(!raw)return null;
- if(k!=='workout'&&old&&raw===localDate(dateOf(old)))return old.date??null;
- if(k==='workout'&&old&&old.date&&raw===localDateTime(dateOf(old)))return old.date;
- const d=new Date(k==='workout'?raw:raw+'T12:00:00');
- return Number.isFinite(d.getTime())?d.toISOString():null;
+ const raw=$(DATE_ID[k]).value,day=raw.slice(0,10);
+ if(!fitlogValidDay(day)||day>fitlogToday())return null;
+ if(k!=='workout'){
+  if(old)return fitlogMoveRecordDate(old,day)?.date??null;
+  return day;
+ }
+ if(old&&fitlogEventDate(old)&&raw===localDateTime(fitlogEventDate(old)))return old.date??null;
+ const parsed=new Date(raw);
+ return Number.isFinite(parsed.getTime())&&localDate(parsed)===day?parsed.toISOString():null;
 }
 function newId(){return Date.now().toString()+Math.random().toString(36).slice(2,10);}
 function persistRecord(k,rec){
- const editing=drafts[k].id;
+ const editing=drafts[k].id,old=currentEdit(k);
+ if(old&&fitlogActualDay(old)!==fitlogActualDay(rec)&&!confirm('將這筆紀錄改到 '+fitlogActualDay(rec)+'？'))return false;
  const next=editing!==null?records.map(r=>fixId(r)===editing?rec:r):[...records,rec];
  if(!save(next)){status(k,'未儲存，現有紀錄未更動。',true);return false;}
  render();inbodyReport();return true;
@@ -677,7 +794,7 @@ $('workoutForm').addEventListener('submit',e=>{
  const old=currentEdit('workout'),group=$('muscleGroup').value, v=workoutForm(),date=recordDate('workout',old);
  if(!group||!date||!validWorkout(v)){status('workout','請選部位與動作；重量須大於或等於零，組數與次數須為正整數。',true);return;}
  const w={name:v.name,weight:Number(v.weight),sets:Number(v.sets),reps:Number(v.reps)};
- const rec={...old,id:old?.id??newId(),kind:'workout',date,desc:old?.desc||w.name,extra:{...old?.extra,muscleGroup:group,workout:w}};
+ const rec={...old,...fitlogDateMeta('workout',old),id:old?.id??newId(),kind:'workout',date,desc:old?.desc||w.name,extra:{...old?.extra,muscleGroup:group,workout:w}};
  if(!persistRecord('workout',rec))return;
  rememberExercise(group,w.name);
  drafts.workout.id=null;
@@ -698,7 +815,7 @@ for(const k of ['meal','inbody']){
   const slot=k==='meal'?$('mealSlot').value:'',content=k==='meal'?$('mealText').value.trim():'';
   if(k==='meal'&&!SLOT_VALUES.includes(slot)){status(k,'請先選擇餐次。',true);return;}
   if(!d.image&&!d.result&&!content&&!old&&!(k==='meal'&&window.V9Breakfast?.canSaveSoyOnly())){status(k,k==='meal'?'請提供餐點文字或照片。':'請先選擇 InBody 報告照片，或貼回辨識結果。',true);return;}
-  const rec={...old,id:old?.id??newId(),kind:k,date,image:d.image||old?.image||'',extra:{...old?.extra}};
+  const rec={...old,...fitlogDateMeta(k,old),id:old?.id??newId(),kind:k,date,image:d.image||old?.image||'',extra:{...old?.extra}};
   const result=d.result;
   if(k==='meal'){
    rec.desc=content||result?.desc||old?.desc||slot;
@@ -725,7 +842,7 @@ for(const k of ['meal','inbody']){
 window.editRecord=id=>{
  const r=records.find(x=>fixId(x)===id);if(!r||!FORM_KINDS.includes(r.kind))return;
  const k=r.kind;clearForm(k);drafts[k].id=id;
- $(DATE_ID[k]).value=k==='workout'?localDateTime(dateOf(r)):localDate(dateOf(r));
+ $(DATE_ID[k]).value=k==='workout'?(dateOf(r)?localDateTime(dateOf(r)):''):(fitlogActualDay(r)??'');
  $(BTN_ID[k]).textContent='儲存修改';
  if(k==='workout'){
   const group=txt(r.extra?.muscleGroup,80),w=r.extra?.workout;
@@ -779,11 +896,7 @@ function renderDailyNutrition(){
  const now=new Date(),day=localDate(now);
  displayedNutritionDay=day;window.V10Progress?.render(now);
  $('today').textContent=now.toLocaleDateString('zh-TW',{month:'numeric',day:'numeric',weekday:'short'});
- const meals=records.filter(r=>{
-  if(r.kind!=='meal'||!r.date)return false;
-  const date=new Date(r.date);
-  return Number.isFinite(date.getTime())&&localDate(date)===day;
- });
+ const meals=records.filter(r=>r.kind==='meal'&&fitlogActualDay(r)===day);
  const totals=nutritionDayValues(meals);
  const cards=NUTRITION_GOALS.map(([name,key,unit])=>{
   const {total,known}=totals[key],goal=nutritionGoals[key]??null;
@@ -851,7 +964,7 @@ document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click
 window.addEventListener('error',e=>{console.error('FitLog runtime error:',e.message,e.filename,e.lineno);});
 window.addEventListener('unhandledrejection',e=>{console.error('FitLog async error:',e.reason);});
 function csvCell(v){if(typeof v==='string'&&/^\s*[=+@-]/.test(v)&&!/^\s*-?\d+(?:\.\d+)?\s*$/.test(v))v="'"+v;return '"'+String(v??'').replace(/"/g,'""')+'"'}
-function exportMonthly(format){const m=$('exportMonth').value;if(!m){alert('請先選擇月份');return}const arr=records.filter(r=>localDate(dateOf(r)).startsWith(m)).sort((a,b)=>dateOf(a)-dateOf(b));if(!arr.length){alert('這個月份沒有紀錄可以匯出。');return}const rows=[['日期','時間','類型','描述','重量／體重(kg)','蛋白質(g)','熱量(kcal)','碳水(g)','脂肪(g)','纖維(g)','糖(g)','鈉(mg)','InBody骨骼肌量(kg)','InBody體脂肪量(kg)','體脂率(%)','左手肌肉量','右手肌肉量','軀幹肌肉量','左腿肌肉量','右腿肌肉量','左手脂肪量','右手脂肪量','軀幹脂肪量','左腿脂肪量','右腿脂肪量','左手肌肉標準%','右手肌肉標準%','軀幹肌肉標準%','左腿肌肉標準%','右腿肌肉標準%','左手脂肪標準%','右手脂肪標準%','軀幹脂肪標準%','左腿脂肪標準%','右腿脂肪標準%','訓練肌群','訓練細節','估算誤差','可信度','備註','訓練動作','訓練重量(kg)','組數','次數／組','餐次','估計份量','飲食辨識補充','辨識來源'],...arr.map(r=>{const d=dateOf(r);return[localDate(d),d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}),recordLabel(r.kind),r.desc,r.weight,r.protein,r.calories,r.carbs,r.fat,r.extra?.fiber,r.extra?.sugar,r.extra?.sodium,r.extra?.ibSmm,r.extra?.ibFatMass,r.extra?.ibPbf,r.extra?.leanLA,r.extra?.leanRA,r.extra?.leanTrunk,r.extra?.leanLL,r.extra?.leanRL,r.extra?.fatLA,r.extra?.fatRA,r.extra?.fatTrunk,r.extra?.fatLL,r.extra?.fatRL,r.extra?.leanPctLA,r.extra?.leanPctRA,r.extra?.leanPctTrunk,r.extra?.leanPctLL,r.extra?.leanPctRL,r.extra?.fatPctLA,r.extra?.fatPctRA,r.extra?.fatPctTrunk,r.extra?.fatPctLL,r.extra?.fatPctRL,r.extra?.muscleGroup,[exerciseSummary(r.extra?.workout),r.extra?.exerciseDetails].filter(Boolean).join('；'),r.extra?.estimateRange,r.extra?.confidence,r.note,r.extra?.workout?.name,r.extra?.workout?.weight,r.extra?.workout?.sets,r.extra?.workout?.reps,r.extra?.mealSlot,r.extra?.portion,r.extra?.aiNote,r.extra?.analysisSource]})];if(format==='xlsx'){downloadFile(makeXlsx(rows),`FitLog_${m}_月報.xlsx`);return}
+function exportMonthly(format){const m=$('exportMonth').value;if(!m){alert('請先選擇月份');return}const arr=records.filter(r=>fitlogActualDay(r)?.startsWith(m)).sort((a,b)=>dateOf(a)-dateOf(b));if(!arr.length){alert('這個月份沒有紀錄可以匯出。');return}const rows=[['日期','時間','類型','描述','重量／體重(kg)','蛋白質(g)','熱量(kcal)','碳水(g)','脂肪(g)','纖維(g)','糖(g)','鈉(mg)','InBody骨骼肌量(kg)','InBody體脂肪量(kg)','體脂率(%)','左手肌肉量','右手肌肉量','軀幹肌肉量','左腿肌肉量','右腿肌肉量','左手脂肪量','右手脂肪量','軀幹脂肪量','左腿脂肪量','右腿脂肪量','左手肌肉標準%','右手肌肉標準%','軀幹肌肉標準%','左腿肌肉標準%','右腿肌肉標準%','左手脂肪標準%','右手脂肪標準%','軀幹脂肪標準%','左腿脂肪標準%','右腿脂肪標準%','訓練肌群','訓練細節','估算誤差','可信度','備註','訓練動作','訓練重量(kg)','組數','次數／組','餐次','估計份量','飲食辨識補充','辨識來源'],...arr.map(r=>{const d=dateOf(r);return[fitlogActualDay(r),fitlogDayPattern(r.date)?'':d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}),recordLabel(r.kind),r.desc,r.weight,r.protein,r.calories,r.carbs,r.fat,r.extra?.fiber,r.extra?.sugar,r.extra?.sodium,r.extra?.ibSmm,r.extra?.ibFatMass,r.extra?.ibPbf,r.extra?.leanLA,r.extra?.leanRA,r.extra?.leanTrunk,r.extra?.leanLL,r.extra?.leanRL,r.extra?.fatLA,r.extra?.fatRA,r.extra?.fatTrunk,r.extra?.fatLL,r.extra?.fatRL,r.extra?.leanPctLA,r.extra?.leanPctRA,r.extra?.leanPctTrunk,r.extra?.leanPctLL,r.extra?.leanPctRL,r.extra?.fatPctLA,r.extra?.fatPctRA,r.extra?.fatPctTrunk,r.extra?.fatPctLL,r.extra?.fatPctRL,r.extra?.muscleGroup,[exerciseSummary(r.extra?.workout),r.extra?.exerciseDetails].filter(Boolean).join('；'),r.extra?.estimateRange,r.extra?.confidence,r.note,r.extra?.workout?.name,r.extra?.workout?.weight,r.extra?.workout?.sets,r.extra?.workout?.reps,r.extra?.mealSlot,r.extra?.portion,r.extra?.aiNote,r.extra?.analysisSource]})];if(format==='xlsx'){downloadFile(makeXlsx(rows),`FitLog_${m}_月報.xlsx`);return}
 const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
 downloadFile(new Blob([csv],{type:'text/csv;charset=utf-8;'}),`FitLog_${m}_月報.csv`);
 }
@@ -1025,7 +1138,7 @@ function restorePhotoDrafts(){
     if(data.id!==null&&!records.some(r=>r.kind===k&&fixId(r)===data.id))return;
     d.id=data.id;d.recovered=true;d.image=safeImage(data.image);d.original=data.original instanceof File?data.original:null;
     d.shareFile=data.previewReady?storedPhotoFile(d.image,k):null;
-    if(data.date)$(DATE_ID[k]).value=data.date;
+    if(fitlogValidDay(data.date)){$(DATE_ID[k]).value=data.date;d.dateExplicit=true;}
     if(k==='meal'){$('mealText').value=data.text||'';$('mealSlot').value=data.slot||'';window.V9Breakfast?.restoreState(data.breakfastState);}
     if(d.id!==null)$(BTN_ID[k]).textContent='儲存修改';
     reportPhoto(k,d.image);renderImported(k);updatePhotoActions(k);
@@ -1035,6 +1148,7 @@ function restorePhotoDrafts(){
  }
 }
 bindPhotoActions();
+for(const k of ['meal','inbody'])$(DATE_ID[k]).addEventListener('input',()=>{drafts[k].dateExplicit=true;});
 restorePhotoDrafts();
 function n(v){
  if(v==null||v===''||(typeof v==='string'&&!v.trim())||!['string','number'].includes(typeof v))return null;
@@ -1043,12 +1157,12 @@ function n(v){
 function fmt(v){return (v>0?'+':'')+Number(v.toFixed(2));}
 function noImage(r){if(!r)return null;const {image,...v}=r;return v;}
 function reportContext(){
- const all=records.filter(r=>r.kind==='inbody').sort((a,b)=>dateOf(a)-dateOf(b));
+ const all=records.filter(r=>r.kind==='inbody'&&fitlogActualDay(r)).sort((a,b)=>dateOf(a)-dateOf(b));
  if(!all.length)return null;
  const cur=all.at(-1),prev=all.length>1?all.at(-2):null,first=all[0],to=localDate(dateOf(cur)),end=new Date(to+'T12:00:00');
  const cutoff=new Date(end);cutoff.setDate(1);cutoff.setMonth(cutoff.getMonth()-3);const limitDay=new Date(cutoff.getFullYear(),cutoff.getMonth()+1,0).getDate();cutoff.setDate(Math.min(end.getDate(),limitDay));
  const from90=localDate(cutoff),from=prev?localDate(dateOf(prev)):from90;
- const inRange=(r,a,b)=>{const d=localDate(dateOf(r));return d>=a&&d<=b;};
+ const inRange=(r,a,b)=>{const d=fitlogActualDay(r);return !!d&&d>=a&&d<=b;};
  return {all,cur,prev,first,to,from,from90,recent:all.filter(r=>inRange(r,from90,to)),meals:records.filter(r=>r.kind==='meal'&&inRange(r,from,to)),workouts:records.filter(r=>r.kind==='workout'&&inRange(r,from,to))};
 }
 function newestValue(r,key){const primary=n(r?.extra?.[key]);return primary??(key==='ibWeight'?n(r?.weight):null);}
@@ -1177,9 +1291,8 @@ function dailyRows(start,end){
  const lo=dateObj(start),hi=dateObj(end);if(!Number.isFinite(+lo)||!Number.isFinite(+hi)||lo>hi||localDate(lo)!==start||localDate(hi)!==end)return [];
  const byDay=new Map;
  for(const r of records){
-  if(r?.kind!=='meal'||!r.date)continue;
-  const d=new Date(r.date);if(!Number.isFinite(+d))continue;
-  const day=localDate(d);if(day<start||day>end)continue;
+  if(r?.kind!=='meal')continue;
+  const day=fitlogActualDay(r);if(!day||day<start||day>end)continue;
   if(!byDay.has(day))byDay.set(day,[]);
   byDay.get(day).push(r);
  }
@@ -1294,7 +1407,7 @@ function favoriteRecord(f,slot,date){
  if(!fslot||!date)return null;
  const extra={...f.extra,items:cleanItems(f.extra.items),mealSlot:fslot,mealText:f.name,
   analysisSource:'常用餐點匯入'+(f.extra.analysisSource?'；來源：'+f.extra.analysisSource:'')};
- return {id:newId(),kind:'meal',date,desc:f.name,image:'',calories:f.calories,protein:f.protein,carbs:f.carbs,fat:f.fat,extra};
+ return {id:newId(),kind:'meal',date,...fitlogDateMeta('meal',null),desc:f.name,image:'',calories:f.calories,protein:f.protein,carbs:f.carbs,fat:f.fat,extra};
 }
 const fLookup=(key)=>document.querySelector('#v8Favorites [data-fav-field="'+key+'"]');
 const statusText=(text,error=false)=>{const p=$('v8FavoriteStatus');p.textContent=text;p.classList.toggle('error',error);};
@@ -1463,7 +1576,7 @@ window.V8Nutrition={render:renderReport,dailyRows,init,getFavorites};
  const format=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2});
  const nfmt=(value,unit='')=>value===null||!Number.isFinite(value)?'未提供':format.format(value)+(unit?' '+unit:'');
  const safeDay=(d)=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d:d instanceof Date&&Number.isFinite(d.getTime())?localDate(d):null;
- const strictDate=(r)=>{if(!r?.date)return null;const d=new Date(r.date);return Number.isFinite(d.getTime())?d:null;};
+ const strictDate=(r)=>fitlogEventDate(r);
  function normalizeRows(list){
   return list.flatMap((r,i)=>{
    if(r?.kind!=='workout')return [];
@@ -1851,7 +1964,7 @@ window.V8Nutrition={render:renderReport,dailyRows,init,getFavorites};
    const arr = []; let undated = 0;
    for (const r of records) {
      if (r?.kind !== 'inbody') continue;
-     const date = toDate(r.date);
+     const date = fitlogEventDate(r);
      if (!date) { undated++; continue; }
      const day = localDate(date);
      if ((start && day < start) || (end && day > end)) continue;
@@ -1986,11 +2099,7 @@ window.V8Nutrition={render:renderReport,dailyRows,init,getFavorites};
     const d = new Date(s + 'T12:00:00');
     return Number.isFinite(d.getTime()) && localDate(d) === s;
   };
-  const dayOf = (r) => {
-    if (typeof r?.date !== 'string') return null;
-    const d = new Date(r.date);
-    return Number.isFinite(d.getTime()) ? localDate(d) : null;
-  };
+  const dayOf = (r) => fitlogActualDay(r);
   const shiftMonths = (s, by) => {
     const d = new Date(s + 'T12:00:00'), result = new Date(d);
     result.setDate(1);
@@ -2011,7 +2120,7 @@ window.V8Nutrition={render:renderReport,dailyRows,init,getFavorites};
   function allEntries() {
     return records.map((record,index)=>({record,index,day:dayOf(record)}))
       .filter(row=>row.day && ['meal','workout','inbody'].includes(row.record.kind))
-      .sort((a,b)=>a.day.localeCompare(b.day) || (new Date(a.record.date) - new Date(b.record.date)) || a.index-b.index);
+      .sort((a,b)=>a.day.localeCompare(b.day) || (fitlogEventDate(a.record) - fitlogEventDate(b.record)) || a.index-b.index);
   }
   const measurements = (rows=allEntries()) => rows.filter(r=>r.record.kind==='inbody');
   const identity = (row) => String(row.record.id ?? ('legacy-' + row.index + '-' + row.day));
@@ -2382,13 +2491,10 @@ function commit(next,old,storage=localStorage){
  }
  return Object.keys(next).length;
 }
-function exportDay(r){
- if(r.date==null||r.date==='')return '';
- try{return localDate(new Date(r.date));}catch{return '';}
-}
+function exportDay(r){return fitlogActualDay(r)??'';}
 function when(r){
- const d=r.date==null?null:new Date(r.date);
- return d&&Number.isFinite(d.getTime())?d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):null;
+ const d=fitlogDayPattern(r.date)?null:fitlogEventDate(r);
+ return d&&fitlogStoredDate(r.date)?d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):null;
 }
 function inRange(day,start,end){return !start&&!end||!!day&&(!start||day>=start)&&(!end||day<=end);}
 function dailyFallback(arr){
@@ -2890,6 +2996,154 @@ window.V9Breakfast={init,open,adjustPrompt,buildRecord,canSaveSoyOnly,draftState
 (() => {
 'use strict';
 const TEMPLATE_KEY='fitlog_v9_workout_templates', SESSION_KEY='fitlog_v9_workout_session';
+
+const TXN_KEY='fitlog_v10_template_date_txn';
+const TEMPLATE_DATE_FIELDS=['date','actualDate'];
+const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+const eligibleDay=(day)=>fitlogValidDay(day)&&day<=fitlogToday();
+const sameValue=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function fieldSnapshot(rec){return TEMPLATE_DATE_FIELDS.map(k=>own(rec,k)?[true,rec[k]]:[false]);}
+function applyDateSnapshot(rec,fields){
+ const next={...rec};
+ for(let i=0;i<TEMPLATE_DATE_FIELDS.length;i++){
+  const key=TEMPLATE_DATE_FIELDS[i],cell=fields[i];
+  if(cell[0])next[key]=cell[1];else delete next[key];
+ }
+ return next;
+}
+function parseDateTxn(raw){
+ try{
+  const j=JSON.parse(raw);
+  if(j?.version!==1||!Number.isFinite(j.started)||typeof j.before!=='string'||typeof j.after!=='string'||!Array.isArray(j.rows)||!j.rows.length)return null;
+  const sb=cleanSession(JSON.parse(j.before)),sa=cleanSession(JSON.parse(j.after));if(!sb||!sa||sb.id!==sa.id)return null;
+  const ids=new Set(sb.rows.map(r=>workoutId(sb,r))),seen=new Set();
+  const validFields=fields=>Array.isArray(fields)&&fields.length===2&&fields.every(cell=>Array.isArray(cell)&&
+    ((cell.length===1&&cell[0]===false)||(cell.length===2&&cell[0]===true&&(cell[1]===null||typeof cell[1]==='string'))));
+  for(const p of j.rows){
+   if(!p||!ids.has(p.id)||seen.has(p.id)||!validFields(p.before)||!validFields(p.after))return null;
+   seen.add(p.id);
+  }
+  return j;
+ }catch{return null;}
+}
+function settleDateTxn(force=false){
+ try{
+  const raw=localStorage.getItem(TXN_KEY);if(raw===null)return true;
+  const j=parseDateTxn(raw);if(!j)return false;
+  const actual=latestRecords(),stored=localStorage.getItem(SESSION_KEY);
+  if(stored!==j.before&&stored!==j.after)return false;
+  const patches=new Map(j.rows.map(p=>[p.id,p]));
+  let allBefore=true,allAfter=true;
+  for(const p of j.rows){
+   const matches=actual.filter(r=>String(r?.id)===p.id);
+   if(matches.length!==1||matches[0].kind!=='workout')return false;
+   const fields=fieldSnapshot(matches[0]),before=sameValue(fields,p.before),after=sameValue(fields,p.after);
+   if(!before&&!after)return false;
+   allBefore&&=before;allAfter&&=after;
+  }
+  const completed=(stored===j.after&&allAfter);
+  if(!completed&&!force&&Date.now()-j.started<2000)return false;
+  if(!((stored===j.before&&allBefore)||completed)){
+   // Neither old nor new snapshot completed: roll back only tracked date fields, preserving untouched record data.
+   if(!allBefore){
+    const restored=actual.map(r=>patches.has(String(r?.id))?applyDateSnapshot(r,patches.get(String(r.id)).before):r);
+    if(!save(restored))return false;
+   }
+   if(stored!==j.before)localStorage.setItem(SESSION_KEY,j.before);
+  }
+  localStorage.removeItem(TXN_KEY);
+  return true;
+ }catch{return false;}
+}
+function planTemplateDateChange(s,day){
+ if(!s||!eligibleDay(day))return {status:'invalid-date'};
+ if(s.date.slice(0,10)===day)return {status:'unchanged'};
+ if(!settleDateTxn())return {status:'pending-recovery'};
+ let sessionRaw,recordsRaw,actual;
+ try{
+  sessionRaw=localStorage.getItem(SESSION_KEY);recordsRaw=localStorage.getItem(KEY);
+  const fresh=cleanSession(JSON.parse(sessionRaw));
+  if(!fresh||!sameValue(fresh,cleanSession(s)))return {status:'session-changed'};
+  actual=latestRecords();
+ }catch{return {status:'storage-error'};}
+ const date=day+s.date.slice(10);
+ if(!validDate(date))return {status:'invalid-date'};
+ const ids=new Set(s.rows.map(r=>workoutId(s,r))),matches=new Map();
+ for(const r of actual){
+  const id=String(r?.id);if(!ids.has(id))continue;
+  if(r.kind!=='workout'||matches.has(id))return {status:'record-conflict'};
+  matches.set(id,r);
+ }
+ const patches=[];
+ for(const [id,r] of matches){
+  const moved=fitlogMoveRecordDate(r,day);if(!moved)return {status:'record-conflict'};
+  patches.push({id,before:fieldSnapshot(r),after:fieldSnapshot(moved)});
+ }
+ const excluded=new Set(matches.keys());
+ const next={...s,date,rows:s.rows.map(r=>{
+  if(excluded.has(workoutId(s,r)))return r;
+  const filled=withPrefill(r,date,excluded),manual=manualBits(r);
+  for(const k of ['weight','sets','reps'])if(manual[k])filled[k]=r[k];
+  return {...filled,manual};
+ })};
+ return {status:'ready',day,sessionRaw,recordsRaw,actual,patches,next};
+}
+function commitTemplateDateChange(p){
+ let owner=false;
+ if(p?.status!=='ready')return p?.status||'invalid-date';
+ if(!eligibleDay(p.day))return 'invalid-date';
+ try{
+  if(localStorage.getItem(TXN_KEY)!==null||localStorage.getItem(SESSION_KEY)!==p.sessionRaw||localStorage.getItem(KEY)!==p.recordsRaw)return 'session-changed';
+  const nextRaw=JSON.stringify(p.next);
+  if(!p.patches.length){localStorage.setItem(SESSION_KEY,nextRaw);return 'saved';}
+  const transaction={version:1,started:Date.now(),nonce:uid(),before:p.sessionRaw,after:nextRaw,rows:p.patches};
+  if(!parseDateTxn(JSON.stringify(transaction))||!store(TXN_KEY,transaction))return 'storage-error';
+  owner=fromStore(TXN_KEY,null)?.nonce===transaction.nonce;
+  if(!owner)return 'session-changed';
+  if(localStorage.getItem(SESSION_KEY)!==p.sessionRaw||localStorage.getItem(KEY)!==p.recordsRaw){
+   localStorage.removeItem(TXN_KEY);return 'session-changed';
+  }
+  const patches=new Map(p.patches.map(patch=>[patch.id,patch]));
+  const nextRecords=p.actual.map(r=>patches.has(String(r?.id))?applyDateSnapshot(r,patches.get(String(r.id)).after):r);
+  if(!save(nextRecords))return settleDateTxn(owner)?'storage-error':'pending-recovery';
+  try{localStorage.setItem(SESSION_KEY,nextRaw);}
+  catch{return settleDateTxn(owner)?'storage-error':'pending-recovery';}
+  try{localStorage.removeItem(TXN_KEY);}catch{} // Both durable writes succeeded; an interrupted cleanup is harmless.
+  return 'saved';
+ }catch{return settleDateTxn(owner)?'storage-error':'pending-recovery';}
+}
+function manualBits(row){
+ const importedLegacy=!row?.manual||typeof row.manual!=='object'||Array.isArray(row.manual);
+ return Object.fromEntries(['weight','sets','reps'].filter(k=>importedLegacy?str(row?.[k]).trim()!=='':row.manual[k]===true).map(k=>[k,true]));
+}
+function updateLoadToday(){
+ const today=fitlogToday();
+ const input=root?.querySelector('[data-v10-template-date="load"]'),active=root?.querySelector('[data-v10-template-date="session"]');
+ if(input)input.max=today;if(active)active.max=today;
+ if(!loadDayOverridden&&loadDay!==today){loadDay=today;if(input)input.value=today;}
+}
+function requestTemplateDateChange(day){
+ const plan=planTemplateDateChange(session,day);
+ if(plan.status==='unchanged'){paint();return;}
+ if(plan.status==='ready'&&plan.patches.length&&!confirm('要把這次已確認的 '+plan.patches.length+' 筆訓練紀錄一起改到 '+day+' 嗎？取消將維持原日期。')){
+  notice('已取消變更，日期及訓練紀錄未修改。');paint();return;
+ }
+ const outcome=plan.status==='ready'?commitTemplateDateChange(plan):plan.status;
+ if(outcome==='saved'){
+  session=plan.next;
+  notice('本次訓練日期已改為 '+day+'；固定課表不變。');
+  render();inbodyReport();window.V8Training?.refreshLast?.();paint();return;
+ }
+ const msg={
+  'invalid-date':'請填入有效且不晚於今天的訓練日期。',
+  'pending-recovery':'日期變更未能完成復原。請重開 FitLog 重試；目前未繼續寫入。',
+  'session-changed':'本次資料已在另一頁變更，或尚未保存；沒有套用這次日期變更。',
+  'record-conflict':'無法安全辨識已確認的紀錄，沒有更改日期。',
+  'storage-error':'無法儲存日期變更，維持原日期。請檢查可用空間後再試。'
+ };
+ notice(msg[outcome]||'未更改日期。',true);paint();
+}
+
 const groups=['胸','肩','背','二頭','三頭','腿','核心','全身','其他'];
 const weekday=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 const days=[1,2,3,4,5,6,0];
@@ -2927,7 +3181,7 @@ function cleanSession(v){
  const rows=[],ids=new Set();
  for(const r of v.rows){
   if(!r||!validId(r.id)||ids.has(r.id))return null;
-  ids.add(r.id);rows.push({id:r.id,group:trim(r.group,30),name:trim(r.name),weight:str(r.weight),sets:str(r.sets),reps:str(r.reps)});
+  ids.add(r.id);rows.push({id:r.id,group:trim(r.group,30),name:trim(r.name),weight:str(r.weight),sets:str(r.sets),reps:str(r.reps),manual:manualBits(r)});
  }
  return {id:v.id,templateId:v.templateId,templateName:trim(v.templateName),date:v.date,rows};
 }
@@ -2938,16 +3192,24 @@ function latestRecords(){
  if(!Array.isArray(parsed))throw new Error('invalid saved records');
  return parsed;
 }
-function previousFor(group,name,date){
- return group&&name&&validDate(date)?window.V8Training?.previousEntry(group,name,new Date(date).getTime(),null)??null:null;
+function previousFor(group,name,date,excluded){
+ if(!group||!name||!validDate(date))return null;
+ const day=date.slice(0,10),cutoff=new Date(day+'T00:00').getTime()-1;
+ const api=window.V8Training;
+ const candidate=api?.previousEntry(group,name,cutoff,null)??null;
+ if(!candidate||candidate.day>=day)return null;
+ if(!excluded?.has(candidate.id))return candidate;
+ // When moving existing records, ignore that session's records that will move to the new day.
+ const h=api.exerciseHistories?.().find(e=>e.group===group&&e.name===name&&e.equipment===candidate.equipment);
+ return h?.rows.filter(r=>r.t<=cutoff&&r.day<day&&!excluded.has(r.id)).at(-1)??null;
 }
-function withPrefill(r,date){
- const p=previousFor(r.group,r.name,date);
+function withPrefill(r,date,excluded){
+ const p=previousFor(r.group,r.name,date,excluded);
  return {...r,weight:str(p?.weight),sets:str(p?.sets),reps:str(p?.reps)};
 }
-function addSessionRow(item,date){return withPrefill({id:uid(),group:item.group,name:item.name},date);}
+function addSessionRow(item,date){return withPrefill({id:uid(),group:item.group,name:item.name,manual:{}},date);}
 function createSession(t,date=localDateTime(new Date())){
- const v=cleanTemplate(t);if(!v||!validDate(date))return null;
+ const v=cleanTemplate(t);if(!v||!validDate(date)||!eligibleDay(date.slice(0,10)))return null;
  return {id:uid(),templateId:v.id,templateName:v.name,date,rows:v.rows.map(r=>addSessionRow(r,date))};
 }
 const workoutId=(s,r)=>'v9-'+s.id+'-'+r.id;
@@ -2957,13 +3219,14 @@ function alreadyRecorded(s,r,stored){
 }
 function movementForSave(s,rowId){
  const r=s?.rows.find(x=>x.id===rowId);
- if(!r||!validDate(s.date)||!r.group||!validWorkout(r))return null;
- return {id:workoutId(s,r),kind:'workout',date:new Date(s.date).toISOString(),desc:r.name,
+ if(!r||!validDate(s.date)||!eligibleDay(s.date.slice(0,10))||!r.group||!validWorkout(r))return null;
+ return {id:workoutId(s,r),kind:'workout',date:new Date(s.date).toISOString(),actualDate:s.date.slice(0,10),createdAt:new Date().toISOString(),desc:r.name,
   extra:{muscleGroup:r.group,workout:{name:r.name,weight:Number(r.weight),sets:Number(r.sets),reps:Number(r.reps)}}};
 }
 // Write the draft first, then the record. Completion is derived exclusively from the saved record ID.
 // There is deliberately no second draft write following a successful records write.
 function confirmMovement(s,rowId){
+ if(!settleDateTxn())return {status:'pending-recovery'};
  if(!cleanSession(s))return {status:'invalid'};
  let actual;
  try{actual=latestRecords();}catch{return {status:'records-read-error'};}
@@ -2974,7 +3237,7 @@ function confirmMovement(s,rowId){
  const rec=movementForSave(s,rowId);if(!rec)return {status:'invalid'};
  // An older tab must not reuse a session dropped or replaced on this device.
  const fresh=cleanSession(fromStore(SESSION_KEY,null));
- if(!fresh||fresh.id!==s.id)return {status:'session-changed'};
+ if(!fresh||fresh.id!==s.id||fresh.date!==s.date||!fresh.rows.some(r=>r.id===rowId))return {status:'session-changed'};
  if(!store(SESSION_KEY,s))return {status:'draft-write-error'};
  if(!save([...actual,rec]))return {status:'records-write-error'};
  try{rememberExercise(rec.extra.muscleGroup,rec.desc);}catch{}
@@ -3005,7 +3268,7 @@ function sessionRow(s,r,i,actual){
  return '<div class="subpanel" data-v9t-row="'+h(r.id)+'"><strong>動作 '+(i+1)+'</strong><div class="v9t-identity"><label class="field">部位<select data-v9t-movement="group">'+groupOptions(r.group)+'</select></label><label class="field">動作名稱<input data-v9t-movement="name" value="'+h(r.name)+'" maxlength="80"></label></div><div class="workout-inputs">'+inputs+'</div><div class="v9t-tools">'+button('確認動作','confirm',{primary:true,row:r.id})+'</div>'+tools('session',i,s.rows.length)+'</div>';
 }
 function move(list,i,d){const j=i+d;if(i<0||i>=list.length||j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];}
-let root=null,templates=[],session=null,chosen='',formDraft=null,message='',failed=false;
+let root=null,templates=[],session=null,chosen='',formDraft=null,message='',failed=false,loadDay='',loadDayOverridden=false,retryDateTxn=null;
 function actualForDisplay(){
  try{return latestRecords();}catch{return records;}
 }
@@ -3014,8 +3277,9 @@ function notice(t,bad=false){
  const n=root?.querySelector('#v9tStatus');if(n){if(n.textContent!==t)n.textContent=t;n.classList.toggle('error',bad);}
 }
 function persistSession(){
+ if(!settleDateTxn()){notice('尚有一次日期變更待復原，沒有寫入本次進度。',true);return false;}
  const fresh=cleanSession(fromStore(SESSION_KEY,null));
- if(!session||!fresh||fresh.id!==session.id){notice('本次進度已在另一個頁面變更。請重新開啟 FitLog 再繼續。',true);return false;}
+ if(!session||!fresh||fresh.id!==session.id||fresh.date!==session.date){notice('本次進度已在另一個頁面變更。請重新開啟 FitLog 再繼續。',true);return false;}
  const ok=store(SESSION_KEY,session);
  notice(ok?'本次進度已保存在這台裝置。':'無法保存本次進度；請保留頁面，排除儲存空間問題後重試。',!ok);
  return ok;
@@ -3025,6 +3289,7 @@ function prefTemplate(){
 }
 function paint(){
  if(!root)return;
+ updateLoadToday();
  if(!templates.some(t=>t.id===chosen))chosen=prefTemplate();
  const actual=actualForDisplay(), t=templates.find(x=>x.id===chosen);
  const ops=templates.map(x=>'<option value="'+h(x.id)+'"'+selected(x.id,chosen)+'>'+h(x.name+' · '+weekday[x.day])+'</option>').join('');
@@ -3032,14 +3297,21 @@ function paint(){
    formDraft.rows.map((r,i)=>templateRow(r,i,formDraft.rows.length)).join('')+'<div class="v9t-tools">'+button('新增動作','template-add')+button('儲存課表','template-save',{primary:true})+button('取消','template-cancel')+'</div></div>':'';
  const done=session?session.rows.filter(r=>!!alreadyRecorded(session,r,actual)).length:0;
  const active=session?'<section class="subpanel"><h4>本次訓練：'+h(session.templateName)+'</h4><p class="help">'+h(session.date.replace('T',' ')+' · '+done+'／'+session.rows.length+' 個動作已確認')+'</p>'+
+  '<label class="field">本次訓練實際日期<input type="date" data-v10-template-date="session" max="'+h(fitlogToday())+'" value="'+h(session.date.slice(0,10))+'"></label>'+
   '<p class="help">以下只改本次內容，原課表不變。逐個確認後才新增正式訓練紀錄。</p>'+
   session.rows.map((r,i)=>sessionRow(session,r,i,actual)).join('')+'<div class="v9t-tools">'+button('臨時新增動作','session-add')+button('結束本次訓練','session-end')+'</div></section>':'';
  root.innerHTML='<h3>固定訓練課表</h3><p class="help">載入自己的課表，沿用同一部位、同一動作的上次數值；沒有紀錄時留空。</p>'+
-  '<label class="field">選擇課表<select data-v9t-select'+dis(!templates.length)+'>'+(templates.length?ops:'<option>尚未建立課表</option>')+'</select></label><div class="v9t-tools">'+
+  '<label class="field">選擇課表<select data-v9t-select'+dis(!templates.length)+'>'+(templates.length?ops:'<option>尚未建立課表</option>')+'</select></label><label class="field">實際訓練日期<input type="date" data-v10-template-date="load" max="'+h(fitlogToday())+'" value="'+h(loadDay)+'"></label><div class="v9t-tools">'+
   button('載入課表','load',{primary:true,disabled:!t})+button('建立課表','new')+button('編輯課表','edit',{disabled:!t})+'</div>'+
   '<p id="v9tStatus" class="status'+(failed?' error':'')+'" role="status">'+h(message)+'</p>'+editor+active;
 }
 function reload(){
+ if(retryDateTxn!==null){clearTimeout(retryDateTxn);retryDateTxn=null;}
+ const recovered=settleDateTxn();
+ if(!recovered){
+  notice('日期調整尚待復原；不會在這時繼續寫入。',true);
+  try{const p=parseDateTxn(localStorage.getItem(TXN_KEY));if(p&&Date.now()-p.started<2000)retryDateTxn=setTimeout(reload,2100);}catch{}
+ }
  templates=normalizeTemplates(fromStore(TEMPLATE_KEY,[]));
  session=cleanSession(fromStore(SESSION_KEY,null));formDraft=null;paint();
 }
@@ -3066,18 +3338,22 @@ function action(ev){
   templates=next;chosen=t.id;formDraft=null;notice('課表已儲存。');paint();return;
  }
  if(a==='load'){
+  updateLoadToday();
   const t=templates.find(x=>x.id===chosen);if(!t)return;
+  if(!eligibleDay(loadDay)){notice('實際訓練日期不能晚於今天，請選擇有效日期。',true);return;}
+  if(!settleDateTxn()){notice('尚有一次日期變更待復原；未載入新的課表。',true);return;}
   const saved=actualForDisplay();
   const active=cleanSession(fromStore(SESSION_KEY,null));
   if(active?.rows.some(r=>!alreadyRecorded(active,r,saved))&&!confirm('替換未完成的本次訓練？已確認的動作不會刪除。'))return;
-  const next=createSession(t);
+  const next=createSession(t,loadDay+localDateTime(new Date()).slice(10));
   if(!next||!store(SESSION_KEY,next)){notice('無法載入及保存這份課表；沒有新增任何紀錄。',true);return;}
   session=next;notice('課表已載入；確認每個動作後才會新增紀錄。');paint();return;
  }
  if(!session)return;
  if(a==='session-end'){
+  if(!settleDateTxn()){notice('尚有一次日期變更待復原；未結束本次訓練。',true);return;}
   const fresh=cleanSession(fromStore(SESSION_KEY,null));
-  if(!fresh||fresh.id!==session.id){notice('本次進度已在另一個頁面變更，請重開 FitLog。',true);return;}
+  if(!fresh||fresh.id!==session.id||fresh.date!==session.date){notice('本次進度已在另一個頁面變更，請重開 FitLog。',true);return;}
   const pending=session.rows.some(r=>!alreadyRecorded(session,r,actualForDisplay()));
   if(pending&&!confirm('尚有未確認動作。要結束本次訓練嗎？已儲存的動作會保留。'))return;
   if(!store(SESSION_KEY,null)){notice('無法結束本次訓練，請再試一次。',true);return;}
@@ -3091,6 +3367,7 @@ function action(ev){
    'session-changed':'本次進度已變更，請重新開啟 FitLog。',
    'draft-write-error':'未能保存本次進度，沒有新增紀錄。請確認儲存空間再重試。',
    'records-read-error':'無法讀取既有紀錄。未修改任何資料。',
+   'pending-recovery':'日期變更尚待復原；未新增本次動作。',
    'records-write-error':'動作未新增，內容仍留在本次進度。可重試，不會重複新增。'
   };
   const ok=result.status==='saved'||result.status==='already';notice(msg[result.status]||'未新增動作。',!ok);
@@ -3109,6 +3386,9 @@ function action(ev){
 }
 function edit(ev){
  const target=ev.target;
+ const dateControl=target.dataset.v10TemplateDate;
+ if(dateControl==='load'){loadDay=target.value;loadDayOverridden=loadDay!==fitlogToday();return;}
+ if(dateControl==='session'){if(ev.type==='change')requestTemplateDateChange(target.value);return;}
  if(target.hasAttribute('data-v9t-select')){
   if(ev.type==='change')chosen=target.value;return;
  }
@@ -3128,12 +3408,12 @@ function edit(ev){
   // Save identity edits while typing without replacing the focused DOM node.
   const next=trim(target.value,field==='group'?30:80);
   if(row[field]===next)return;
-  row[field]=next;
+  row[field]=next;row.manual={};
   const p=withPrefill(row,session.date);
   for(const [k] of MOVE_FIELDS){row[k]=p[k];const input=container.querySelector('[data-v9t-movement="'+k+'"]');if(input)input.value=row[k];}
   if(ev.type==='change')target.value=next;
  }else{
-  const next=str(target.value);if(row[field]===next)return;row[field]=next;
+  const next=str(target.value);if(row[field]===next)return;row[field]=next;row.manual={...manualBits(row),[field]:true};
  }
  persistSession();
 }
@@ -3145,11 +3425,13 @@ function init(){
  const style=document.createElement('style');style.textContent='#v9WorkoutTemplates{margin-bottom:12px;min-width:0}#v9WorkoutTemplates .v9t-identity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:6px}#v9WorkoutTemplates .v9t-tools{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}#v9WorkoutTemplates .v9t-tools .btn{min-height:44px;padding:6px 10px}#v9WorkoutTemplates h3,#v9WorkoutTemplates h4{overflow-wrap:anywhere;margin:0 0 5px}#v9WorkoutTemplates .subpanel{min-width:0}#v9WorkoutTemplates .subpanel>strong{overflow-wrap:anywhere}';
  document.head.append(style);
  root.addEventListener('click',action);
+ root.addEventListener('focusin',()=>updateLoadToday());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateLoadToday();});
  root.addEventListener('input',edit);root.addEventListener('change',edit);
- window.addEventListener('storage',e=>{if(e.key===TEMPLATE_KEY||e.key===SESSION_KEY||e.key===KEY)reload();});
+ window.addEventListener('storage',e=>{if(e.key===TEMPLATE_KEY||e.key===SESSION_KEY||e.key===KEY||e.key===TXN_KEY)reload();});
  reload();
 }
-window.V9Templates={getTemplates:()=>normalizeTemplates(fromStore(TEMPLATE_KEY,[])),init,reload,refresh:paint,keys:{TEMPLATE_KEY,SESSION_KEY},cleanTemplate,cleanSession,createSession,confirmMovement,movementForSave,workoutId};
+window.V9Templates={getTemplates:()=>normalizeTemplates(fromStore(TEMPLATE_KEY,[])),init,reload,refresh:paint,keys:{TEMPLATE_KEY,SESSION_KEY},planTemplateDateChange,commitTemplateDateChange,settleDateTxn,cleanTemplate,cleanSession,createSession,confirmMovement,movementForSave,workoutId};
 })();
 
 
@@ -3366,13 +3648,7 @@ window.V9Templates={getTemplates:()=>normalizeTemplates(fromStore(TEMPLATE_KEY,[
  const slots=['早餐','午餐','晚餐'];
  const days=['一','二','三','四','五','六','日'];
  const short={'胸部':'胸','背部':'背','肩部':'肩','腿部':'腿','二頭肌':'二頭','三頭肌':'三頭'};
- const at=(r)=>{
-  if(r?.date==null||r.date===''||!['number','string'].includes(typeof r.date))return '';
-  if(typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)){
-   const d=new Date(r.date+'T12:00:00');return Number.isFinite(+d)&&localDate(d)===r.date?r.date:'';
-  }
-  const date=new Date(r.date);return Number.isFinite(+date)?localDate(date):'';
- };
+ const at=(r)=>fitlogActualDay(r)??'';
  function snapshot(now,entries,templates){
   const today=localDate(now),mon=new Date(now);mon.setHours(12,0,0,0);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
   const week=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(d.getDate()+i);return localDate(d);});
