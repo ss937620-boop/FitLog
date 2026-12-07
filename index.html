@@ -50,7 +50,11 @@ input[type=date],input[type=datetime-local],input[type=month]{display:block;min-
 input[type=date]::-webkit-date-and-time-value,input[type=datetime-local]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{min-width:0;text-align:start;margin:0}
 input::-webkit-datetime-edit{min-width:0}input[type=file]{padding:6px;font-size:14px;overflow:hidden}input::file-selector-button{max-width:100%;margin-inline-end:6px}
 textarea{min-height:80px;resize:vertical}.ai-box textarea{min-height:74px}.preview{display:block;width:auto;max-width:100%;max-height:220px;object-fit:contain;border-radius:9px;margin-top:8px}
-.btn{display:inline-grid;align-items:center;justify-items:center;max-width:100%;min-width:0;min-height:43px;padding:8px 10px;text-align:center;text-decoration:none;color:var(--on);background:var(--accent);border:1px solid transparent;border-radius:9px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+ #mealPhotoBox{position:relative;display:table;min-width:54px;min-height:52px;max-width:100%;margin-top:8px}
+ #mealPhotoBox .preview{margin:0}
+ #mealPhotoFallback{display:block;min-height:52px;padding:10px 60px 10px 10px;background:var(--soft);border-radius:9px}
+ #mealPhotoRemove{position:absolute;inset:4px 4px auto auto;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--text);font:700 20px/1 system-ui;cursor:pointer}
+ .btn{display:inline-grid;align-items:center;justify-items:center;max-width:100%;min-width:0;min-height:43px;padding:8px 10px;text-align:center;text-decoration:none;color:var(--on);background:var(--accent);border:1px solid transparent;border-radius:9px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
 .btn.secondary{background:var(--soft);color:var(--text);border-color:var(--line)}.btn.danger{background:var(--danger-bg);color:var(--danger);border-color:var(--line)}.btn.full{width:100%;margin-top:7px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .workout-inputs input{padding-inline:6px}.workout-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.7fr) minmax(0,.65fr) minmax(0,.38fr) minmax(0,.42fr);align-items:start;gap:5px;padding:8px 6px;margin-top:6px;background:var(--soft)}
@@ -312,7 +316,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     <div class="field"><label for="mealDate">實際用餐日期</label><input type="date" id="mealDate" required></div>
     <div class="field"><label for="mealSlot">餐次</label><select id="mealSlot" required><option value="">選擇餐次</option><option>早餐</option><option>午餐</option><option>晚餐</option><option>其他</option></select></div>
     <div class="field"><label for="mealText">吃了什麼？</label><textarea id="mealText" maxlength="2000" placeholder="例如：一份雞腿便當，飯吃半碗"></textarea></div>
-    <div class="field"><label for="mealPhoto">餐點照片（選填）</label><input type="file" id="mealPhoto" accept="image/*"><img id="mealPreview" class="preview hidden" alt="餐點照片預覽"></div>
+    <div class="field"><label for="mealPhoto">餐點照片（選填）</label><input type="file" id="mealPhoto" accept="image/*"><div id="mealPhotoBox" class="hidden"><img id="mealPreview" class="preview hidden" alt="餐點照片預覽"><span id="mealPhotoFallback" class="help hidden"></span><button type="button" id="mealPhotoRemove" aria-label="移除餐點照片">✕</button></div></div>
     <div class="ai-box">
       <h3>用 ChatGPT 估算營養</h3>
       <p class="help">分享後，確認 ChatGPT 有照片和指令，再把回傳的 JSON 貼回。</p>
@@ -703,7 +707,7 @@ function renderImported(k){
 }
 function clearForm(k,initial=false){
  const form=$(k+'Form'), draft=drafts[k];form.reset();
- Object.assign(draft,{id:null,image:'',task:null,generation:draft.generation+1,result:null,original:null,shareFile:null,shareAttempt:null,recovered:false});
+ Object.assign(draft,{id:null,image:'',task:null,generation:draft.generation+1,result:null,original:null,shareFile:null,shareAttempt:null,recovered:false,photoRemoved:false});
  $(DATE_ID[k]).value=k==='workout'?localDateTime(new Date()):fitlogToday();
  draft.dateExplicit=false;if(k!=='workout')$(DATE_ID[k]).max=fitlogToday();
  $(BTN_ID[k]).textContent=BASE_BUTTON[k];status(k,'');if(k==='inbody')$('v8AnalyzeMeasurement').classList.add('hidden');
@@ -764,6 +768,7 @@ function importResult(k){
  const d=drafts[k], pref=PHOTO_PREFIX[k];
  try{d.result=parseAnalysis(k,$(pref+'Json').value);renderImported(k);status(k,'已讀取貼回的資料。請核對後儲存。');}
  catch{d.result=null;renderImported(k);status(k,'找不到有效且可辨識的數值。請貼上 ChatGPT 回傳的完整 JSON，缺漏留空。',true);}
+ if(k==='meal'&&d.photoRemoved)rememberPhotoDraft(k);
 }
 $('mealImport').onclick=()=>importResult('meal');
 $('ibImport').onclick=()=>importResult('inbody');
@@ -815,7 +820,7 @@ for(const k of ['meal','inbody']){
   const slot=k==='meal'?$('mealSlot').value:'',content=k==='meal'?$('mealText').value.trim():'';
   if(k==='meal'&&!SLOT_VALUES.includes(slot)){status(k,'請先選擇餐次。',true);return;}
   if(!d.image&&!d.result&&!content&&!old&&!(k==='meal'&&window.V9Breakfast?.canSaveSoyOnly())){status(k,k==='meal'?'請提供餐點文字或照片。':'請先選擇 InBody 報告照片，或貼回辨識結果。',true);return;}
-  const rec={...old,...fitlogDateMeta(k,old),id:old?.id??newId(),kind:k,date,image:d.image||old?.image||'',extra:{...old?.extra}};
+  const rec={...old,...fitlogDateMeta(k,old),id:old?.id??newId(),kind:k,date,image:d.image||(k==='meal'&&d.photoRemoved?'':old?.image)||'',extra:{...old?.extra}};
   const result=d.result;
   if(k==='meal'){
    rec.desc=content||result?.desc||old?.desc||slot;
@@ -1043,6 +1048,28 @@ function updatePhotoActions(k){
  const pref=PHOTO_PREFIX[k],d=drafts[k];
  $(pref+'Share').disabled=Boolean(d.task);
  $(pref+'Download').classList.toggle('hidden',!(d.original||d.shareFile));
+ if(k==='meal'){
+  const hasPreview=Boolean(safeImage(d.image)),fallback=$('mealPhotoFallback');
+  $('mealPhotoBox').classList.toggle('hidden',!(hasPreview||d.task||d.original));
+  fallback.classList.toggle('hidden',hasPreview);
+  fallback.textContent=d.task?'正在處理照片…':'已選照片（無法預覽）';
+ }
+}
+function removeMealPhoto(){
+ const d=drafts.meal;
+ if(!d.image&&!d.original&&!d.shareFile&&!d.task)return;
+ const generation=++d.generation;
+ d.draftRev++;
+ Object.assign(d,{image:'',original:null,shareFile:null,task:null,shareAttempt:null,photoRemoved:true});
+ $('mealPhoto').value='';
+ reportPhoto('meal','');updatePhotoActions('meal');
+ $('mealPhoto').focus({preventScroll:true});
+ shareStatus('meal','照片已移除，正在更新草稿…');
+ // Keep the form and parsed nutrients. Persist an explicit photo-free draft, even if the meal is empty.
+ rememberPhotoDraft('meal',ok=>{
+  if(d.generation!==generation||!d.photoRemoved)return;
+  shareStatus('meal',ok?'照片已移除，可重新上傳。':'目前表單的照片已移除，但瀏覽器未能更新草稿；請先儲存紀錄，不要重新整理。',!ok);
+ });
 }
 function withSupportedPhoto(k,text){
  const d=drafts[k];
@@ -1091,6 +1118,7 @@ async function copyPhotoPrompt(k){
  }
 }
 function bindPhotoActions(){
+ $('mealPhotoRemove').onclick=removeMealPhoto;
  for(const k of ['meal','inbody']){
   const pref=PHOTO_PREFIX[k],d=drafts[k];
   $(pref+'Share').onclick=()=>sharePhotoToChatGPT(k);
@@ -1099,30 +1127,41 @@ function bindPhotoActions(){
    const f=d.original||d.shareFile;if(f)downloadFile(f,f.name);
   };
   $(pref+'ChatLink').addEventListener('click',()=>rememberPhotoDraft(k));
-  for(const id of [DATE_ID[k],...(k==='meal'?['mealText','mealSlot']:[])]){
-   $(id).addEventListener('input',()=>{d.draftRev++;if(d.original||d.shareFile)rememberPhotoDraft(k);});
+  for(const id of [DATE_ID[k],...(k==='meal'?['mealText','mealSlot','mealJson']:[])]){
+   $(id).addEventListener('input',()=>{d.draftRev++;if(d.original||d.shareFile||d.photoRemoved)rememberPhotoDraft(k);});
   }
  }
 }
 // Local-only recovery, separate from saved records and the existing backup format.
 let photoDraftDB;
-function withPhotoDraftDB(mode,work){
- if(!('indexedDB' in window))return;
+function withPhotoDraftDB(mode,work,done){
+ if(!('indexedDB' in window)){done?.(false);return;}
  if(!photoDraftDB)photoDraftDB=new Promise((resolve,reject)=>{
   const req=indexedDB.open('fitlog_photo_drafts',1);
   req.onupgradeneeded=()=>req.result.createObjectStore('drafts');
   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
  });
- photoDraftDB.then(db=>work(db.transaction('drafts',mode).objectStore('drafts'))).catch(()=>{});
+ photoDraftDB.then(db=>{
+  const tx=db.transaction('drafts',mode);
+  if(done){tx.oncomplete=()=>done(true);tx.onabort=()=>done(false);}
+  work(tx.objectStore('drafts'));
+ }).catch(()=>done?.(false));
 }
-function rememberPhotoDraft(k){
+function rememberPhotoDraft(k,done){
  const d=drafts[k];
  if(!d.original&&!d.shareFile&&k!=='meal')return;
  const data={id:d.id,image:d.image,original:d.original,previewReady:!!d.shareFile,date:$(DATE_ID[k]).value,
   text:k==='meal'?$('mealText').value:'',slot:k==='meal'?$('mealSlot').value:''};
- if(k==='meal')data.breakfastState=window.V9Breakfast?.draftState();
- if(!data.original&&!data.image&&!data.text&&!data.breakfastState)return;
- withPhotoDraftDB('readwrite',s=>s.put(data,k));
+ if(k==='meal'){
+  data.breakfastState=window.V9Breakfast?.draftState();
+  if(d.photoRemoved){
+   data.photoRemoved=true;
+   data.json=$('mealJson').value;
+   data.imported=Boolean(d.result);
+  }
+ }
+ if(!data.original&&!data.image&&!data.text&&!data.breakfastState&&!data.photoRemoved)return;
+ withPhotoDraftDB('readwrite',s=>s.put(data,k),done);
 }
 function forgetPhotoDraft(k){
  drafts[k].draftRev++;
@@ -1139,7 +1178,15 @@ function restorePhotoDrafts(){
     d.id=data.id;d.recovered=true;d.image=safeImage(data.image);d.original=data.original instanceof File?data.original:null;
     d.shareFile=data.previewReady?storedPhotoFile(d.image,k):null;
     if(fitlogValidDay(data.date)){$(DATE_ID[k]).value=data.date;d.dateExplicit=true;}
-    if(k==='meal'){$('mealText').value=data.text||'';$('mealSlot').value=data.slot||'';window.V9Breakfast?.restoreState(data.breakfastState);}
+    if(k==='meal'){
+     $('mealText').value=data.text||'';$('mealSlot').value=data.slot||'';
+     window.V9Breakfast?.restoreState(data.breakfastState);
+     d.photoRemoved=data.photoRemoved===true;
+     if(d.photoRemoved&&typeof data.json==='string'){
+      $('mealJson').value=data.json;
+      if(data.imported===true)try{d.result=parseAnalysis(k,data.json);}catch{}
+     }
+    }
     if(d.id!==null)$(BTN_ID[k]).textContent='儲存修改';
     reportPhoto(k,d.image);renderImported(k);updatePhotoActions(k);
     status(k,'已恢復上次未完成的草稿。');
@@ -2861,7 +2908,7 @@ function restoreState(state){
 function checkpoint(){
  const draft=drafts.meal;
  if(!draft)return;
- if(isNewBreakfast()||$('mealText').value.trim()||draft.original||draft.shareFile||draft.image){
+ if(isNewBreakfast()||$('mealText').value.trim()||draft.original||draft.shareFile||draft.image||draft.photoRemoved){
   if(typeof rememberPhotoDraft==='function')rememberPhotoDraft('meal');
  }else if(typeof forgetPhotoDraft==='function'){
   // A soy-only draft that has just left quick mode has nothing else to recover.
