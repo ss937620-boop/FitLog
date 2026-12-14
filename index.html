@@ -111,6 +111,16 @@ nav button b{display:block;font-size:18px;line-height:1.25}nav button.active{bac
 
 #history .history-disclosure:not([open])>.history-detail{display:none}
 
+
+#history .v11-history-meal-totals,#history .v11-work-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;font-size:12px;font-weight:400;margin-top:6px}
+#history .v11-history-meal-slot h4{margin:4px 0}
+#history .v11-work-line{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#history .v11-work-line .v11-work-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+#history .v11-work-controls{display:flex;flex-wrap:wrap;gap:4px}
+#history .v11-work-btn,#history .v11-work-controls .v10-history-date-btn{border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font-size:12px;padding:4px 6px;min-height:32px;cursor:pointer}
+#history .v11-work-danger{color:var(--danger,var(--text))}
+#history .v11-work-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+#history .v11-work-metrics span{text-align:center;padding:4px;border:1px solid var(--line);border-radius:6px}
 #history .v11-history-day,#history .v11-history-subgroup{min-width:0;border:1px solid var(--line);border-radius:12px;padding:4px 9px;overflow-wrap:anywhere}
 #history .v11-history-day+.v11-history-day{margin-top:8px}
 #history .v11-history-day>summary,#history .v11-history-subgroup>summary{cursor:pointer;padding-block:9px;color:var(--text);font-weight:700}
@@ -303,6 +313,39 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .v11-diet-interaction label{display:grid;align-items:center;grid-template-columns:max-content minmax(0,1fr);gap:8px;font-size:13px}
 .v11-diet-interaction select{min-height:44px;max-width:100%;width:100%;margin:0}
 .v11-diet-detail{padding:6px 0;overflow-wrap:anywhere;min-height:2.6em}
+
+/* V11-07: individual exercise growth only. */
+#v8Training .v11-grow-main{display:grid;gap:8px;margin:10px 0}
+#v8Training .v11-grow-hero{display:grid;gap:6px;padding:12px 10px}
+#v8Training .v11-grow-hero h4{margin:0;line-height:1.25}
+#v8Training .v11-grow-latest{font-size:28px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#v8Training .v11-grow-latest small{display:inline;font-size:.5em;color:var(--muted);letter-spacing:0}
+#v8Training .v11-grow-sets{margin:0;font-weight:650;overflow-wrap:anywhere}
+#v8Training .v11-grow-date{font-size:12px;color:var(--muted)}
+#v8Training .v11-grow-prev{margin:0;overflow-wrap:anywhere}
+#v8Training .v11-grow-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#v8Training .v11-grow-summary .metric{margin:0;min-width:0;padding:8px 6px;overflow-wrap:anywhere}
+#v8Training .v11-grow-summary .metric span{font-size:12px;color:var(--muted);display:block}
+#v8Training .v11-grow-summary .metric strong{display:block;font-size:14px;margin-top:2px}
+#v8Training .v11-grow-summary .metric small{display:block;color:var(--muted)}
+#v8Training .v11-grow-chart{max-height:210px;color:var(--accent)}
+#v8Training .v11-grow-chart .v11-grow-point-unlinked{fill:var(--panel);stroke:currentColor;stroke-width:1.55}
+#v8Training .v11-grow-recent-header{margin:6px 0}
+#v8Training .v11-grow-recent{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+#v8Training .v11-grow-recent li{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,1.2fr);gap:8px;padding:7px 5px;border-bottom:1px solid var(--line)}
+#v8Training .v11-grow-recent li span{min-width:0;text-align:right;overflow-wrap:anywhere}
+#v8Training .v11-grow-link-help{margin:3px 0 0}
+</style>
+<style>
+.v11-workout-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-block:0 8px}
+.v11-workout-modes button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.v11-workout-date{margin-bottom:8px}.v11-workout-date .field{margin:0}
+.v11-week-templates{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.v11-week-templates li{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:center;gap:3px 8px;padding:4px 8px;border:1px solid var(--line);border-radius:9px;min-width:0}
+.v11-week-templates li.is-selected{border-color:var(--accent)}.v11-week-templates li.is-rest{color:var(--muted);background:var(--soft)}
+.v11-week-templates li button,.v11-week-templates li>span{grid-column:2}.v11-week-templates li>strong{grid-row:1}
+.v11-week-templates li button{background:transparent;color:var(--text);border:0;border-radius:7px;min-height:44px;min-width:0;text-align:start;padding:4px 8px;overflow-wrap:anywhere;font:inherit;cursor:pointer}
+.v11-week-templates li button small{display:block;opacity:.85}.v11-week-templates li button[aria-pressed=true]{color:var(--on);background:var(--accent)}
 </style></head>
 <body>
 <header><div class="head"><div class="brand"><div class="logo">F</div><div><h1>FitLog <span>V11</span></h1><p>把每一次訓練，累積成看得見的進步</p></div></div><div class="date-pill" id="today"></div></div></header>
@@ -321,8 +364,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 </section>
 <section id="workout" class="view hidden" aria-labelledby="workoutHeading">
   <div class="section-title"><h2 id="workoutHeading">訓練紀錄</h2></div>
-  <form id="workoutForm" class="panel">
-    <div class="field"><label for="workoutDate">日期與時間</label><input type="datetime-local" id="workoutDate" required></div>
+  <div class="v11-workout-modes" id="v11WorkoutModes" aria-label="訓練方式"><button type="button" class="btn secondary" data-v11-workout-mode="fixed" aria-pressed="true">固定訓練課表</button><button type="button" class="btn secondary" data-v11-workout-mode="free" aria-pressed="false">自由訓練</button></div>
+  <div class="panel v11-workout-date"><div class="field"><label for="workoutDate" id="v11WorkoutDateLabel">實際訓練日期</label><input type="datetime-local" id="workoutDate" required form="workoutForm" aria-describedby="v11WorkoutDateStatus"><p id="v11WorkoutDateStatus" class="status" role="status"></p></div></div>
+  <form id="workoutForm" class="panel hidden">
     <div class="field"><label for="muscleGroup">訓練部位</label><select id="muscleGroup" required><option value="">選擇部位</option><option>胸</option><option>肩</option><option>背</option><option>二頭</option><option>三頭</option><option>腿</option><option>核心</option><option>全身</option><option>其他</option></select></div>
     <div class="field"><label for="exerciseSelect">訓練動作</label><select id="exerciseSelect" required disabled><option value="">請先選擇部位</option></select></div>
     <div id="newExerciseField" class="field hidden"><label for="exerciseName">新動作名稱</label><input id="exerciseName" type="text" maxlength="80" placeholder="例如：槓鈴臥推"><p class="help">第一次輸入，完成後可從同一部位的清單選取。</p></div>
@@ -795,7 +839,7 @@ function v10DateButton(r){
  return '<button type="button" class="v10-history-date-btn" data-date-id="'+esc(r.id)+'">修改日期</button>';
 }
 function v10DateBatchButton(day){
- return day?'<button type="button" class="v10-history-date-btn" data-date-batch="'+esc(day)+'">整天改期</button>':'';
+ return day?'<button type="button" class="v10-history-date-btn" data-date-batch="'+esc(day)+'">修改日期</button>':'';
 }
 function v10OpenDateEditor(trigger){
  if(typeof fitlogActualDay!=='function'||typeof fitlogMoveRecordDate!=='function'||typeof fitlogValidDay!=='function'||typeof fitlogToday!=='function'){alert('日期編輯尚未載入。');return;}
@@ -860,36 +904,63 @@ function v10OpenDateEditor(trigger){
 }
 
 function v10HistoryDate(r){return fitlogEventDate(r);}
-function v10HistoryWorkout(day,items,labelText='詳細紀錄'){
- const text=x=>typeof x==='string'&&x.trim()?x.trim():'';
- const label=r=>text(r.extra?.muscleGroup)||'未分類';
- const muscles=[...new Set(items.map(x=>label(x.r)))];
- const dayLabel=day?'<time datetime="'+esc(day)+'">'+esc(day)+'</time>':'<span class="v10-no-date">日期未提供</span>';
- const unknown='<span title="未提供">—</span>';
- const renderedNumber=(v,valid)=>{
-  const x=n(v);return x!==null&&valid(x)?esc(String(x)):unknown;
- };
- const plainDate=r=>typeof r.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(r.date);
- const rows=items.map(({r,d})=>{
-  const e=r.extra||{},w=e.workout||{},id=esc(r.id);
-  const group=label(r),name=text(w.name)||text(r.desc);
-  const newWeight=n(w.weight), legacyWeight=n(r.weight);
-  const weight=newWeight!==null&&newWeight>=0?newWeight:legacyWeight!==null&&legacyWeight>=0?legacyWeight:null;
-  const src=safeImage(r.image);
-  const time=d&&!plainDate(r)?d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):'';
-  const detail=historyText('日期與時間',day&&time?day+' '+time:day||'日期未提供')
-   +historyText('原始描述',r.desc!==w.name?r.desc:'')+historyText('舊版訓練明細',e.exerciseDetails)
-   +historyText('備註',r.note)
+function v10HistoryWorkout(day,items,labelText='詳細紀錄', showDay=true){
+ const value=(v,test)=>{const x=n(v);return x!==null&&test(x)?esc(x):'—';};
+ const pos=x=>Number.isSafeInteger(x)&&x>0;
+ const rows=items.map(({r})=>{
+  const e=r.extra||{},w=e.workout||{},id=esc(r.id),src=safeImage(r.image);
+  const wt=n(w.weight),weight=wt!==null&&wt>=0?wt:r.weight;
+  const name=w.name||r.desc||'未提供動作',group=e.muscleGroup||'未分類';
+  const origin=historyText('原始描述',r.desc!==w.name?r.desc:'')+historyText('舊版訓練明細',e.exerciseDetails)+historyText('備註',r.note)
    +(src?'<img class="history-photo" src="'+src+'" loading="lazy" decoding="async" alt="紀錄照片">':'');
-  const controls='<div class="entry-actions v10-history-actions">'+v10DateButton(r)+'<button type="button" class="btn secondary" data-edit="'+id+'">編輯</button><button type="button" class="btn danger" data-remove="'+id+'">刪除</button></div>';
-  return '<tbody><tr class="v10-workout-values"><td>'+esc(group)+'</td><td>'+(name?esc(name):unknown)+'</td><td>'+renderedNumber(weight,x=>x>=0)+'</td><td>'+renderedNumber(w.sets,x=>Number.isSafeInteger(x)&&x>0)+'</td><td>'+renderedNumber(w.reps,x=>Number.isSafeInteger(x)&&x>0)+'</td></tr>'
-   +'<tr class="v10-workout-origin"><td colspan="5">'+detail+controls+'</td></tr></tbody>';
+  return '<section class="v11-work-line"><div class="v11-work-header"><div><small>'+esc(group)+'</small><br><strong>'+esc(name)+'</strong></div><div class="v11-work-controls">'+v10DateButton(r)
+   +'<button type="button" class="v11-work-btn" data-edit="'+id+'">編輯</button><button type="button" class="v11-work-btn v11-work-danger" data-remove="'+id+'">刪除</button></div></div>'
+   +'<div class="v11-work-metrics"><span>重量<br><b>'+value(weight,x=>x>=0)+'</b> kg</span><span>組數<br><b>'+value(w.sets,pos)+'</b> 組</span><span>次數<br><b>'+value(w.reps,pos)+'</b> 次</span></div>'+origin+'</section>';
  }).join('');
- return '<article class="entry history-entry v10-workout-card"><div class="history-top">'+dayLabel+v10DateBatchButton(day)+'</div><p class="v10-workout-muscles">'+esc(muscles.join('、'))+'</p>'
-  +'<details class="history-disclosure"><summary>'+esc(labelText)+'</summary><div class="history-detail"><table class="v10-workout-table" aria-label="訓練動作列表">'
-  +'<colgroup><col style="width:17%"><col style="width:32%"><col style="width:21%"><col style="width:15%"><col style="width:15%"></colgroup>'
-  +'<thead><tr><th scope="col">部位</th><th scope="col">動作</th><th scope="col">重量<br>(kg)</th><th scope="col">組數</th><th scope="col">次數</th></tr></thead>'
-  +rows+'</table></div></details></article>';
+ const top=day?'<time datetime="'+esc(day)+'">'+esc(day)+'</time>':'<span>日期未提供</span>';
+ const actions=day?v10DateBatchButton(day)+'<button type="button" class="v11-work-btn v11-work-danger" data-delete-workout-day="'+esc(day)+'">刪除當日訓練</button>':'';
+ return '<article class="entry history-entry v10-workout-card"><div class="history-top">'+(showDay?top:'')+actions+'</div>'
+  +'<details class="history-disclosure"><summary>'+esc(labelText)+'</summary><div class="history-detail">'+rows+'</div></details></article>';
+}
+function v11MealDayTotals(items){
+ return '<div class="v11-history-meal-totals">'+TRACKED_MEAL_FIELDS.slice(0,4).map(([key,label,unit])=>{
+  const metric=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:typeof v==='string'&&/^\d+(?:\.\d+)?$/.test(v.trim())&&Number.isFinite(Number(v))?Number(v):null;
+  const values=items.map(({r})=>metric(r[key])).filter(x=>x!==null);
+  const sum=values.reduce((a,b)=>a+b,0);
+  const known=values.length&&Number.isFinite(sum);
+  return '<span>'+esc(label)+'：'+(known?esc(Number(sum.toFixed(2)))+' '+unit:'未知')
+   +(known&&values.length<items.length?'（資料不完整）':'')+'</span>';
+ }).join('')+'</div>';
+}
+function v11MealDayItems(items){
+ const slots=['早餐','午餐','晚餐','其他'];
+ const slot=r=>slots.slice(0,3).includes(r.extra?.mealSlot)?r.extra.mealSlot:'其他';
+ return slots.map(label=>{
+  const chosen=items.filter(({r})=>slot(r)===label);
+  return chosen.length?'<section class="v11-history-meal-slot"><h4>'+label+'</h4><div class="v11-history-members">'+chosen.map(({r})=>card(r)).join('')+'</div></section>':'';
+ }).join('');
+}
+async function v11DeleteWorkoutDay(trigger){
+ const day=trigger.dataset.deleteWorkoutDay;
+ const ids=[...(trigger.closest('.v10-workout-card')?.querySelectorAll('[data-date-id]')??[])].map(x=>x.dataset.dateId);
+ const no=()=>alert('訓練紀錄已變更或無法安全辨識。未刪除任何資料。');
+ if(!fitlogValidDay(day)||!ids.length||ids.some(id=>!id||id==='undefined'||id==='null')||new Set(ids).size!==ids.length)return no();
+ const base=records,rev=revision, set=new Set(ids);
+ const exact=()=>records===base&&revision===rev&&trigger.isConnected&&
+  records.filter(r=>set.has(String(r.id))).length===ids.length&&
+  records.filter(r=>r.kind==='workout'&&fitlogActualDay(r)===day).length===ids.length&&
+  ids.every(id=>{const rows=records.filter(r=>String(r.id)===id);return rows.length===1&&rows[0].kind==='workout'&&fitlogActualDay(rows[0])===day;});
+ if(!exact())return no();
+ if(!confirm('刪除 '+day+' 的 '+ids.length+' 筆訓練？當日飲食與 InBody 保留。'))return;
+ if(!confirm('再次確認：永久刪除 '+day+' 的 '+ids.length+' 筆訓練？'))return;
+ if(!exact())return no();
+ try{
+  const changes=window.V9Templates.prepareDayDeletion(set);
+  await v11Commit(records.filter(r=>!set.has(String(r.id))),changes);
+ }catch(e){alert('沒有刪除訓練：'+v11Failure(e)+'。');return;}
+ window.V9Templates.finishDayDeletion(set);
+ render();inbodyReport();
+ $('v10HistoryDateStatus').textContent='已刪除 '+day+' 的 '+ids.length+' 筆訓練；飲食與 InBody 未變更。';
 }
 function render(){
  $('historyTotal').textContent=records.length+' 筆';
@@ -920,15 +991,15 @@ function renderHistory(){
   const date=day?'<time datetime="'+esc(day)+'">'+esc(day)+'</time>':'<span>日期未提供</span>';
   const present=types.filter(([key])=>parts[key].length);
   const labels=present.map(([key,label])=>label+' '+parts[key].length+' 筆');
-  const content=present.map(([key,label],i)=>key==='workout'?v10HistoryWorkout(day,parts[key],labels[i])
+  const content=present.map(([key,label],i)=>key==='workout'?v10HistoryWorkout(day,parts[key],labels[i],false)
    :'<details class="v11-history-subgroup"><summary>'+esc(labels[i])+'</summary><div class="v11-history-members">'
-     +parts[key].map(({r})=>card(r)).join('')+'</div></details>').join('');
+     +(key==='meal'?v11MealDayItems(parts[key]):parts[key].map(({r})=>card(r)).join(''))+'</div></details>').join('');
   return '<details class="v11-history-day"><summary>'+date+'<span class="v11-history-count">'
-   +esc(labels.join('・'))+'</span></summary><div class="v11-history-members">'+content+'</div></details>';
+   +esc(labels.join('・'))+'</span>'+(day&&parts.meal.length?v11MealDayTotals(parts.meal):'')+'</summary><div class="v11-history-members">'+content+'</div></details>';
  }).join(''):'<div class="empty">沒有符合條件的紀錄。</div>';
 }
 window.removeRecord=async id=>{if(records.filter(r=>String(r.id)===id).length!==1){alert('無法安全辨識這一筆紀錄，沒有刪除。');return;}if(confirm('確定刪除這筆紀錄？')&&await save(records.filter(r=>String(r.id)!==id))){render();inbodyReport()}};
-$('entries').addEventListener('click',e=>{const btn=e.target.closest('button[data-edit],button[data-remove],button[data-date-id],button[data-date-batch]');if(!btn)return;if(btn.hasAttribute('data-date-id')||btn.hasAttribute('data-date-batch')){v10OpenDateEditor(btn);return;}if(btn.dataset.edit!==undefined)window.editRecord(btn.dataset.edit);else window.removeRecord(btn.dataset.remove);});
+$('entries').addEventListener('click',e=>{const btn=e.target.closest('button[data-edit],button[data-remove],button[data-date-id],button[data-date-batch],button[data-delete-workout-day]');if(!btn)return;if(btn.hasAttribute('data-delete-workout-day')){void v11DeleteWorkoutDay(btn);return;}if(btn.hasAttribute('data-date-id')||btn.hasAttribute('data-date-batch')){v10OpenDateEditor(btn);return;}if(btn.dataset.edit!==undefined)window.editRecord(btn.dataset.edit);else window.removeRecord(btn.dataset.remove);});
 function compressImage(file,kind){return new Promise((resolve,reject)=>{const rd=new FileReader();rd.onerror=reject;rd.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{try{const scale=Math.min(1,(kind==='meal'?1200:1500)/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',kind==='meal'?.7:.78));}catch(error){reject(error);}};img.src=rd.result};rd.readAsDataURL(file)})}
 const FORM_KINDS=['workout','meal','inbody'];
 const fixId=r=>String(r.id);
@@ -991,7 +1062,9 @@ function renderImported(k){
 function clearForm(k,initial=false){
  const form=$(k+'Form'), draft=drafts[k];form.reset();
  Object.assign(draft,{id:null,image:'',task:null,generation:draft.generation+1,result:null,original:null,shareFile:null,shareAttempt:null,recovered:false,photoRemoved:false,pendingId:null});
+ if(k==='workout')$('workoutDate').type='datetime-local';
  $(DATE_ID[k]).value=k==='workout'?localDateTime(new Date()):fitlogToday();
+ if(k==='workout')window.V9Templates?.resetManualDate?.();
  draft.dateExplicit=false;if(k!=='workout')$(DATE_ID[k]).max=fitlogToday();
  $(BTN_ID[k]).textContent=BASE_BUTTON[k];status(k,'');if(k==='inbody')$('v8AnalyzeMeasurement').classList.add('hidden');
  if(k==='workout'){refreshExerciseMenu('');$('completedWorkout').replaceChildren();}
@@ -1091,13 +1164,19 @@ $('muscleGroup').addEventListener('change',()=>{refreshExerciseMenu($('muscleGro
 $('exerciseSelect').addEventListener('change',()=>{exerciseNameField();if($('exerciseSelect').value===NEW_EXERCISE)$('exerciseName').focus();});
 $('workoutForm').addEventListener('submit',async e=>{
  e.preventDefault();
+ const draft=drafts.workout, submit=$('finishWorkout');
+ if(busy||submit.disabled||!window.V9Templates?.manualAllowed?.())return;
  const old=currentEdit('workout'),group=$('muscleGroup').value, v=workoutForm(),date=recordDate('workout',old);
- if(!group||!date||!validWorkout(v)){status('workout','請選部位與動作；重量須大於或等於零，組數與次數須為正整數。',true);return;}
+ if(draft.id!==null&&!old){status('workout','這筆紀錄已不存在，未新增重複資料。',true);return;}
+ if(!date){status('workout','實際訓練日期無效或晚於今天。',true);return;}
+ if(!group||!validWorkout(v)){status('workout','請選部位與動作；重量須大於或等於零，組數與次數須為正整數。',true);return;}
  const w={name:v.name,weight:Number(v.weight),sets:Number(v.sets),reps:Number(v.reps)};
- const rec={...old,...fitlogDateMeta('workout',old),id:old?.id??newId(),kind:'workout',date,desc:old?.desc||w.name,extra:{...old?.extra,muscleGroup:group,workout:w}};
- if(busy||!await persistRecord('workout',rec))return;
- await rememberExercise(group,w.name);
+ const rec={...old,...fitlogDateMeta('workout',old),id:old?.id??(draft.pendingId??=newId()),kind:'workout',date,desc:old?.desc||w.name,extra:{...old?.extra,muscleGroup:group,workout:w}};
+ submit.disabled=true;
+ try{if(!await persistRecord('workout',rec))return;await rememberExercise(group,w.name);}finally{submit.disabled=false;}
+ draft.pendingId=null;
  drafts.workout.id=null;
+ if(old)window.V9Templates?.finishHistoryEdit?.();
  $('finishWorkout').textContent=BASE_BUTTON.workout;
  for(const key of ['exerciseName','exerciseWeight','exerciseSets','exerciseReps'])$(key).value='';
  refreshExerciseMenu(group);
@@ -1172,7 +1251,7 @@ function showView(id){
  document.querySelectorAll('nav button').forEach(b=>{const active=b.dataset.view===tabView;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  if(id==='analysis')window.V8Shell?.renderAnalysis();
  if(id==='home')window.V10Progress?.render();
- if(id==='workout'){window.V8Training?.refreshLast?.();window.V9Templates?.refresh?.();}
+ if(id==='workout'){window.V9Templates?.refresh?.();window.V8Training?.refreshLast?.();}
  window.scrollTo(0,0)
 }
 $('filter').onchange=renderHistory;$('monthFilter').onchange=renderHistory;
@@ -2149,8 +2228,8 @@ window.V11Nutrition={setChartPolicy:v11SetPolicy};
   return !!(r?.classification?.epley && r.meta?.equipment && r.equipment===r.meta.equipment &&
     !r.meta.body && !r.meta.assisted && !r.meta.ambiguous && Number.isFinite(r.weight) && r.weight>0);
  }
- function v10OverviewStats(days,now=new Date()){
-  const start=localDate(addDays(now,1-days)),end=localDate(now), all=rows();
+ function v10OverviewStats(days,now=new Date(),periodBounds=null){
+  const start=periodBounds?.start??localDate(addDays(now,1-days)),end=periodBounds?.asOf??localDate(now), all=rows();
   const period=all.filter(r=>r.day&&r.day>=start&&r.day<=end);
   const actualSets=period.map(v10RealSets).filter(x=>x!==null);
   const actualVolume=period.map(r=>r.volume).filter(x=>x!==null);
@@ -2188,71 +2267,127 @@ window.V11Nutrition={setChartPolicy:v11SetPolicy};
  const v10Tabs=(label,items,group,active)=>'<div class="v10-t-switch" role="group" aria-label="'+esc(label)+'">'+items.map(([value,text])=>v10Choice(value,text,group,active)).join('')+'</div>';
  const v10Option=(key,name,value)=>'<option value="'+esc(key)+'"'+(key===value?' selected':'')+'>'+esc(name)+'</option>';
  const v10Tile=(label,value)=>'<div class="metric v10-t-tile"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';
+ function v11TrainingPeriod(range,now){
+  const mon=weekOf(now), offset=range==='prev'?-7:range==='rolling'?-21:0, last=range==='prev'?-1:6;
+  const start=localDate(addDays(mon,offset)), end=localDate(addDays(mon,last)), today=localDate(now);
+  return {start,end,asOf:today<end?today:end};
+ }
  function v10Overview(state,now){
-  const x=v10OverviewStats(Number(state.range),now);
+  const period=v11TrainingPeriod(state.range,now),x=v10OverviewStats(null,now,period);
   const missing=[];
   if(!x.count)missing.push('本期間沒有有日期的訓練紀錄。');
-  else{
-   if(x.setsKnown<x.count)missing.push('組數只計入 '+x.setsKnown+'／'+x.count+' 筆有組數的紀錄。');
-   if(x.volumeKnown<x.count)missing.push('容量只計入 '+x.volumeKnown+'／'+x.count+' 筆可計算的紀錄。');
-   if(!x.comparableInPeriod)missing.push('沒有可判定是否突破先前紀錄的動作。');
-  }
+  else if(!x.comparableInPeriod)missing.push('沒有可判定是否突破先前紀錄的動作。');
   if(x.undated)missing.push('另有 '+x.undated+' 筆未提供日期。');
   return '<section class="panel v10-t-block" data-v9-info-section="訓練總覽"><h3>訓練總覽</h3>'+
-   v10Tabs('訓練總覽期間',[['7','近 7 天'],['30','近 30 天']],'range',state.range)+
-   '<p class="help" data-v9-info-visible>'+esc(x.start+' 至 '+x.end)+'</p><div class="v10-t-kpis">'+
-   v10Tile('訓練天數',nfmt(x.dates,'天'))+v10Tile('總組數',nfmt(x.sets,'組'))+
-   v10Tile('總訓練容量',nfmt(x.volume,'kg·次'))+v10Tile('突破紀錄',nfmt(x.recordsBroken,'個動作'))+'</div>'+
+   v10Tabs('訓練統計期間（套用至總覽與肌群）',[['week','本週'],['prev','上週'],['rolling','近四週']],'range',state.range)+
+   '<p class="help" data-v9-info-visible>'+esc(period.start+' 至 '+period.end)+'</p><div class="v10-t-kpis">'+
+   v10Tile('訓練天數',nfmt(x.dates,'天'))+v10Tile('突破紀錄',nfmt(x.recordsBroken,'個動作'))+'</div>'+
    (missing.length?v10TrainingWarning(missing.join(' ')):'')+
-   v10TrainingHelp('日期依裝置本地日期，同一天只算一天。總組數只加有明確組數的實際紀錄；容量沿用既有公式：重量 × 組數 × 次數，僅加可計算的資料。突破紀錄以同部位、同動作、同器材且重量口徑明確為限。需在所選期間超過更早的歷史最高重量；平手、首次、同時間點及不可比較的紀錄不算。每個動作只計一次。')+'</section>';
+   v10TrainingHelp('本週為週一至週日；上週為前一個完整週；近四週為本週加前三週。未來日期不計入實績。同一天只算一天。突破紀錄以同部位、同動作、同器材且重量口徑明確為限。需在所選期間超過更早的歷史最高重量；平手、首次、同時間點及不可比較的紀錄不算。每個動作只計一次。')+'</section>';
  }
  function v10Muscle(state,now){
-  const mon=weekOf(now),prev=addDays(mon,-7), asOf=addDays(now,1);
-  const p={week:[mon,asOf],prev:[prev,mon],rolling:[addDays(now,-27),asOf]};
-  const [start,end]=p[state.muscleRange]||p.week, tally=weeklyRows(start,end);
-  const unit=state.muscleMetric==='days'?'天':'組';
-  const a=unit==='天'?'directDays':'directSets',b=unit==='天'?'indirectDays':'indirectSets';
-  const max=Math.max(1,...tally.flatMap(r=>[r[a],r[b]]));
-  const bar=(v,k)=>'<span class="v10-t-bar'+(k==='i'?' v10-t-indirect':'')+'" aria-hidden="true"><i style="--v10-t-pct:'+Math.round(v/max*100)+'%"></i></span><span class="v10-t-bar-n">'+v+' '+unit+'</span>';
-  const lines=tally.map(r=>'<div class="v10-t-muscle-row"><div class="v10-t-muscle-name"><strong>'+esc(r.muscle)+'</strong><span>組數 '+r.directSets+'／'+r.indirectSets+' · 頻率 '+r.directDays+'／'+r.indirectDays+' 天</span></div>'+
-   '<div class="v10-t-bar-group"><span>直接</span>'+bar(r[a],'d')+'<span>間接</span>'+bar(r[b],'i')+'</div>'+
-   (r.pendingRecords?'<p class="help v10-t-pending" data-v9-info-visible>待分類 '+r.pendingRecords+' 筆（'+r.pendingSets+' 組已知）</p>':'')+'</div>').join('');
-  const warnings=[];
-  if(!tally.some(r=>r.directRecords||r.indirectRecords))warnings.push('本期間沒有已分類的訓練紀錄。');
-  if(tally.pendingUnassigned?.records)warnings.push('另有 '+tally.pendingUnassigned.records+' 筆部位未指定或未歸類。');
-  if(tally.pendingUnknownDate)warnings.push(tally.pendingUnknownDate+' 筆缺日期，不納入各期間。');
+  const {start,end,asOf}=v11TrainingPeriod(state.range,now), counts=new Map(muscles.map(g=>[g,0]));
+  let counted=0;
+  for(const r of rows()){
+   const rawLabel=r.group.trim();
+   const alias={胸部:'胸',背部:'背',肩部:'肩',二頭肌:'二頭',三頭肌:'三頭',腿部:'腿'};
+   const label=Object.prototype.hasOwnProperty.call(alias,rawLabel)?alias[rawLabel]:rawLabel;
+   if(!label||!r.day||r.day<start||r.day>asOf)continue;
+   const sets=v10RealSets(r);
+   if(sets===null)continue;
+   counts.set(label,(counts.get(label)||0)+sets);
+   counted++;
+  }
+  const maximum=Math.max(1,...counts.values());
+  const lines=[...counts].map(([label,sets])=>'<div class="v10-t-muscle-row"><div class="v10-t-muscle-name"><strong>'+esc(label)+'</strong></div>'+
+   '<div class="v10-t-bar-group" style="grid-template-columns:minmax(0,1fr) auto"><span class="v10-t-bar" aria-hidden="true"><i style="--v10-t-pct:'+Math.round(sets/maximum*100)+'%"></i></span><span class="v10-t-bar-n">'+nfmt(sets,'組')+'</span></div></div>').join('');
   return '<section class="panel v10-t-block" data-v9-info-section="肌群訓練量"><h3>肌群訓練量</h3>'+
-   v10Tabs('肌群統計期間',[['week','本週'],['prev','上週'],['rolling','近四週']],'muscleRange',state.muscleRange)+
-   '<p class="help" data-v9-info-visible>'+esc(periodText(start,end))+'</p>'+
-   v10Tabs('肌群圖表指標',[['sets','組數'],['days','頻率']],'muscleMetric',state.muscleMetric)+
-   '<div class="v10-t-muscle">'+lines+'</div>'+
-   (warnings.length?v10TrainingWarning(warnings.join(' ')):'')+
-   v10TrainingHelp('頻率以各肌群有紀錄的本地日期計算，同一天多個動作仍算一天。直接與間接各自統計，顯示順序為直接／間接，不將間接組數折算成直接組數。只有既有分類規則可辨識的動作才計入，未知列為待分類。上週為前一個完整週，近四週包含今天共 28 天。')+'</section>';
+   '<p class="help" data-v9-info-visible>'+esc(start+' 至 '+end)+'</p><div class="v10-t-muscle">'+lines+'</div>'+
+   (!counted?v10TrainingWarning('本期間沒有可計入組數的肌群紀錄。'):'')+
+   v10TrainingHelp('依紀錄所選部位加總有效組數；每個動作只計其紀錄部位，不重複計入其他部位。缺少日期、部位或有效組數，以及未來日期，不納入。期間與訓練總覽一致。')+'</section>';
  }
  function v10EstimateValue(r,metric){
   const v=r?.[metric];return typeof v==='number'&&Number.isFinite(v)?v:null;
  }
- function v10ExercisePlot(entries,metric,comparable){
+ let v11GrowGradientSerial=0;
+ const v11GrowCanCompare=(r,h)=>Boolean(h.equipment&&r.equipment===h.equipment&&!r.meta?.assisted&&!r.meta?.body&&!r.meta?.ambiguous&&(!r.meta?.equipment||r.meta.equipment===r.equipment));
+ const v11GrowAfter=(a,b,h)=>Boolean(a&&b&&a.t>b.t&&v11GrowCanCompare(a,h)&&v11GrowCanCompare(b,h));
+ function v11GrowDifference(latest,other,key,unit){
+  const a=v10EstimateValue(latest,key),b=v10EstimateValue(other,key);
+  return a!==null&&b!==null?delta(a,b,unit):'未提供';
+ }
+ function v10ExercisePlot(entries,metric,history){
   const visible=entries.slice(-30),available=visible.filter(r=>v10EstimateValue(r,metric)!==null);
   if(available.length<2)return '';
   const values=available.map(r=>r[metric]),hi=Math.max(...values),lo=Math.min(...values),span=hi-lo;
-  const t0=visible[0].t, t1=visible.at(-1).t;
-  const xy=(r,i)=>[48+(t1===t0?i/(visible.length-1):(r.t-t0)/(t1-t0))*256,span===0?53:83-(r[metric]-lo)*62/span];
-  let path='',inPath=false;const points=[];
+  const t0=visible[0].t,t1=visible.at(-1).t, bottom=99;
+  const xy=(r,i)=>[48+(t1===t0?i/Math.max(1,visible.length-1):(r.t-t0)/(t1-t0))*256,span===0?54:97-(r[metric]-lo)*72/span];
+  const center=(n)=>n.toFixed(2);
+  const lines=[],fills=[],points=[];let run=[];
+  const flush=()=>{
+   if(run.length>1){
+    const p=run.map(([x,y],i)=>(i?'L':'M')+center(x)+','+center(y)).join(' ');
+    lines.push(p);
+    fills.push(p+' L'+center(run.at(-1)[0])+','+bottom+' L'+center(run[0][0])+','+bottom+' Z');
+   }
+   run=[];
+  };
   for(let i=0;i<visible.length;i++){
    const r=visible[i],v=v10EstimateValue(r,metric);
-   if(v===null){inPath=false;continue;}
-   const [x,y]=xy(r,i);
-   path+=(inPath?'L':'M')+x.toFixed(2)+','+y.toFixed(2)+' ';
-   points.push('<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="3.4"'+(metric==='e1rm'&&r.reps>10?' class="v10-t-soft-dot"':'')+'><title>'+esc(r.day+' '+nfmt(v,v10Metric[metric][1]))+'</title></circle>');
-   inPath=true;
+   if(v===null){flush();continue;}
+   const [x,y]=xy(r,i),eligible=v11GrowCanCompare(r,history);
+   if(!eligible||(i>0&&!v11GrowAfter(r,visible[i-1],history)))flush();
+   if(eligible)run.push([x,y]);
+   const cls=!eligible?' class="v11-grow-point-unlinked"':metric==='e1rm'&&r.reps>10?' class="v10-t-soft-dot"':'';
+   points.push('<circle cx="'+center(x)+'" cy="'+center(y)+'" r="3.4"'+cls+'><title>'+esc(r.day+' '+nfmt(v,v10Metric[metric][1]))+'</title></circle>');
   }
-  const name=v10Metric[metric][0];
-  return '<svg class="v10-t-chart" viewBox="0 0 330 110" role="img" aria-label="'+esc(name+'；最近 '+visible.length+' 筆紀錄。完整數值在下方。')+'"><path class="v10-t-axis" d="M48 16V84H305"/>'+
-   (comparable?'<path class="v10-t-curve" d="'+path+'"/>':'')+points.join('')+
-   '<text x="3" y="25">'+esc(nfmt(hi))+'</text>'+(span===0?'':'<text x="3" y="86">'+esc(nfmt(lo))+'</text>')+
-   '<text x="48" y="104">'+esc(visible[0].day)+'</text>'+
-   (visible[0].day===visible.at(-1).day?'':'<text x="304" y="104" text-anchor="end">'+esc(visible.at(-1).day)+'</text>')+'</svg>';
+  flush();
+  const name=v10Metric[metric][0],id='v11-grow-area-'+(++v11GrowGradientSerial);
+  return '<svg class="v10-t-chart v11-grow-chart" viewBox="0 0 330 127" role="img" aria-label="'+esc(name+'；最近 '+visible.length+' 筆紀錄。完整數值在下方。')+'">'
+   +'<defs><linearGradient id="'+id+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity=".32"/><stop offset="100%" stop-color="currentColor" stop-opacity=".025"/></linearGradient></defs>'
+   +'<path class="v10-t-axis" d="M48 18V'+bottom+'H305"/>'
+   +fills.map(path=>'<path class="v11-grow-fill" fill="url(#'+id+')" d="'+path+'"/>').join('')
+   +lines.map(path=>'<path class="v10-t-curve" d="'+path+'"/>').join('')+points.join('')
+   +'<text x="3" y="25">'+esc(nfmt(hi))+'</text>'+(span===0?'':'<text x="3" y="101">'+esc(nfmt(lo))+'</text>')
+   +'<text x="48" y="119">'+esc(visible[0].day)+'</text>'
+   +(visible[0].day===visible.at(-1).day?'':'<text x="304" y="119" text-anchor="end">'+esc(visible.at(-1).day)+'</text>')+'</svg>';
+ }
+ function v11GrowDetail(item,metric){
+  const list=item.rows,latest=list.at(-1),first=list[0],previous=list.at(-2);
+  const measured=(r,k)=>v10EstimateValue(r,k);
+  const latestWeight=measured(latest,'weight'),initial=measured(first,'weight');
+  const before=v11GrowAfter(latest,previous,item),since=v11GrowAfter(latest,first,item);
+  const highest=list.filter(r=>v11GrowCanCompare(r,item)&&measured(r,'weight')!==null).reduce((best,r)=>best===null||r.weight>best.weight?r:best,null);
+  const deltaFirst=since&&initial!==null&&latestWeight!==null?v11GrowDifference(latest,first,'weight','kg'):null;
+  const denominatorKnown=initial!==null&&initial>0;
+  const percent=deltaFirst!==null&&denominatorKnown?(latestWeight-initial)/initial*100:null;
+  const fmtPct=Number.isFinite(percent)?(percent>0?'+':percent<0?'−':'')+nfmt(Math.abs(percent))+'%':null;
+  const counts=list.filter(r=>measured(r,metric)!==null).length,w=[];
+  if(list.length===1)w.push('首次紀錄，尚無足夠資料分析趨勢。');
+  else if(counts<2)w.push('此指標的資料不足，無法比較。');
+  if(list.length>1&&(list.some(r=>!v11GrowCanCompare(r,item))||!item.equipment))w.push('器材或負重口徑未確認（含自重或輔助動作），這些數值只供查閱，不連線或判斷進退。');
+  if(previous&&latest.t<=previous.t)w.push('最近兩筆同時間，無法判定哪一次在先。');
+  if(metric==='e1rm'){
+   w.push('估計 1RM 不是實測重量。');
+   if(list.some(r=>r.e1rm!==null&&r.reps>10))w.push('超過 10 次的估值誤差較大。');
+  }
+  const prevText=!previous?'尚無上次紀錄':!before?'無法比較':'重量 '+v11GrowDifference(latest,previous,'weight','kg')+'・組數 '+v11GrowDifference(latest,previous,'sets','組')+'・次數 '+v11GrowDifference(latest,previous,'reps','次');
+  const sinceText=list.length===1?'尚無比較資料':deltaFirst??'無法比較';
+  const pctText=fmtPct??(deltaFirst!==null&&initial===0?'起點為 0，百分比不計':'');
+  const tile=(title,value,detail='')=>'<div class="metric"><span>'+esc(title)+'</span><strong>'+esc(value)+'</strong>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</div>';
+  const workoutText=r=>nfmt(measured(r,'weight'),'kg')+' · '+nfmt(measured(r,'sets'),'組')+' × '+nfmt(measured(r,'reps'),'次');
+  const recent=list.slice(-3).reverse().map(r=>'<li><time datetime="'+esc(r.day)+'">'+esc(r.day)+'</time><span>'+esc(workoutText(r))+'</span></li>').join('');
+  const graph=counts>=2?v10ExercisePlot(list,metric,item):'';
+  return '<div class="v11-grow-main" data-v11-exercise-growth>'
+   +'<div class="metric v11-grow-hero"><h4>最近一次</h4><strong class="v11-grow-latest">'+esc(nfmt(latestWeight))+(latestWeight!==null?' <small>kg</small>':'')+'</strong><p class="v11-grow-sets">'+esc(nfmt(measured(latest,'sets'),'組')+' × '+nfmt(measured(latest,'reps'),'次'))+'</p>'
+   +'<time class="v11-grow-date" datetime="'+esc(latest.day)+'">'+esc(latest.day)+'</time><p class="help v11-grow-prev" data-v9-info-visible>和上次比：'+esc(prevText)+'</p></div>'
+   +'<div class="v11-grow-summary">'+tile('首次重量',nfmt(initial,'kg'),first.day)+tile('最高重量',highest?nfmt(highest.weight,'kg'):'無法比較',highest?.day??'')+tile('較首次重量',sinceText,pctText)+'</div>'
+   +v10Tabs('動作圖表指標',[['weight','重量'],['volume','容量'],['e1rm','e1RM']],'metric',metric)
+   +(w.length?v10TrainingWarning(w.join(' ')):'')
+   +graph
+   +'<h4 class="v11-grow-recent-header">最近 3 筆</h4><ul class="v11-grow-recent">'+recent+'</ul>'
+   +'<details class="subpanel v10-t-detail v11-grow-history"><summary>完整歷史</summary><p class="help">'+esc(classText(latest.classification,item.name))+'</p><ul class="v8-training-lines">'
+   +list.slice().reverse().map(r=>recordLine(r)).join('')+'</ul></details></div>';
  }
  function v10Exercise(state){
   const all=exerciseHistories(), groupsFound=[...new Set(all.map(h=>h.group))];
@@ -2265,48 +2400,22 @@ window.V11Nutrition={setChartPolicy:v11SetPolicy};
   const exerciseOpts=items.map(h=>v10Option(v10ExerciseKey(h),h.name+(h.equipment?' · '+h.equipment:''),state.exercise)).join('');
   const filters='<div class="v10-t-selects"><label class="field">部位<select data-v10-t-select="group"'+(!order.length?' disabled':'')+'>'+(groupOpts||'<option>沒有可選部位</option>')+'</select></label>'+
    '<label class="field">動作<select data-v10-t-select="exercise"'+(!items.length?' disabled':'')+'>'+(exerciseOpts||'<option>沒有可選動作</option>')+'</select></label></div>';
-  let content='';
-  if(!item)content=v10TrainingWarning('沒有可用的動作紀錄。');
-  else{
-   const metric=state.metric,[label,unit]=v10Metric[metric],list=item.rows;
-   const latest=list.at(-1),first=list[0],previous=list.at(-2),lastValue=v10EstimateValue(latest,metric),firstValue=v10EstimateValue(first,metric);
-   const comparable=!!item.equipment&&!latest.meta?.assisted;
-   let highest=list[0];
-   for(const r of list)if(r.weight>highest.weight)highest=r;
-   const count=list.filter(r=>v10EstimateValue(r,metric)!==null).length,w=[];
-   if(list.length===1)w.push('首次紀錄，尚無足夠資料分析趨勢。');
-   else if(count<2)w.push('此指標的資料不足，無法比較。');
-   else if(!comparable)w.push('重量或器材口徑未確認，僅顯示已填值，不判斷進退。');
-   if(metric==='e1rm'){
-    w.push('估計 1RM 不是實測重量。');
-    if(list.some(r=>r.e1rm!==null&&r.reps>10))w.push('超過 10 次的估值誤差較大。');
-   }
-   const change=list.length>1&&comparable&&lastValue!==null&&firstValue!==null?delta(lastValue,firstValue,unit):'無法比較';
-   const relative=(r,which)=>'<p class="help" data-v9-info-visible>'+which+'：重量 '+esc(delta(latest.weight,r.weight,'kg'))+'、組數 '+esc(delta(latest.sets,r.sets,'組'))+'、次數 '+esc(delta(latest.reps,r.reps,'次'))+'、容量 '+esc(delta(latest.volume,r.volume,'kg·次'))+'、估計 1RM '+esc(delta(latest.e1rm,r.e1rm,'kg'))+'</p>';
-   const comparisons=comparable&&previous?relative(previous,'最近一次比上次')+relative(first,'最近一次比首次'):'';
-   content=v10Tabs('動作圖表指標',[['weight','重量'],['volume','容量'],['e1rm','e1RM']],'metric',metric)+
-    '<div class="v10-t-kpis">'+v10Tile('最新'+label, nfmt(lastValue,unit))+v10Tile(list.length===1?'首次'+label:'相較首次',list.length===1?nfmt(firstValue,unit):change)+'</div>'+
-    (w.length?v10TrainingWarning(w.join(' ')):'')+
-    (count>=2?v10ExercisePlot(list,metric,comparable):'')+
-    '<details class="subpanel v10-t-detail"><summary>上次、最高與完整歷史</summary><p class="help">'+esc(classText(latest.classification,item.name))+'</p>'+comparisons+'<ul class="v8-training-lines">'+
-    (previous?recordLine(previous,'上次'):'')+recordLine(highest,'最高記錄重量')+'</ul><h4>完整歷史</h4><ul class="v8-training-lines">'+
-    list.slice().reverse().map(r=>recordLine(r)).join('')+'</ul></details>';
-  }
+  const content=item?v11GrowDetail(item,state.metric):v10TrainingWarning('沒有可用的動作紀錄。');
   const missing=rows().filter(r=>!r.name||!r.day).length;
   return '<section class="panel v10-t-block" data-v9-info-section="動作分析"><h3>動作分析</h3>'+filters+content+
    (missing?v10TrainingWarning('另有 '+missing+' 筆缺日期或結構化重量、組數與次數，未納入動作分析。'):'')+
-   v10TrainingHelp('以實際做過的部位及動作來選擇。同名但器材不同的歷史分開。容量＝填寫重量 × 組數 × 次數。估計 1RM 採 Epley：重量 × (1＋次數÷30)，僅估計負重明確的動作；自體重量、負重口徑不明或輔助動作不推算。資料缺失不補值，只有可比較的歷史才連線或計算和首次的差值。')+'</section>';
+   v10TrainingHelp('以實際做過的部位及動作來選擇。同名但器材不同的歷史分開。容量＝填寫重量 × 組數 × 次數。估計 1RM 採 Epley：重量 × (1＋次數÷30)，僅估計負重明確的動作；自體重量、負重口徑不明或輔助動作不推算。資料缺失不補值，只有器材和負重口徑一致、時間先後明確的歷史才連線或比較；起點為零不算百分比。圖表最近最多 30 筆，縱軸依數值範圍縮放。')+'</section>';
  }
  function render(root,now=new Date()){
   if(!root)return;
   let state=v10TrainingState.get(root);
   if(!state){
-   state={range:'7',muscleRange:'week',muscleMetric:'sets',group:null,exercise:null,metric:'weight',now};
+   state={range:'week',group:null,exercise:null,metric:'weight',now};
    v10TrainingState.set(root,state);
    root.addEventListener?.('click',e=>{
     const b=e.target.closest?.('[data-v10-t-button]');if(!b)return;
     const key=b.dataset.v10TButton,value=b.dataset.v10Value;
-    const choices={range:['7','30'],muscleRange:['week','prev','rolling'],muscleMetric:['sets','days'],metric:Object.keys(v10Metric)};
+    const choices={range:['week','prev','rolling'],metric:Object.keys(v10Metric)};
     if(!choices[key]?.includes(value)||state[key]===value)return;
     state[key]=value;render(root,state.now);
     root.querySelector('[data-v10-t-button="'+key+'"][data-v10-value="'+value+'"]')?.focus();
@@ -3519,9 +3628,8 @@ function manualBits(row){
 }
 function updateLoadToday(){
  const today=fitlogToday();
- const input=root?.querySelector('[data-v10-template-date="load"]'),active=root?.querySelector('[data-v10-template-date="session"]');
- if(input)input.max=today;if(active)active.max=today;
- if(!loadDayOverridden&&loadDay!==today){loadDay=today;if(input)input.value=today;}
+ if(!loadDayOverridden&&loadDay!==today)loadDay=today;
+ if(root)syncMode();
 }
 async function requestTemplateDateChange(day){
  const plan=planTemplateDateChange(session,day);
@@ -3607,6 +3715,19 @@ function createSession(t,date=localDateTime(new Date())){
  const v=cleanTemplate(t);if(!v||!validDate(date)||!eligibleDay(date.slice(0,10)))return null;
  return {id:uid(),templateId:v.id,templateName:v.name,date,rows:v.rows.map(r=>addSessionRow(r,date))};
 }
+function prepareDayDeletion(ids){
+ if(sessionWrite||v11Store.getItem(TXN_KEY)!==null)throw v11Fault('InvalidStateError','請等待本次訓練進度儲存或日期變更復原');
+ const raw=v11Store.getItem(SESSION_KEY);
+ if(raw===null)return {};
+ const saved=JSON.parse(raw);
+ if(!cleanSession(saved))throw v11Fault('InvalidStateError','無法安全辨識本次訓練進度');
+ const rows=saved.rows.filter(r=>!ids.has(workoutId(saved,r)));
+ return rows.length===saved.rows.length?{}:{[SESSION_KEY]:JSON.stringify({...saved,rows})};
+}
+function finishDayDeletion(ids){
+ if(session)session.rows=session.rows.filter(r=>!ids.has(workoutId(session,r)));
+ paint();
+}
 const workoutId=(s,r)=>'v9-'+s.id+'-'+r.id;
 function alreadyRecorded(s,r,stored){
  const id=workoutId(s,r);
@@ -3679,26 +3800,67 @@ async function persistSession(){
  notice(ok?'本次進度已保存在這台裝置。':'無法保存本次進度；請保留頁面，排除儲存空間問題後重試。',!ok);
  return ok;
 }
+let manualMode=false,manualDate='',manualDateChanged=false,dateMoving=false;
+function manualAllowed(){return manualMode||drafts.workout.id!==null;}
+function resetManualDate(){if(!manualDateChanged)manualDate=$('workoutDate').value;}
+function finishHistoryEdit(){manualMode=true;paint();}
 function prefTemplate(){
- return templates.find(t=>t.day===new Date().getDay())?.id??templates[0]?.id??'';
+ return templates.find(t=>t.id===session?.templateId)?.id??templates.find(t=>t.day===new Date().getDay())?.id??'';
+}
+function syncMode(force=false){
+ const editing=drafts.workout.id!==null, free=manualAllowed(), f=$('workoutDate'), today=fitlogToday();
+ $('v11WorkoutModes').classList.toggle('hidden',editing);
+ $('workoutForm').classList.toggle('hidden',!free);
+ root.classList.toggle('hidden',free);
+ for(const mode of $('v11WorkoutModes').querySelectorAll('[data-v11-workout-mode]')){
+  mode.setAttribute('aria-pressed',String((mode.dataset.v11WorkoutMode==='free')===free));
+ }
+ const nextType=free?'datetime-local':'date', switched=f.type!==nextType;
+ if(switched)f.type=nextType;
+ f.max=free?today+'T23:59':today;
+ $('v11WorkoutDateLabel').textContent=free?'實際訓練日期與時間':session?'本次訓練實際日期':'實際訓練日期';
+ if(editing){} // History editing keeps its own date in the shared control.
+ else if(free){if(switched||force)f.value=manualDate||localDateTime(new Date());}
+ else if(!dateMoving&&(switched||force||!f.value))f.value=session?.date.slice(0,10)||loadDay;
+ f.disabled=dateMoving;
+}
+function showSchedule(){
+ return '<ol class="v11-week-templates" aria-label="每週固定訓練課表">'+days.map(day=>{
+  const list=templates.filter(x=>x.day===day);
+  const accent=list.some(x=>x.id===chosen);
+  return '<li class="'+(accent?'is-selected ': '')+(!list.length?'is-rest':'')+'"><strong>'+weekday[day]+'</strong>'+
+   (list.length?list.map(x=>'<button type="button" data-v11-template="'+h(x.id)+'" aria-pressed="'+String(x.id===chosen)+'"><span>'+h(x.name)+'</span><small>'+h([...new Set(x.rows.map(r=>r.group))].join('、'))+'</small></button>').join(''):'<span class="muted">休息／未設定</span>')+'</li>';
+ }).join('')+'</ol>';
+}
+async function setUnifiedDate(){
+ const f=$('workoutDate'), out=$('v11WorkoutDateStatus');
+ if(manualAllowed()){if(drafts.workout.id===null){manualDate=f.value;manualDateChanged=true;}out.textContent='';return;}
+ if(!eligibleDay(f.value)){
+  out.textContent='請選擇不晚於今天的有效日期。';out.classList.add('error');
+  f.value=session?.date.slice(0,10)||loadDay;return;
+ }
+ out.textContent='';out.classList.remove('error');
+ if(!session){loadDay=f.value;loadDayOverridden=loadDay!==fitlogToday();return;}
+ if(dateMoving)return;
+ dateMoving=true;f.disabled=true;
+ try{await requestTemplateDateChange(f.value);}finally{dateMoving=false;syncMode(true);}
 }
 function paint(){
  if(!root)return;
  updateLoadToday();
  if(!templates.some(t=>t.id===chosen))chosen=prefTemplate();
  const actual=actualForDisplay(), t=templates.find(x=>x.id===chosen);
- const ops=templates.map(x=>'<option value="'+h(x.id)+'"'+selected(x.id,chosen)+'>'+h(x.name+' · '+weekday[x.day])+'</option>').join('');
  const editor=formDraft?'<div class="subpanel"><div class="v9t-identity"><label class="field">課表名稱<input data-v9t-editor="name" maxlength="80" value="'+h(formDraft.name)+'"></label><label class="field">適用星期<select data-v9t-editor="day">'+dayOptions(formDraft.day)+'</select></label></div>'+
    formDraft.rows.map((r,i)=>templateRow(r,i,formDraft.rows.length)).join('')+'<div class="v9t-tools">'+button('新增動作','template-add')+button('儲存課表','template-save',{primary:true})+button('取消','template-cancel')+'</div></div>':'';
  const done=session?session.rows.filter(r=>!!alreadyRecorded(session,r,actual)).length:0;
  const active=session?'<section class="subpanel"><h4>本次訓練：'+h(session.templateName)+'</h4><p class="help">'+h(session.date.replace('T',' ')+' · '+done+'／'+session.rows.length+' 個動作已確認')+'</p>'+
-  '<label class="field">本次訓練實際日期<input type="date" data-v10-template-date="session" max="'+h(fitlogToday())+'" value="'+h(session.date.slice(0,10))+'"></label>'+
   '<p class="help">以下只改本次內容，原課表不變。逐個確認後才新增正式訓練紀錄。</p>'+
   session.rows.map((r,i)=>sessionRow(session,r,i,actual)).join('')+'<div class="v9t-tools">'+button('臨時新增動作','session-add')+button('結束本次訓練','session-end')+'</div></section>':'';
  root.innerHTML='<h3>固定訓練課表</h3><p class="help">載入自己的課表，沿用同一部位、同一動作的上次數值；沒有紀錄時留空。</p>'+
-  '<label class="field">選擇課表<select data-v9t-select'+dis(!templates.length)+'>'+(templates.length?ops:'<option>尚未建立課表</option>')+'</select></label><label class="field">實際訓練日期<input type="date" data-v10-template-date="load" max="'+h(fitlogToday())+'" value="'+h(loadDay)+'"></label><div class="v9t-tools">'+
+  showSchedule()+'<div class="v9t-tools">'+
   button('載入課表','load',{primary:true,disabled:!t})+button('建立課表','new')+button('編輯課表','edit',{disabled:!t})+'</div>'+
   '<p id="v9tStatus" class="status'+(failed?' error':'')+'" role="status">'+h(message)+'</p>'+editor+active;
+ syncMode(true);
 }
 function reload(){
  if(retryDateTxn!==null){clearTimeout(retryDateTxn);retryDateTxn=null;}
@@ -3711,6 +3873,12 @@ function reload(){
  session=cleanSession(fromStore(SESSION_KEY,null));formDraft=null;paint();
 }
 async function action(ev){
+ if(dateMoving||manualAllowed())return;
+ const pick=ev.target.closest('[data-v11-template]');
+ if(pick&&templates.some(t=>t.id===pick.dataset.v11Template)){
+  chosen=pick.dataset.v11Template;paint();
+  root.querySelector('[data-v11-template="'+chosen+'"]')?.focus({preventScroll:true});return;
+ }
  const b=ev.target.closest('button[data-v9t-action]');if(!b||b.disabled||busy)return;
  const a=b.dataset.v9tAction,i=Number(b.dataset.v9tIndex);
  if(a==='new'){formDraft=newTemplate();paint();return;}
@@ -3740,7 +3908,7 @@ async function action(ev){
   const saved=actualForDisplay();
   const active=cleanSession(fromStore(SESSION_KEY,null));
   if(active?.rows.some(r=>!alreadyRecorded(active,r,saved))&&!confirm('替換未完成的本次訓練？已確認的動作不會刪除。'))return;
-  const next=createSession(t,loadDay+localDateTime(new Date()).slice(10));
+  const next=createSession(t,(session?.date.slice(0,10)||loadDay)+localDateTime(new Date()).slice(10));
   if(!next||!await store(SESSION_KEY,next)){notice('無法載入及保存這份課表；沒有新增任何紀錄。',true);return;}
   session=next;notice('課表已載入；確認每個動作後才會新增紀錄。');paint();return;
  }
@@ -3782,12 +3950,6 @@ async function action(ev){
 }
 async function edit(ev){
  const target=ev.target;
- const dateControl=target.dataset.v10TemplateDate;
- if(dateControl==='load'){loadDay=target.value;loadDayOverridden=loadDay!==fitlogToday();return;}
- if(dateControl==='session'){if(ev.type==='change')requestTemplateDateChange(target.value);return;}
- if(target.hasAttribute('data-v9t-select')){
-  if(ev.type==='change')chosen=target.value;return;
- }
  if(target.dataset.v9tEditor&&formDraft){
   const k=target.dataset.v9tEditor;formDraft[k]=k==='day'?Number(target.value):target.value;return;
  }
@@ -3830,6 +3992,18 @@ function init(){
  const free=$('workoutForm');if(!free)return;
  root=document.createElement('section');root.id='v9WorkoutTemplates';root.className='panel';
  free.before(root);
+ resetManualDate();
+ $('v11WorkoutModes').addEventListener('click',e=>{
+  const button=e.target.closest('[data-v11-workout-mode]');
+  if(!button||busy||dateMoving||$('finishWorkout').disabled||drafts.workout.id!==null)return;
+  if(manualAllowed())manualDate=$('workoutDate').value;
+  const toFree=button.dataset.v11WorkoutMode==='free';
+  if(toFree&&!manualMode&&!manualDateChanged&&session)manualDate=session.date;
+  if(toFree&&!manualMode&&!manualDateChanged&&!session&&eligibleDay(loadDay))manualDate=loadDay+localDateTime(new Date()).slice(10);
+  manualMode=toFree;syncMode(true);window.V8Training?.refreshLast?.();
+ });
+ $('workoutDate').addEventListener('change',setUnifiedDate);
+ $('workoutDate').addEventListener('focus',()=>updateLoadToday());
  const style=document.createElement('style');style.textContent='#v9WorkoutTemplates{margin-bottom:12px;min-width:0}#v9WorkoutTemplates .v9t-identity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:6px}#v9WorkoutTemplates .v9t-tools{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}#v9WorkoutTemplates .v9t-tools .btn{min-height:44px;padding:6px 10px}#v9WorkoutTemplates h3,#v9WorkoutTemplates h4{overflow-wrap:anywhere;margin:0 0 5px}#v9WorkoutTemplates .subpanel{min-width:0}#v9WorkoutTemplates .subpanel>strong{overflow-wrap:anywhere}';
  document.head.append(style);
  root.addEventListener('click',action);
@@ -3839,7 +4013,7 @@ function init(){
  
  reload();
 }
-window.V9Templates={getTemplates:()=>normalizeTemplates(fromStore(TEMPLATE_KEY,[])),init,reload,refresh:paint,keys:{TEMPLATE_KEY,SESSION_KEY},planTemplateDateChange,commitTemplateDateChange,settleDateTxn,cleanTemplate,cleanSession,createSession,confirmMovement,movementForSave,workoutId};
+window.V9Templates={prepareDayDeletion,finishDayDeletion,getTemplates:()=>normalizeTemplates(fromStore(TEMPLATE_KEY,[])),init,reload,refresh:paint,resetManualDate,finishHistoryEdit,manualAllowed,keys:{TEMPLATE_KEY,SESSION_KEY},planTemplateDateChange,commitTemplateDateChange,settleDateTxn,cleanTemplate,cleanSession,createSession,confirmMovement,movementForSave,workoutId};
 })();
 
 
