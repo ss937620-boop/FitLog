@@ -5,7 +5,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-fitlog-v6.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-fitlog-v6.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>FitLog｜個人健身管理 V11</title>
+<title>FitLog｜個人健身管理 V12</title>
 <style>
 :root{
   color-scheme:light; --bg:#f3f7f3;--panel:#fff;--soft:#eaf3ec;--input:#fff;--line:#cad9cd;--text:#172921;--muted:#4a6253;--accent:#216247;--on:#fff;--danger:#942d3f;--danger-bg:#ffeef0;--chart:#27704e;--bars:#c9e3d1;
@@ -258,6 +258,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .v10-today-grid,.v10-week-grid{display:grid;gap:2px;margin:0;padding:0}
 .v10-today-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .v10-week-grid{grid-template-columns:repeat(7,minmax(0,1fr));list-style:none}
+#v10WeekStatus .v12-week-parts{display:block;width:100%;min-width:0;text-align:center}
+#v10WeekStatus .v12-week-part{display:block;font-size:inherit;font-weight:inherit;overflow-wrap:anywhere}
 .v10-status{display:grid;gap:2px;justify-items:center;align-content:start;min-width:0;line-height:1.12;text-align:center}
 .v10-status span:not(.v10-a11y){font-size:11px;font-weight:700;overflow-wrap:anywhere}
 .v10-status small{font-size:10px;min-height:11px;overflow-wrap:anywhere;color:var(--muted)}
@@ -335,6 +337,18 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 #v8Training .v11-grow-recent li{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,1.2fr);gap:8px;padding:7px 5px;border-bottom:1px solid var(--line)}
 #v8Training .v11-grow-recent li span{min-width:0;text-align:right;overflow-wrap:anywhere}
 #v8Training .v11-grow-link-help{margin:3px 0 0}
+
+/* V12-01: diet chart axes only; all series retain the V11 data semantics. */
+.v11-diet-chart .v11-diet-axis-labels{font-size:9px}
+.v11-diet-chart .v12-diet-x-labels{font-variant-numeric:tabular-nums}
+.v11-diet-chart .v12-diet-y-labels{font-variant-numeric:tabular-nums}
+.v11-diet-chart .v12-diet-unit{font-weight:650}
+.v11-diet-chart .v12-diet-grid{stroke:var(--muted);stroke-opacity:.35;stroke-width:.65}
+.v11-diet-chart .v12-diet-axis{fill:none;stroke:var(--muted);stroke-opacity:.77;stroke-width:.8}
+.v11-diet-chart .v11-diet-band{fill:#53ae70;fill-opacity:.32;stroke:#328652;stroke-opacity:.52;stroke-width:.78;opacity:1}
+:root[data-theme=dark] .v11-diet-chart .v11-diet-band,
+:root[data-theme=muscle] .v11-diet-chart .v11-diet-band,
+:root[data-theme=tech] .v11-diet-chart .v11-diet-band{fill:#81dd9c;fill-opacity:.32;stroke:#99e9ac;stroke-opacity:.58}
 </style>
 <style>
 .v11-workout-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-block:0 8px}
@@ -346,9 +360,17 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .v11-week-templates li button,.v11-week-templates li>span{grid-column:2}.v11-week-templates li>strong{grid-row:1}
 .v11-week-templates li button{background:transparent;color:var(--text);border:0;border-radius:7px;min-height:44px;min-width:0;text-align:start;padding:4px 8px;overflow-wrap:anywhere;font:inherit;cursor:pointer}
 .v11-week-templates li button small{display:block;opacity:.85}.v11-week-templates li button[aria-pressed=true]{color:var(--on);background:var(--accent)}
+.v11-week-templates{grid-auto-rows:1fr}
+.v11-week-templates li{grid-template-columns:5em minmax(0,1fr);align-content:center;height:100%;box-sizing:border-box}
+.v11-week-templates li.is-selected,.v11-week-templates li.is-rest{border-width:1px}
+.v11-week-templates li button,.v11-week-templates li>span{overflow-wrap:anywhere}
+#v9WorkoutTemplates [data-v9t-row] .field{margin-block:4px}
+.v12-workout-actions{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:6px;margin-top:5px}
+.v12-workout-actions>.btn{width:100%;min-width:0;min-height:44px;margin:0;padding-inline:4px;box-sizing:border-box}
+
 </style></head>
 <body>
-<header><div class="head"><div class="brand"><div class="logo">F</div><div><h1>FitLog <span>V11</span></h1><p>把每一次訓練，累積成看得見的進步</p></div></div><div class="date-pill" id="today"></div></div></header>
+<header><div class="head"><div class="brand"><div class="logo">F</div><div><h1>FitLog <span>V12</span></h1><p>把每一次訓練，累積成看得見的進步</p></div></div><div class="date-pill" id="today"></div></div></header>
 <div id="v11StorageNotice" class="notice" style="max-width:760px;margin:8px auto;padding:12px;overflow-wrap:anywhere" role="status">
  <p id="v11StorageText">正在打開本機儲存。</p><button id="v11LegacyBackup" class="btn secondary" type="button" hidden>匯出舊版原始備份</button>
  <button id="v11CurrentBackup" class="btn secondary" type="button" hidden>匯出新版救援備份</button> <button id="v11StorageRetry" class="btn secondary" type="button" hidden>重新讀取</button></div><main>
@@ -382,26 +404,22 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 </section>
 <section id="meal" class="view hidden" aria-labelledby="mealHeading">
   <div class="section-title"><h2 id="mealHeading">飲食紀錄</h2></div>
-  <form id="mealForm" class="panel"><button id="v9OpenBreakfast" type="button" class="btn secondary full" style="margin-top:0">快速記早餐</button>
+  <form id="mealForm" class="panel">
     <div class="field"><label for="mealDate">實際用餐日期</label><input type="date" id="mealDate" required></div>
     <div class="field"><label for="mealSlot">餐次</label><select id="mealSlot" required><option value="">選擇餐次</option><option>早餐</option><option>午餐</option><option>晚餐</option><option>其他</option></select></div>
     <div class="field"><label for="mealText">吃了什麼？</label><textarea id="mealText" maxlength="2000" placeholder="例如：一份雞腿便當，飯吃半碗"></textarea></div>
     <div class="field"><label for="mealPhoto">餐點照片（選填）</label><input type="file" id="mealPhoto" accept="image/*"><div id="mealPhotoBox" class="hidden"><img id="mealPreview" class="preview hidden" alt="餐點照片預覽"><span id="mealPhotoFallback" class="help hidden"></span><button type="button" id="mealPhotoRemove" aria-label="移除餐點照片">✕</button></div></div>
     <div class="ai-box">
       <h3>用 ChatGPT 估算營養</h3>
-      <p class="help">分享後，確認 ChatGPT 有照片和指令，再把回傳的 JSON 貼回。</p>
-      <button type="button" class="btn full" id="mealShare">用 iPhone 分享照片＋指令</button>
+      <p class="help">在 ChatGPT 確認指令；照片需按「＋」手動附上。</p>
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="btn full" id="mealShare">開啟 ChatGPT</a>
       <p id="mealShareStatus" class="status" role="status"></p>
-      <details class="meal-manual"><summary>手動附圖</summary>
-        <p class="help">分享沒帶齊，或這餐只有文字時，可複製指令。若要加照片，在 ChatGPT 按「＋」附上。</p>
-        <div class="action-pair"><button type="button" class="btn secondary" id="mealPrompt">複製分析指令</button><a id="mealChatLink" class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT</a></div>
-        <button type="button" class="btn secondary full hidden" id="mealDownload">下載照片供手動附加</button>
-        <textarea id="mealCopyText" class="hidden" readonly aria-label="手動複製的 ChatGPT 指令"></textarea>
-      </details>
+      <textarea id="mealCopyText" class="hidden" readonly aria-label="手動複製的 ChatGPT 指令"></textarea>
       <div class="field"><label for="mealJson">貼上 ChatGPT 結果（JSON）</label><textarea id="mealJson" spellcheck="false" autocapitalize="none"></textarea></div>
       <button type="button" class="btn secondary full" id="mealImport">讀取分析結果</button>
       <div id="mealResult" class="readout" aria-live="polite"></div>
     </div>
+    <p id="mealLegacyBreakfastNotice" class="notice hidden" role="status">這是舊早餐草稿，不會自動加入豆漿。若原結果只有主食，請貼回整餐 JSON，按「讀取整餐分析結果」。</p>
     <button id="saveMeal" class="btn full">儲存飲食紀錄</button><p id="mealStatus" class="status" role="status"></p>
   </form>
 </section>
@@ -963,7 +981,6 @@ async function v11DeleteWorkoutDay(trigger){
  $('v10HistoryDateStatus').textContent='已刪除 '+day+' 的 '+ids.length+' 筆訓練；飲食與 InBody 未變更。';
 }
 function render(){
- $('historyTotal').textContent=records.length+' 筆';
  const months=[...new Set(records.map(r=>typeof fitlogActualDay==='function'?fitlogActualDay(r):(v10HistoryDate(r)?localDate(v10HistoryDate(r)):null)).filter(Boolean).map(d=>d.slice(0,7)))].sort().reverse();
  const mf=$('monthFilter'),old=mf.value;
  mf.innerHTML='<option value="all">所有月份</option>'+months.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
@@ -987,10 +1004,14 @@ function renderHistory(){
   const kind=['meal','workout','inbody'].includes(item.r.kind)?item.r.kind:'other';
   group.parts[kind].push(item);
  }
+ const counted=(key,items)=>key==='workout'?Number(items.length>0):items.length;
+ // Unknown dates are separate cards, not an inferred common day.
+ $('historyTotal').textContent=days.reduce((sum,{parts})=>
+  sum+types.reduce((total,[key])=>total+counted(key,parts[key]),0),0)+' 筆';
  $('entries').innerHTML=days.length?days.map(({day,parts})=>{
   const date=day?'<time datetime="'+esc(day)+'">'+esc(day)+'</time>':'<span>日期未提供</span>';
   const present=types.filter(([key])=>parts[key].length);
-  const labels=present.map(([key,label])=>label+' '+parts[key].length+' 筆');
+  const labels=present.map(([key,label])=>label+' '+counted(key,parts[key])+' 筆');
   const content=present.map(([key,label],i)=>key==='workout'?v10HistoryWorkout(day,parts[key],labels[i],false)
    :'<details class="v11-history-subgroup"><summary>'+esc(labels[i])+'</summary><div class="v11-history-members">'
      +(key==='meal'?v11MealDayItems(parts[key]):parts[key].map(({r})=>card(r)).join(''))+'</div></details>').join('');
@@ -1061,7 +1082,8 @@ function renderImported(k){
 }
 function clearForm(k,initial=false){
  const form=$(k+'Form'), draft=drafts[k];form.reset();
- Object.assign(draft,{id:null,image:'',task:null,generation:draft.generation+1,result:null,original:null,shareFile:null,shareAttempt:null,recovered:false,photoRemoved:false,pendingId:null});
+ Object.assign(draft,{id:null,image:'',task:null,generation:draft.generation+1,result:null,original:null,shareFile:null,shareAttempt:null,recovered:false,photoRemoved:false,pendingId:null,legacyPartialBreakfast:false});
+ if(k==='meal')updateMealLegacyNotice();
  if(k==='workout')$('workoutDate').type='datetime-local';
  $(DATE_ID[k]).value=k==='workout'?localDateTime(new Date()):fitlogToday();
  if(k==='workout')window.V9Templates?.resetManualDate?.();
@@ -1131,9 +1153,14 @@ function parseAnalysis(k,t){
  }else if(found(raw,'ibOther'))value.ibOther=txt(raw.ibOther);
  return value;
 }
+function updateMealLegacyNotice(){
+ const visible=Boolean(drafts.meal.legacyPartialBreakfast);
+ $('mealLegacyBreakfastNotice').classList.toggle('hidden',!visible);
+ $('mealImport').textContent=visible?'讀取整餐分析結果':'讀取分析結果';
+}
 function importResult(k){
  const d=drafts[k], pref=PHOTO_PREFIX[k];
- try{d.result=parseAnalysis(k,$(pref+'Json').value);renderImported(k);status(k,'已讀取貼回的資料。請核對後儲存。');}
+ try{d.result=parseAnalysis(k,$(pref+'Json').value);if(k==='meal'){d.legacyPartialBreakfast=false;updateMealLegacyNotice();}renderImported(k);status(k,'已讀取貼回的資料。請核對後儲存。');}
  catch{d.result=null;renderImported(k);status(k,'找不到有效且可辨識的數值。請貼上 ChatGPT 回傳的完整 JSON，缺漏留空。',true);}
  rememberPhotoDraft(k);
 }
@@ -1149,12 +1176,12 @@ for(const k of ['meal','inbody']){
   d.task=compressImage(f,k).then(img=>{if(gen!==d.generation)return;
    d.image=img;d.original=f;d.shareFile=storedPhotoFile(img,k);reportPhoto(k,img);
    if(d.result){d.result=null;renderImported(k);}
-   status(k,'照片已選取。可以分享或手動附加。');
+   status(k,k==='meal'?'照片已選取。到 ChatGPT 後請手動附上。':'照片已選取。可以分享或手動附加。');
   }).catch(()=>{if(gen===d.generation){
    // Keep the actual file even if this browser cannot make a preview (e.g. some HEIC files).
    d.image='';d.original=f;d.shareFile=null;reportPhoto(k,'');
    if(d.result){d.result=null;renderImported(k);}
-   status(k,'無法預覽這張照片；原檔已保留，可下載後手動附加。如果無法附加或儲存，請改用 JPEG 或 PNG。',true);
+   status(k,k==='meal'?'無法預覽這張照片，原檔仍保留；若要在 FitLog 儲存照片，請改選 JPEG 或 PNG。':'無法預覽這張照片；原檔已保留，可下載後手動附加。如果無法附加或儲存，請改用 JPEG 或 PNG。',true);
   }}).finally(()=>{if(gen===d.generation){d.task=null;updatePhotoActions(k);rememberPhotoDraft(k);}});
   updatePhotoActions(k);
  });
@@ -1188,12 +1215,12 @@ for(const k of ['meal','inbody']){
  $(k+'Form').addEventListener('submit',async e=>{
   e.preventDefault();const d=drafts[k],pref=PHOTO_PREFIX[k],old=currentEdit(k),date=recordDate(k,old);
   if(d.task){status(k,'照片尚在讀取，請稍後再儲存。',true);return;}
-  if(d.original&&!d.shareFile){status(k,'目前照片無法轉成可保存的格式。原檔仍可下載，請選 JPEG 或 PNG 後再儲存。',true);return;}
+  if(d.original&&!d.shareFile){status(k,k==='meal'?'目前照片無法儲存；請改選 JPEG／PNG，或移除照片再儲存。':'目前照片無法轉成可保存的格式。原檔仍可下載，請選 JPEG 或 PNG 後再儲存。',true);return;}
   if(!date){status(k,'請選擇有效日期。',true);return;}
   if($(pref+'Json').value.trim()&&!d.result){status(k,'有尚未讀取或無效的 JSON。請先讀取結果，或清除此欄位後保存。',true);return;}
   const slot=k==='meal'?$('mealSlot').value:'',content=k==='meal'?$('mealText').value.trim():'';
   if(k==='meal'&&!SLOT_VALUES.includes(slot)){status(k,'請先選擇餐次。',true);return;}
-  if(!d.image&&!d.result&&!content&&!old&&!(k==='meal'&&window.V9Breakfast?.canSaveSoyOnly())){status(k,k==='meal'?'請提供餐點文字或照片。':'請先選擇 InBody 報告照片，或貼回辨識結果。',true);return;}
+  if(!d.image&&!d.result&&!content&&!old){status(k,k==='meal'?'請提供餐點文字或照片。':'請先選擇 InBody 報告照片，或貼回辨識結果。',true);return;}
   const rec={...old,...fitlogDateMeta(k,old),id:old?.id??(d.pendingId??=newId()),kind:k,date,image:d.image||(k==='meal'&&d.photoRemoved?'':old?.image)||'',extra:{...old?.extra}};
   const result=d.result;
   if(k==='meal'){
@@ -1213,7 +1240,7 @@ for(const k of ['meal','inbody']){
    }
   }
   if(result)rec.extra.analysisSource='使用者貼回 ChatGPT 結果';
-  const ready=k==='meal'&&window.V9Breakfast?window.V9Breakfast.buildRecord(rec,result,old):rec;
+  const ready=rec; // Whole-meal analysis; retain archival breakfast metadata, never add hidden soy.
   if(ready===null||busy)return;
   const controls=[...e.currentTarget.querySelectorAll('input,textarea,select,button')].map(x=>[x,x.disabled]);
   controls.forEach(([x])=>x.disabled=true);
@@ -1408,7 +1435,7 @@ function mealPhotoPrompt(){
  const shape={desc:'',items:[{food:'',portion:''}],portion:'',protein:null,carbs:null,fat:null,calories:null,fiber:null,sugar:null,sodium:null,estimateRange:'',confidence:'',note:''};
  const desc=$('mealText').value.trim();
  const original='請根據這餐的文字與我另附的照片辨識食物，估算可食用份量與整餐營養。蛋白質、碳水、脂肪、纖維、糖用 g，鈉用 mg，熱量用 kcal。份量、油、醬料或食材若不確定，說明假設及誤差；無法合理估計的數值留 null。沒有足夠資料請先問我，不要編造。只回傳一個合法 JSON，不要附 Markdown。欄位格式：'+JSON.stringify(shape)+'\n餐次：'+$('mealSlot').value+'\n我的文字：'+(desc||'未提供，請依另附照片。');
- return window.V9Breakfast?.adjustPrompt(original)??original;
+ return original;
 }
 function inbodyPhotoPrompt(){
  const shape=Object.fromEntries(ibKeys.map(key=>[key,key==='ibOther'?'':null]));
@@ -1429,8 +1456,10 @@ function storedPhotoFile(image,k){
 }
 function updatePhotoActions(k){
  const pref=PHOTO_PREFIX[k],d=drafts[k];
- $(pref+'Share').disabled=Boolean(d.task);
- $(pref+'Download').classList.toggle('hidden',!(d.original||d.shareFile));
+ if(k!=='meal'){
+  $(pref+'Share').disabled=Boolean(d.task);
+  $(pref+'Download').classList.toggle('hidden',!(d.original||d.shareFile));
+ }
  if(k==='meal'){
   const hasPreview=Boolean(safeImage(d.image)),fallback=$('mealPhotoFallback');
   $('mealPhotoBox').classList.toggle('hidden',!(hasPreview||d.task||d.original));
@@ -1502,14 +1531,28 @@ async function copyPhotoPrompt(k){
 }
 function bindPhotoActions(){
  $('mealPhotoRemove').onclick=removeMealPhoto;
+ $('mealShare').onclick=()=>{
+  const original=mealPhotoPrompt(), box=$('mealCopyText');
+  // Native link navigation preserves the tap. The query is a convenience, not a verified cross-app handoff.
+  $('mealShare').href='https://chatgpt.com/?q='+encodeURIComponent(original);
+  box.value=original;box.classList.remove('hidden');
+  rememberPhotoDraft('meal');
+  shareStatus('meal','若 ChatGPT 沒帶入指令，可回此頁長按下方原始指令複製。照片需手動附上。');
+  try{
+   const copy=navigator.clipboard?.writeText?.(original);
+   copy?.then(()=>{if(box.value===original&&!box.classList.contains('hidden'))shareStatus('meal','已複製指令。若 ChatGPT 沒帶入，請貼上；照片需手動附上。');}).catch(()=>{});
+  }catch{}
+ };
  for(const k of ['meal','inbody']){
   const pref=PHOTO_PREFIX[k],d=drafts[k];
-  $(pref+'Share').onclick=()=>sharePhotoToChatGPT(k);
-  $(pref+'Prompt').onclick=()=>copyPhotoPrompt(k);
-  $(pref+'Download').onclick=()=>{
-   const f=d.original||d.shareFile;if(f)downloadFile(f,f.name);
-  };
-  $(pref+'ChatLink').addEventListener('click',()=>rememberPhotoDraft(k));
+  if(k==='inbody'){
+   $(pref+'Share').onclick=()=>sharePhotoToChatGPT(k);
+   $(pref+'Prompt').onclick=()=>copyPhotoPrompt(k);
+   $(pref+'Download').onclick=()=>{
+    const f=d.original||d.shareFile;if(f)downloadFile(f,f.name);
+   };
+   $(pref+'ChatLink').addEventListener('click',()=>rememberPhotoDraft(k));
+  }
   for(const id of [DATE_ID[k],...(k==='meal'?['mealText','mealSlot','mealJson']:['ibJson'])]){
    $(id).addEventListener('input',()=>{d.draftRev++;rememberPhotoDraft(k);});
   }
@@ -1535,8 +1578,8 @@ function rememberPhotoDraft(k,done){
  const json=$(PHOTO_PREFIX[k]+'Json').value;
  const data={id:d.id,pendingId:d.pendingId??null,image:d.image,original:d.original,previewReady:!!d.shareFile,date:$(DATE_ID[k]).value,
   text:k==='meal'?$('mealText').value:'',slot:k==='meal'?$('mealSlot').value:'',json,imported:Boolean(d.result)};
- if(k==='meal'){data.breakfastState=window.V9Breakfast?.draftState();data.photoRemoved=Boolean(d.photoRemoved);}
- if(!data.original&&!data.image&&!data.text&&!data.breakfastState&&!data.photoRemoved&&!data.json&&data.id===null&&data.date===fitlogToday()&&!data.slot)return;
+ if(k==='meal'){data.legacyPartialBreakfast=Boolean(d.legacyPartialBreakfast);data.photoRemoved=Boolean(d.photoRemoved);}
+ if(!data.original&&!data.image&&!data.text&&!data.legacyPartialBreakfast&&!data.photoRemoved&&!data.json&&data.id===null&&data.date===fitlogToday()&&!data.slot)return;
  withPhotoDraftDB('readwrite',s=>s.put(data,k),done);
 }
 function forgetPhotoDraft(k){
@@ -1558,7 +1601,7 @@ function restorePhotoDrafts(){
     if(fitlogValidDay(data.date)){$(DATE_ID[k]).value=data.date;d.dateExplicit=true;}
     if(k==='meal'){
      $('mealText').value=data.text||'';$('mealSlot').value=data.slot||'';
-     window.V9Breakfast?.restoreState(data.breakfastState);
+     d.legacyPartialBreakfast=data.legacyPartialBreakfast===true||data.breakfastState?.active===true;updateMealLegacyNotice();
      d.photoRemoved=data.photoRemoved===true;
     }
     if(typeof data.json==='string'){
@@ -1785,13 +1828,66 @@ function v11Runs(values){
  if(run.length)result.push(run);
  return result;
 }
+const v12DietBounds={left:49,right:331,width:340,bottom:148,top:19,height:174};
+const v12DietSizeObservers=new WeakMap();
+function v12DietScale(input){
+ const maximum=Math.max(1,input),power=10**Math.floor(Math.log10(maximum));
+ const candidates=[.1,.2,.25,.5,1,2,2.5,5,10].map(multiplier=>{
+  const step=multiplier*power,count=Math.ceil(maximum/step),top=step*count;
+  return {step,count,top};
+ }).filter(x=>Number.isFinite(x.top)&&x.top>=maximum&&x.count>=4&&x.count<=6);
+ candidates.sort((a,b)=>Math.abs(a.count-5)-Math.abs(b.count-5)||a.top-b.top);
+ if(candidates.length){
+  const {step,count,top}=candidates[0];
+  return {top,ticks:Array.from({length:count+1},(_,i)=>step*i)};
+ }
+ // Guard extreme but finite inputs without constructing an overflowing upper endpoint.
+ return {top:maximum,ticks:Array.from({length:6},(_,i)=>maximum*(i/5))};
+}
+const v12DietPointX=(index,length)=>v12DietBounds.left+(index+.5)*(v12DietBounds.right-v12DietBounds.left)/Math.max(length,1);
+const v12DietTickText=value=>Math.abs(value)>=1e6?value.toExponential(1):show(value);
+function v12DietDates(rows,width){
+ if(!rows.length)return '';
+ const {left,right,width:svgWidth,bottom}=v12DietBounds;
+ const spread=(right-left)*(rows.length-1)/rows.length;
+ const usable=spread*(width>0?width:svgWidth)/svgWidth;
+ const count=rows.length<=7?rows.length:Math.min(rows.length,10,Math.max(2,Math.floor(usable/33)+1));
+ const indices=count<=1?[0]:Array.from({length:count},(_,i)=>Math.round(i*(rows.length-1)/(count-1)));
+ return indices.map(index=>{
+  const day=rows[index].day,x=v12DietPointX(index,rows.length).toFixed(2);
+  return '<path class="v12-diet-axis" d="M'+x+' '+bottom+'v4"/><text x="'+x+'" y="'+(bottom+16)+'" text-anchor="middle" data-v12-diet-x-day="'+day+'">'+day.slice(5).replace('-','/')+'</text>';
+ }).join('');
+}
+function v12DietFitDates(root,plot,rows){
+ v12DietSizeObservers.get(root)?.();
+ v12DietSizeObservers.delete(root);
+ if(!plot)return;
+ const labels=plot.querySelector('[data-v12-diet-x-labels]');
+ if(!labels)return;
+ let lastWidth=-1;
+ const fit=()=>{
+  const width=Math.round(plot.getBoundingClientRect().width);
+  if(width<1||width===lastWidth)return;
+  lastWidth=width;
+  labels.innerHTML=v12DietDates(rows,width);
+ };
+ fit();
+ if(typeof ResizeObserver==='function'){
+  const observer=new ResizeObserver(fit);
+  observer.observe(plot);
+  v12DietSizeObservers.set(root,()=>observer.disconnect());
+ }else{
+  window.addEventListener('resize',fit);
+  v12DietSizeObservers.set(root,()=>window.removeEventListener('resize',fit));
+ }
+}
 const draw=(metric,rows)=>{
  const [k,label,unit]=metric,serial='fitlog-v11-actual-'+(++v11ChartSerial);
  const complete=rows.map(r=>v11Complete(r,k)?r.totals[k]:null), goals=rows.map(r=>v11Goal(r,k));
  const ranges=rows.map(r=>v11Band(r,k));
  const max=Math.max(1,...ranges.map(b=>b?.upper??0),...rows.map(r=>num(r.totals[k])??0),...goals.map(v=>v??0));
- const left=22,right=334,w=340,base=131,top=13,h=155;
- const dx=(right-left)/Math.max(rows.length,1),x=i=>left+(i+.5)*dx,y=v=>base-(v/max)*(base-top),f=v=>Number(v).toFixed(2);
+ const scale=v12DietScale(max),{left,right,width:w,bottom:base,top,height:h}=v12DietBounds;
+ const dx=(right-left)/Math.max(rows.length,1),x=i=>v12DietPointX(i,rows.length),y=v=>base-(v/scale.top)*(base-top),f=v=>Number(v).toFixed(2);
  const path=run=>run.map((pt,i)=>(i?'L':'M')+f(x(pt.i))+' '+f(y(pt.value))).join(' ');
  const strokes=(data,cls)=>v11Runs(data).map(run=>{
   if(run.length===1){
@@ -1814,12 +1910,14 @@ const draw=(metric,rows)=>{
   const info=v11Classify(r,k),full=v11Complete(r,k),stateClass=info?' v11-dot-'+info.color:full?'':' v11-dot-partial';
   return '<circle class="v11-diet-dot'+stateClass+'" cx="'+f(x(i))+'" cy="'+f(y(actual))+'" r="'+(rows.length>12?'3.3':'4.3')+'" data-v11-point="'+r.day+'"/>';
  }).join('');
- const first=rows[0]?.day.slice(5).replace('-','/')||'',last=rows.at(-1)?.day.slice(5).replace('-','/')||'';
+ const grid=scale.ticks.map(value=>'<path class="v12-diet-grid" d="M'+left+' '+f(y(value))+' H'+right+'"/>').join('');
+ const yLabels='<text class="v12-diet-unit" x="'+(left-7)+'" y="10" text-anchor="end">'+esc(unit)+'</text>'+scale.ticks.map(value=>'<text x="'+(left-7)+'" y="'+f(y(value)+3)+'" text-anchor="end" data-v12-diet-y-value="'+value+'">'+esc(v12DietTickText(value))+'</text>').join('');
  return '<div class="v11-diet-chart"><svg class="v8-nutri-chart" viewBox="0 0 '+w+' '+h+'" role="img" data-v11-plot aria-label="'+esc(label+'趨勢圖。可點選資料點或用下方日期欄查看精確數值。')+'"><defs><linearGradient id="'+serial+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--chart)" stop-opacity=".32"/><stop offset="100%" stop-color="var(--chart)" stop-opacity=".035"/></linearGradient></defs>'
  +'<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(base-top)+'" fill="transparent"/>'
- +'<path class="v11-diet-axis" d="M'+left+' '+base+' H'+right+' M'+left+' '+top+' H'+right+'"/>'
- +'<g class="v11-diet-axis-labels"><text x="2" y="10">'+esc(show(max,unit))+'</text><text x="2" y="'+base+'">0</text><text x="'+left+'" y="148">'+first+'</text><text x="'+right+'" y="148" text-anchor="end">'+last+'</text></g>'
- +band+fills+strokes(goals,'goal')+strokes(complete,'actual')+dots+'</svg>'
+ +grid+band+fills+strokes(goals,'goal')+strokes(complete,'actual')+dots
+ +'<path class="v12-diet-axis" d="M'+left+' '+top+' V'+base+' H'+right+'"/>'
+ +'<g class="v11-diet-axis-labels v12-diet-y-labels">'+yLabels+'</g>'
+ +'<g class="v11-diet-axis-labels v12-diet-x-labels" data-v12-diet-x-labels>'+v12DietDates(rows,w)+'</g></svg>'
  +'<div class="v11-diet-interaction"><label>查看日期 <select aria-label="查看趨勢日期" data-v11-diet-date><option value="">選擇日期</option>'+rows.map(r=>'<option value="'+r.day+'">'+r.day+(num(r.totals[k])===null?'（無數值）':v11Complete(r,k)?'':'（資料不完整）')+'</option>').join('')+'</select></label>'
  +'<p class="help v11-diet-detail" data-v11-diet-detail aria-live="polite">點選圖上的資料點或選日期，查看實際值、目標與差值。</p></div></div>';
 };
@@ -1833,6 +1931,7 @@ function v11ChartLegend(metric){
 }
 function v11BindChart(root,metric,rows){
  const p=root.querySelector('[data-v11-plot]'),select=root.querySelector('[data-v11-diet-date]'),detail=root.querySelector('[data-v11-diet-detail]');
+ v12DietFitDates(root,p,rows);
  if(!p||!select||!detail)return;
  const [k,,unit]=metric;
  const update=(day)=>{
@@ -1858,9 +1957,10 @@ function v11BindChart(root,metric,rows){
   // On touch, select within the surrounding date column, not only the 7px dot.
   const bounds=p.getBoundingClientRect();
   if(!bounds.width||!bounds.height)return;
-  const xx=(event.clientX-bounds.left)*340/bounds.width, yy=(event.clientY-bounds.top)*155/bounds.height;
-  if(xx<22||xx>334||yy<13||yy>137)return;
-  const i=Math.min(rows.length-1,Math.floor((xx-22)/(334-22)*rows.length));
+  const {left,right,width,bottom,top,height}=v12DietBounds;
+  const xx=(event.clientX-bounds.left)*width/bounds.width, yy=(event.clientY-bounds.top)*height/bounds.height;
+  if(xx<left||xx>right||yy<top||yy>bottom+4)return;
+  const i=Math.min(rows.length-1,Math.floor((xx-left)/(right-left)*rows.length));
   if(rows[i])update(rows[i].day);
  });
  if(rows.some(r=>r.day===v11SelectedDay))update(v11SelectedDay);
@@ -3781,7 +3881,7 @@ function sessionRow(s,r,i,actual){
  const found=alreadyRecorded(s,r,actual),w=found?.extra?.workout;
  if(found)return '<div class="subpanel" data-v9t-row="'+h(r.id)+'"><strong>已確認 · '+h((found.extra?.muscleGroup??r.group)+'｜'+(w?.name??r.name))+'</strong><p class="help">'+h(w? w.weight+' kg／'+w.sets+' 組／'+w.reps+' 次':'已存在同一識別碼。請查看紀錄。')+'</p></div>';
  const inputs=MOVE_FIELDS.map(([key,label,mode,min,step])=>movementInput(key,label,mode,min,step,r[key])).join('');
- return '<div class="subpanel" data-v9t-row="'+h(r.id)+'"><strong>動作 '+(i+1)+'</strong><div class="v9t-identity"><label class="field">部位<select data-v9t-movement="group">'+groupOptions(r.group)+'</select></label><label class="field">動作名稱<input data-v9t-movement="name" value="'+h(r.name)+'" maxlength="80"></label></div><div class="workout-inputs">'+inputs+'</div><div class="v9t-tools">'+button('確認動作','confirm',{primary:true,row:r.id})+'</div>'+tools('session',i,s.rows.length)+'</div>';
+ return '<div class="subpanel" data-v9t-row="'+h(r.id)+'"><strong>動作 '+(i+1)+'</strong><div class="v9t-identity"><label class="field">部位<select data-v9t-movement="group">'+groupOptions(r.group)+'</select></label><label class="field">動作名稱<input data-v9t-movement="name" value="'+h(r.name)+'" maxlength="80"></label></div><div class="workout-inputs">'+inputs+'</div><div class="v12-workout-actions">'+button('確認動作','confirm',{primary:true,row:r.id})+button('移除','session-remove',{i})+'</div></div>';
 }
 function move(list,i,d){const j=i+d;if(i<0||i>=list.length||j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];}
 let root=null,templates=[],session=null,chosen='',formDraft=null,message='',failed=false,loadDay='',loadDayOverridden=false,retryDateTxn=null;
@@ -3824,12 +3924,20 @@ function syncMode(force=false){
  else if(!dateMoving&&(switched||force||!f.value))f.value=session?.date.slice(0,10)||loadDay;
  f.disabled=dateMoving;
 }
+function templateGroups(t){
+ return [...new Set(t.rows.map(r=>r.group.trim()).filter(Boolean))].join('、');
+}
+function renderTemplateLabel(t,others){
+ const groups=templateGroups(t),same=others.filter(x=>templateGroups(x)===groups);
+ return '<span>'+h(groups||'部位未設定')+'</span>'+
+  (same.length>1?'<small>'+h((t.name!==groups?t.name+' · ':'')+'課表 '+(same.indexOf(t)+1))+'</small>':'');
+}
 function showSchedule(){
  return '<ol class="v11-week-templates" aria-label="每週固定訓練課表">'+days.map(day=>{
   const list=templates.filter(x=>x.day===day);
   const accent=list.some(x=>x.id===chosen);
   return '<li class="'+(accent?'is-selected ': '')+(!list.length?'is-rest':'')+'"><strong>'+weekday[day]+'</strong>'+
-   (list.length?list.map(x=>'<button type="button" data-v11-template="'+h(x.id)+'" aria-pressed="'+String(x.id===chosen)+'"><span>'+h(x.name)+'</span><small>'+h([...new Set(x.rows.map(r=>r.group))].join('、'))+'</small></button>').join(''):'<span class="muted">休息／未設定</span>')+'</li>';
+   (list.length?list.map(x=>'<button type="button" data-v11-template="'+h(x.id)+'" aria-pressed="'+String(x.id===chosen)+'" title="'+h(x.name)+'" aria-label="'+h(x.name+'：'+templateGroups(x))+'">'+renderTemplateLabel(x,list)+'</button>').join(''):'<span class="muted">休息／未設定</span>')+'</li>';
  }).join('')+'</ol>';
 }
 async function setUnifiedDate(){
@@ -3938,12 +4046,11 @@ async function action(ev){
   if(result.status==='saved'){render();inbodyReport();window.V8Training?.refreshLast?.();}
   if(ok)paint();return;
  }
- if(a==='session-add'||/^session-(up|down|remove)$/.test(a)){
+ if(a==='session-add'||a==='session-remove'){
   if(a==='session-add')session.rows.push(addSessionRow(blankItem(),session.date));
   else{
    if(!session.rows[i]||alreadyRecorded(session,session.rows[i],actualForDisplay()))return;
-   if(a==='session-remove')session.rows.splice(i,1);
-   else move(session.rows,i,a==='session-up'?-1:1);
+   session.rows.splice(i,1);
   }
   await persistSession();paint();
  }
@@ -4276,7 +4383,10 @@ window.V9Templates={prepareDayDeletion,finishDayDeletion,getTemplates:()=>normal
   weekNode.innerHTML=d.cells.map((c,i)=>{
    const [icon,desc]=state[c.status];
    const full=c.parts.join('、');
-   return '<li class="v10-status" data-state="'+c.status+'" title="'+esc('週'+days[i]+' '+desc+(full?'，預定 '+full:''))+'"><span>週'+days[i]+'</span><i aria-hidden="true">'+icon+'</i><small>'+esc(full||((c.status==='extra'||c.status==='rest')?desc:' '))+'</small><span class="v10-a11y">'+esc(desc+(full?'，預定 '+full:''))+'</span></li>';
+   const summary=c.parts.length
+    ?'<small class="v12-week-parts" aria-hidden="true">'+c.parts.map(part=>'<span class="v12-week-part">'+esc(part)+'</span>').join('')+'</small>'
+    :'<small aria-hidden="true">'+esc((c.status==='extra'||c.status==='rest')?desc:' ')+'</small>';
+   return '<li class="v10-status" data-state="'+c.status+'" title="'+esc('週'+days[i]+' '+desc+(full?'，預定 '+full:''))+'"><span>週'+days[i]+'</span><i aria-hidden="true">'+icon+'</i>'+summary+'<span class="v10-a11y">'+esc(desc+(full?'，預定 '+full:''))+'</span></li>';
   }).join('');
   $('v10WeekLegend').textContent=d.goal?'✓ 已訓練　○ 未訓練　– 休息　＋ 額外':'尚無固定課表，僅計實際訓練天數';
  }
@@ -4284,7 +4394,7 @@ window.V9Templates={prepareDayDeletion,finishDayDeletion,getTemplates:()=>normal
 })();
 
 ;
-window.V8Shell.init();window.V9Breakfast?.init();document.getElementById("v9OpenBreakfast").onclick=()=>window.V9Breakfast?.open();window.V9Templates?.init();window.V9Info?.init();
+window.V8Shell.init();window.V9Templates?.init();window.V9Info?.init();
 render();inbodyReport();restorePhotoDrafts();
 }
  app();
