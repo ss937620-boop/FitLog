@@ -4102,8 +4102,7 @@ window.V9Templates={getTemplates:()=>normalizeTemplates(fromStore(TEMPLATE_KEY,[
   weekNode.innerHTML=d.cells.map((c,i)=>{
    const [icon,desc]=state[c.status];
    const full=c.parts.join('、');
-   const parts=c.parts.length>2?c.parts.slice(0,2).join('·')+'＋'+(c.parts.length-2):c.parts.join('·');
-   return '<li class="v10-status" data-state="'+c.status+'" title="'+esc('週'+days[i]+' '+desc+(full?'，預定 '+full:''))+'"><span>週'+days[i]+'</span><i aria-hidden="true">'+icon+'</i><small>'+esc(parts||((c.status==='extra'||c.status==='rest')?desc:' '))+'</small><span class="v10-a11y">'+esc(desc+(full?'，預定 '+full:''))+'</span></li>';
+   return '<li class="v10-status" data-state="'+c.status+'" title="'+esc('週'+days[i]+' '+desc+(full?'，預定 '+full:''))+'"><span>週'+days[i]+'</span><i aria-hidden="true">'+icon+'</i><small>'+esc(full||((c.status==='extra'||c.status==='rest')?desc:' '))+'</small><span class="v10-a11y">'+esc(desc+(full?'，預定 '+full:''))+'</span></li>';
   }).join('');
   $('v10WeekLegend').textContent=d.goal?'✓ 已訓練　○ 未訓練　– 休息　＋ 額外':'尚無固定課表，僅計實際訓練天數';
  }
